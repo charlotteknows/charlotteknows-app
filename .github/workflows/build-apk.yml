@@ -38,7 +38,6 @@ jobs:
           u2 = "https://" + "maven." + "aliyun.com" + "/repository/central"
           u3 = "https://" + "maven." + "aliyun.com" + "/repository/public"
           txt = f"""
-
           allprojects {{
               buildscript {{
                   repositories {{
@@ -78,6 +77,7 @@ jobs:
               f.write(txt)
           '
 
+      - name: Bundle Offline MediaPipe Engine
         run: |
           mkdir -p www/mediapipe/wasm
           npm init -y
