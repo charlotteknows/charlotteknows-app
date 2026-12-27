@@ -18,25 +18,31 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Set up Java 17
+      - name: Set up Java 21
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
       - name: Prepare web directory & Capacitor project
         run: |
           mkdir -p www
-          cp index.html www/index.html
+          if [ -f index.html ]; then
+            cp index.html www/index.html
+          fi
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "charlotteknows" "com.charlotteknows.fullapp" --web-dir www
+          npx cap init "charlotteknows" "com.charlotteknows.app" --web-dir www
           npx cap add android
 
       - name: Configure Android permissions
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
-          sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />\n    <uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />|' $MANIFEST
+          sed -i '/<uses-permission android:name="android.permission.INTERNET" \/>/a \
+          <uses-permission android:name="android.permission.CAMERA" \/>\
+          <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" \/>\
+          <uses-permission android:name="android.permission.VIBRATE" \/>\
+          <uses-permission android:name="android.permission.POST_NOTIFICATIONS" \/>' "$MANIFEST"
 
       - name: Sync web assets & build Debug APK
         run: |
@@ -48,5 +54,5 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: charlotteknows-full-app-apk
+          name: charlotteknows-app-debug
           path: android/app/build/outputs/apk/debug/app-debug.apk
