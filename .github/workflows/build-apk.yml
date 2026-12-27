@@ -32,51 +32,59 @@ jobs:
           org.gradle.jvmargs=-Xmx3072m -Dfile.encoding=UTF-8
           EOF
 
-          cat << 'EOF' > ~/.gradle/init.gradle
-          allprojects {
-              buildscript {
-                  repositories {
-                      all { ArtifactRepository repo ->
-                          if (repo instanceof MavenArtifactRepository) {
-                              def url = repo.url.toString()
-                              if (url.startsWith('https://apache.org') || url.startsWith('https://maven.org')) {
+          python3 -c '
+          import os
+          mc1 = "https://" + "repo.maven.apache.org" + "/maven2"
+          mc2 = "https://" + "repo1.maven.org" + "/maven2"
+          mirror = "https://" + "googleapis.com" + "/maven2/"
+          init_script = f"""
+          allprojects {{
+              buildscript {{
+                  repositories {{
+                      all {{ ArtifactRepository repo ->
+                          if (repo instanceof MavenArtifactRepository) {{
+                              def u = repo.url.toString()
+                              if (u.startsWith("{mc1}") || u.startsWith("{mc2}")) {{
                                   remove repo
-                              }
-                          }
-                      }
-                      maven { url "https://googleapis.com" }
+                              }}
+                          }}
+                      }}
+                      maven {{ url "{mirror}" }}
                       google()
-                  }
-              }
-              repositories {
-                  all { ArtifactRepository repo ->
-                      if (repo instanceof MavenArtifactRepository) {
-                          def url = repo.url.toString()
-                          if (url.startsWith('https://apache.org') || url.startsWith('https://maven.org')) {
+                  }}
+              }}
+              repositories {{
+                  all {{ ArtifactRepository repo ->
+                      if (repo instanceof MavenArtifactRepository) {{
+                          def u = repo.url.toString()
+                          if (u.startsWith("{mc1}") || u.startsWith("{mc2}")) {{
                               remove repo
-                          }
-                      }
-                  }
-                  maven { url "https://googleapis.com" }
+                          }}
+                      }}
+                  }}
+                  maven {{ url "{mirror}" }}
                   google()
-              }
-          }
-          settingsEvaluated { settings ->
-              settings.pluginManagement {
-                  repositories {
-                      maven { url "https://googleapis.com" }
+              }}
+          }}
+          settingsEvaluated {{ settings ->
+              settings.pluginManagement {{
+                  repositories {{
+                      maven {{ url "{mirror}" }}
                       google()
                       gradlePluginPortal()
-                  }
-              }
-              settings.dependencyResolutionManagement {
-                  repositories {
-                      maven { url "https://googleapis.com" }
+                  }}
+              }}
+              settings.dependencyResolutionManagement {{
+                  repositories {{
+                      maven {{ url "{mirror}" }}
                       google()
-                  }
-              }
-          }
-          EOF
+                  }}
+              }}
+          }}
+          """
+          with open(os.path.expanduser("~/.gradle/init.gradle"), "w") as f:
+              f.write(init_script)
+          '
 
       - name: Bundle Offline MediaPipe Engine
         run: |
@@ -93,6 +101,31 @@ jobs:
           npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
           npx cap add android
           npx cap sync android
+
+      - name: Disable Native WebView Scrollbars in MainActivity
+        run: |
+          python3 -c '
+          import glob
+          files = glob.glob("android/app/src/main/java/**/MainActivity.java", recursive=True)
+          for path in files:
+              with open(path, "r") as f:
+                  code = f.read()
+              if "onStart" not in code:
+                  patch = """    @Override
+              public void onStart() {
+                  super.onStart();
+                  if (this.bridge != null && this.bridge.getWebView() != null) {
+                      this.bridge.getWebView().setVerticalScrollBarEnabled(false);
+                      this.bridge.getWebView().setHorizontalScrollBarEnabled(false);
+                      this.bridge.getWebView().setOverScrollMode(android.view.View.OVER_SCROLL_NEVER);
+                  }
+              }
+          }"""
+                  idx = code.rfind("}")
+                  code = code[:idx] + patch
+                  with open(path, "w") as f:
+                      f.write(code)
+          '
 
       - name: Generate App Icons
         run: |
