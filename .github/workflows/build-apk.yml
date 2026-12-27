@@ -24,16 +24,32 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Prepare web directory & Capacitor project
+      - name: Prepare web directory & offline AI model
         run: |
-          mkdir -p www
+          mkdir -p www/mediapipe/wasm
           if [ -f index.html ]; then
             cp index.html www/index.html
           fi
+          curl -fL "https://jsdelivr.net" -o www/mediapipe/vision_bundle.mjs
+          curl -fL "https://jsdelivr.net" -o www/mediapipe/wasm/vision_wasm_internal.js
+          curl -fL "https://jsdelivr.net" -o www/mediapipe/wasm/vision_wasm_internal.wasm
+          curl -fL "https://googleapis.com" -o www/mediapipe/face_landmarker.task
+
+      - name: Initialize Capacitor project
+        run: |
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
           npx cap init "charlotteknows" "com.charlotteknows.app" --web-dir www
           npx cap add android
+
+      - name: Apply custom app icon (icon.png)
+        run: |
+          if [ -f icon.png ]; then
+            mkdir -p assets
+            cp icon.png assets/icon-only.png
+            cp icon.png assets/icon-foreground.png
+            npx capacitor-assets generate --android --iconBackgroundColor '#000000'
+          fi
 
       - name: Configure Android permissions
         run: |
