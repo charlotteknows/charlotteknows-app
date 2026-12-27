@@ -153,39 +153,6 @@
   .d-2 { animation-delay: 0.09s; }
   .d-3 { animation-delay: 0.14s; }
 
-  /* Seamless Multi-Layer Progressive Edge Blur */
-  .edge-blur-top,
-  .edge-blur-bottom {
-    position: fixed;
-    left: 0;
-    right: 0;
-    height: 46px;
-    pointer-events: none;
-    z-index: 62;
-  }
-
-  .edge-blur-top {
-    top: 0;
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.28) 45%, rgba(0, 0, 0, 0) 100%);
-  }
-
-  .edge-blur-bottom {
-    bottom: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.76) 0%, rgba(0, 0, 0, 0.30) 45%, rgba(0, 0, 0, 0) 100%);
-  }
-
-  .edge-blur-layer {
-    position: absolute;
-    inset: 0;
-  }
-
-  .edge-blur-top .l1 { backdrop-filter: blur(1.5px); -webkit-backdrop-filter: blur(1.5px); mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.6) 65%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.6) 65%, transparent 100%); }
-  .edge-blur-top .l2 { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.5) 42%, transparent 78%); -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.5) 42%, transparent 78%); }
-  .edge-blur-top .l3 { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); mask-image: linear-gradient(to bottom, #000 0%, transparent 48%); -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 48%); }
-
-  .edge-blur-bottom .l1 { backdrop-filter: blur(1.5px); -webkit-backdrop-filter: blur(1.5px); mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,0.6) 65%, transparent 100%); -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,0.6) 65%, transparent 100%); }
-  .edge-blur-bottom .l2 { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,0.5) 42%, transparent 78%); -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,0.5) 42%, transparent 78%); }
-  .edge-blur-bottom .l3 { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); mask-image: linear-gradient(to top, #000 0%, transparent 48%); -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 48%); }
 
   /* Single Short Side Scroll Thumb */
   .ios-side-scroll-track {
@@ -456,31 +423,32 @@
   }
 
   .ios-dock-item svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
-  .tab-view {
+   .tab-view {
     display: none;
-    flex-direction: column;
-    gap: 13px;
-    animation: iosCardEnter 0.38s var(--ios-spring) both;
   }
 
-  .tab-view.active { display: flex; }
-
-    .tab-view.fullscreen-sheet {
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    background-color: var(--bg);
-    overflow-y: auto;
-    padding: calc(14px + env(safe-area-inset-top)) 14px calc(120px + env(safe-area-inset-bottom)) 14px;
-    animation: iosSheetSlideUp 0.28s var(--ios-spring);
+  .tab-view.active {
+    display: block;
+    animation: iosSheetSlideUp 0.22s ease-out both;
   }
 
-  .tab-view.fullscreen-sheet > * {
+  .tab-view.active > * {
+    margin-bottom: 13px;
+  }
+
+  .tab-view.active > *:last-child {
+    margin-bottom: 0;
+  }
+
+  .app-shell.in-subtab .top-bar,
+  .app-shell.in-subtab .footer-note {
+    display: none;
+  }
+
+  .tab-view.fullscreen-sheet {
     width: 100%;
-    max-width: 430px;
-    margin-left: auto;
-    margin-right: auto;
   }
+
 
 
   .sheet-back-plain {
@@ -1008,11 +976,7 @@
   <div class="edge-blur-layer l2"></div>
   <div class="edge-blur-layer l3"></div>
 </div>
-<div class="edge-blur-bottom">
-  <div class="edge-blur-layer l1"></div>
-  <div class="edge-blur-layer l2"></div>
-  <div class="edge-blur-layer l3"></div>
-</div>
+
 <div class="ios-side-scroll-track">
   <div class="ios-side-scroll-thumb" id="iosSideScrollThumb"></div>
 </div>
@@ -2286,6 +2250,9 @@
     playUiClick(580);
     triggerHaptic('light');
 
+    var shell = document.querySelector('.app-shell');
+    if (shell) shell.classList.toggle('in-subtab', tabName !== 'rating');
+
     document.querySelectorAll('.tab-view').forEach(function(v) {
       v.classList.remove('active', 'fullscreen-sheet');
     });
@@ -2295,12 +2262,10 @@
       targetView.classList.add('active');
       if (tabName !== 'rating') {
         targetView.classList.add('fullscreen-sheet');
-        targetView.scrollTop = 0;
-        targetView.onscroll = function() {
-          handleAnyScroll(targetView.scrollTop, Math.max(1, targetView.scrollHeight - targetView.clientHeight));
-        };
       }
     }
+    window.scrollTo(0, 0);
+
 
     document.querySelectorAll('.ios-dock-item').forEach(function(btn) {
       btn.classList.remove('active');
