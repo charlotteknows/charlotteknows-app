@@ -465,24 +465,23 @@
 
   .tab-view.active { display: flex; }
 
-  .tab-view.fullscreen-sheet {
+    .tab-view.fullscreen-sheet {
     position: fixed;
     inset: 0;
     z-index: 50;
     background-color: var(--bg);
     overflow-y: auto;
-    padding: calc(14px + env(safe-area-inset-top)) 14px calc(86px + env(safe-area-inset-bottom)) 14px;
+    padding: calc(14px + env(safe-area-inset-top)) 14px calc(120px + env(safe-area-inset-bottom)) 14px;
     animation: iosSheetSlideUp 0.28s var(--ios-spring);
   }
 
-  .sheet-top-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 4px 2px 6px 2px;
-    flex-shrink: 0;
+  .tab-view.fullscreen-sheet > * {
+    width: 100%;
+    max-width: 430px;
+    margin-left: auto;
+    margin-right: auto;
   }
+
 
   .sheet-back-plain {
     background: none;
