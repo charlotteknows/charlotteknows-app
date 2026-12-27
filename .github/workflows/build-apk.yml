@@ -24,7 +24,7 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Configure Gradle Mirror & User-Agent (Fix 403 Forbidden)
+      - name: Configure Gradle Mirror & User-Agent
         run: |
           mkdir -p ~/.gradle
           cat << 'EOF' > ~/.gradle/gradle.properties
@@ -40,7 +40,6 @@ jobs:
                           if (repo instanceof MavenArtifactRepository) {
                               def url = repo.url.toString()
                               if (url.startsWith('https://apache.org') || url.startsWith('https://maven.org')) {
-                                  project.logger.lifecycle "Redirecting ${url} to Google Maven Central mirror"
                                   remove repo
                               }
                           }
@@ -54,7 +53,6 @@ jobs:
                       if (repo instanceof MavenArtifactRepository) {
                           def url = repo.url.toString()
                           if (url.startsWith('https://apache.org') || url.startsWith('https://maven.org')) {
-                              project.logger.lifecycle "Redirecting ${url} to Google Maven Central mirror"
                               remove repo
                           }
                       }
