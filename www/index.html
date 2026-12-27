@@ -34,12 +34,12 @@
   :root {
     color-scheme: only light;
     --bg: #000000;
-    --surface: #0b0b0d;
-    --surface-2: #141417;
-    --surface-3: #1d1d21;
-    --glass: rgba(18, 18, 21, 0.78);
-    --border: rgba(255, 255, 255, 0.11);
-    --border-strong: rgba(255, 255, 255, 0.24);
+    --surface: rgba(255, 255, 255, 0.045);
+    --surface-2: rgba(255, 255, 255, 0.07);
+    --surface-3: rgba(255, 255, 255, 0.12);
+    --glass: rgba(255, 255, 255, 0.065);
+    --border: rgba(255, 255, 255, 0.14);
+    --border-strong: rgba(255, 255, 255, 0.28);
     --text: #ffffff;
     --text-secondary: #98989f;
     --text-tertiary: #636368;
@@ -61,7 +61,7 @@
   body {
     background-color: var(--bg);
     color: var(--text);
-    padding: calc(12px + env(safe-area-inset-top)) 14px calc(68px + env(safe-area-inset-bottom)) 14px;
+    padding: calc(14px + env(safe-area-inset-top)) 14px calc(74px + env(safe-area-inset-bottom)) 14px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -76,7 +76,9 @@
     max-width: 430px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 13px;
+    transition: transform 0.46s cubic-bezier(0.22, 1.35, 0.36, 1);
+    will-change: transform;
   }
 
   @keyframes iosCardEnter {
@@ -130,12 +132,65 @@
   .d-2 { animation-delay: 0.09s; }
   .d-3 { animation-delay: 0.14s; }
 
+  /* Top & Bottom Soft Gradient Edge Blur */
+  .edge-blur-top,
+  .edge-blur-bottom {
+    position: fixed;
+    left: 0;
+    right: 0;
+    height: 28px;
+    pointer-events: none;
+    z-index: 45;
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+  }
+
+  .edge-blur-top {
+    top: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to bottom, #000000 35%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000000 35%, transparent 100%);
+  }
+
+  .edge-blur-bottom {
+    bottom: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to top, #000000 35%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to top, #000000 35%, transparent 100%);
+  }
+
+  /* Short Side Scroll Indicator */
+  .ios-side-scroll-track {
+    position: fixed;
+    right: 4px;
+    top: calc(18px + env(safe-area-inset-top));
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    width: 4px;
+    z-index: 86;
+    pointer-events: none;
+  }
+
+  .ios-side-scroll-thumb {
+    width: 3.5px;
+    height: 36px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.28) 100%);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.25);
+    opacity: 0;
+    transform-origin: center center;
+    transition: opacity 0.28s var(--ios-spring), transform 0.32s var(--ios-spring);
+    will-change: transform, opacity;
+  }
+
+  .ios-side-scroll-thumb.visible { opacity: 1; }
+
   .top-bar {
-    background-color: var(--glass);
-    backdrop-filter: blur(26px);
-    -webkit-backdrop-filter: blur(26px);
-    border: 1px solid var(--border);
-    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 100%);
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    border-radius: 32px;
     padding: 13px 15px;
     display: flex;
     align-items: center;
@@ -146,11 +201,11 @@
   .brand-block { display: flex; align-items: center; gap: 11px; min-width: 0; }
 
   .brand-emblem {
-    width: 36px;
-    height: 36px;
-    border-radius: 12px;
-    background-color: var(--surface-2);
-    border: 1px solid var(--border);
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -179,8 +234,8 @@
 
   .lang-pill-group {
     display: inline-flex;
-    background-color: var(--surface-2);
-    border: 1px solid var(--border);
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 999px;
     padding: 2.5px;
     gap: 2px;
@@ -201,11 +256,11 @@
   .lang-btn.active { background-color: #ffffff; color: #000000; }
 
   .settings-gear-btn {
-    width: 31px;
-    height: 31px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
-    background-color: var(--surface-2);
-    border: 1px solid var(--border);
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     color: #ffffff;
     display: flex;
     align-items: center;
@@ -229,98 +284,146 @@
   .settings-gear-btn.active { background-color: #ffffff; color: #000000; }
   .settings-gear-btn.active svg { transform: rotate(90deg); }
 
+  /* Liquid Glass Morphing Orb -> Capsule Dock */
   .ios-dock-anchor {
     position: fixed;
     left: 50%;
-    bottom: calc(8px + env(safe-area-inset-bottom));
+    bottom: calc(14px + env(safe-area-inset-bottom));
     transform: translate3d(-50%, 0, 0);
     width: calc(100% - 28px);
     max-width: 430px;
     z-index: 85;
     display: flex;
-    flex-direction: column;
+    justify-content: flex-end;
     align-items: center;
     pointer-events: none;
-    transition: transform 0.36s var(--ios-spring), opacity 0.28s ease;
   }
 
-  .ios-dock-anchor.scroll-hidden:not(.expanded) {
-    transform: translate3d(-50%, 140%, 0);
-    opacity: 0;
-  }
-
-  .ios-dock-sheet {
+  .ios-morph-capsule {
     pointer-events: auto;
-    width: 100%;
-    background-color: rgba(20, 20, 24, 0.86);
-    backdrop-filter: blur(28px);
-    -webkit-backdrop-filter: blur(28px);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 26px;
-    padding: 8px;
-    margin-bottom: 8px;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 4px;
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.88);
-    transform-origin: bottom center;
+    position: relative;
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 100%);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    overflow: hidden;
     opacity: 0;
-    transform: translate3d(0, 14px, 0) scale(0.92);
+    transform: scale(0.72) translate3d(0, 16px, 0);
     pointer-events: none;
-    transition: opacity 0.28s var(--ios-spring), transform 0.36s var(--ios-bounce);
+    transition:
+      width 0.44s var(--ios-spring),
+      height 0.44s var(--ios-spring),
+      opacity 0.32s var(--ios-spring),
+      transform 0.36s var(--ios-spring),
+      background 0.3s ease;
   }
 
-  .ios-dock-anchor.expanded .ios-dock-sheet {
+  .ios-dock-anchor.visible .ios-morph-capsule,
+  .ios-dock-anchor.expanded .ios-morph-capsule {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: scale(1) translate3d(0, 0, 0);
     pointer-events: auto;
+  }
+
+  .ios-dock-anchor.expanded .ios-morph-capsule {
+    width: 100%;
+    height: 60px;
+    padding: 5px;
+    justify-content: space-between;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 100%);
+  }
+
+  .ios-orb-trigger {
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3.5px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.22s var(--ios-spring), width 0.3s var(--ios-spring), height 0.3s var(--ios-spring);
+  }
+
+  .ios-orb-trigger:active { transform: scale(0.88); }
+
+  .ios-orb-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    transition: opacity 0.2s ease, transform 0.25s var(--ios-spring);
+  }
+
+  .ios-orb-close {
+    display: none;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .ios-dock-anchor.expanded .ios-orb-trigger {
+    width: 38px;
+    height: 48px;
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .ios-dock-anchor.expanded .ios-orb-dot { display: none; }
+  .ios-dock-anchor.expanded .ios-orb-close { display: block; }
+
+  .ios-dock-items-row {
+    display: none;
+    flex: 1;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 3px;
+    padding-right: 4px;
+    opacity: 0;
+    transform: translate3d(10px, 0, 0);
+    transition: opacity 0.26s ease 0.08s, transform 0.34s var(--ios-spring) 0.05s;
+  }
+
+  .ios-dock-anchor.expanded .ios-dock-items-row {
+    display: grid;
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 
   .ios-dock-item {
     background: transparent;
     border: none;
-    border-radius: 18px;
-    padding: 9px 2px;
-    color: var(--text-secondary);
-    font-size: 10px;
+    border-radius: 999px;
+    padding: 7px 2px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 9.5px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 3px;
     cursor: pointer;
     transition: background-color 0.24s var(--ios-spring), color 0.24s var(--ios-spring), transform 0.18s var(--ios-spring);
   }
 
-  .ios-dock-item:active { transform: scale(0.92); }
-  .ios-dock-item.active { background-color: #ffffff; color: #000000; }
-  .ios-dock-item svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
-
-  .ios-home-pill {
-    pointer-events: auto;
-    background-color: rgba(28, 28, 32, 0.82);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 999px;
-    padding: 6px 16px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: rgba(255, 255, 255, 0.86);
-    font-size: 11px;
-    cursor: pointer;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.72);
-    transition: transform 0.25s var(--ios-spring), background-color 0.25s ease;
+  .ios-dock-item:active { transform: scale(0.9); }
+  .ios-dock-item.active {
+    background-color: rgba(255, 255, 255, 0.92);
+    color: #000000;
   }
-
-  .ios-home-pill:active { transform: scale(0.94); background-color: rgba(255, 255, 255, 0.16); }
-  .ios-home-bar-line { width: 28px; height: 3.5px; border-radius: 999px; background-color: #ffffff; opacity: 0.85; transition: transform 0.28s var(--ios-spring); }
-  .ios-dock-anchor.expanded .ios-home-bar-line { transform: scaleX(0.65); opacity: 0.5; }
+  .ios-dock-item svg { width: 15.5px; height: 15.5px; stroke: currentColor; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
   .tab-view {
     display: none;
     flex-direction: column;
-    gap: 12px;
+    gap: 13px;
     animation: iosCardEnter 0.38s var(--ios-spring) both;
   }
 
@@ -332,8 +435,10 @@
     z-index: 50;
     background-color: var(--bg);
     overflow-y: auto;
-    padding: calc(12px + env(safe-area-inset-top)) 14px calc(78px + env(safe-area-inset-bottom)) 14px;
+    padding: calc(14px + env(safe-area-inset-top)) 14px calc(84px + env(safe-area-inset-bottom)) 14px;
     animation: iosSheetSlideUp 0.4s var(--ios-spring) both;
+    transition: transform 0.46s cubic-bezier(0.22, 1.35, 0.36, 1);
+    will-change: transform;
   }
 
   .sheet-top-bar {
@@ -363,27 +468,39 @@
   .sheet-back-plain svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
   .sheet-title-lbl { font-size: 15px; color: #ffffff; letter-spacing: -0.015em; }
 
+  /* Frosted Glass Search Pill */
   .top-corner-search {
     display: flex;
     align-items: center;
-    gap: 6px;
-    background-color: var(--surface-2);
-    border: 1px solid var(--border);
+    gap: 7px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.24);
     border-radius: 999px;
-    padding: 6px 11px;
-    width: 158px;
-    transition: width 0.3s var(--ios-spring), border-color 0.2s ease;
+    padding: 7px 13px;
+    width: 168px;
+    transition: width 0.32s var(--ios-spring), border-color 0.22s ease, background 0.22s ease;
   }
 
-  .top-corner-search:focus-within { width: 205px; border-color: var(--border-strong); }
-  .top-corner-search svg { width: 13px; height: 13px; stroke: var(--text-secondary); fill: none; stroke-width: 2; flex-shrink: 0; }
-  .top-corner-search input { width: 100%; background: transparent; border: none; color: #ffffff; font-size: 12px; outline: none; }
+  .top-corner-search:focus-within {
+    width: 214px;
+    border-color: rgba(255, 255, 255, 0.48);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
+  }
+  .top-corner-search svg { width: 13.5px; height: 13.5px; stroke: rgba(255, 255, 255, 0.8); fill: none; stroke-width: 2; flex-shrink: 0; }
+  .top-corner-search input { width: 100%; background: transparent; border: none; color: #ffffff; font-size: 12.5px; outline: none; }
+  .top-corner-search input::placeholder { color: rgba(255, 255, 255, 0.55); }
 
   .card {
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 26px;
-    padding: 18px;
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.018) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    border-radius: 34px;
+    padding: 19px;
     flex-shrink: 0;
   }
 
@@ -405,9 +522,9 @@
   .upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
   .upload-cell {
-    background-color: var(--surface-2);
-    border: 1px dashed rgba(255, 255, 255, 0.18);
-    border-radius: 22px;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px dashed rgba(255, 255, 255, 0.22);
+    border-radius: 28px;
     height: 210px;
     position: relative;
     overflow: hidden;
@@ -424,19 +541,21 @@
 
   .upload-cell:active { transform: scale(0.975); }
   .upload-cell.has-face { border-style: solid; border-color: rgba(255, 255, 255, 0.35); }
-  .upload-cell.no-face { border-style: solid; border-color: rgba(255, 255, 255, 0.22); background-color: #161618; }
+  .upload-cell.no-face { border-style: solid; border-color: rgba(255, 255, 255, 0.22); background-color: rgba(255, 255, 255, 0.06); }
 
   .file-overlay-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 5; }
 
   .remove-photo-btn {
     position: absolute;
-    top: 8px;
-    right: 8px;
+    top: 10px;
+    right: 10px;
     z-index: 8;
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: rgba(0, 0, 0, 0.88);
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.28);
     color: #ffffff;
     display: none;
@@ -449,7 +568,7 @@
   .remove-photo-btn:active { transform: scale(0.88); background-color: #ffffff; color: #000000; }
   .remove-photo-btn svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; }
 
-  .figure-box { width: 54px; height: 54px; border-radius: 16px; background-color: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+  .figure-box { width: 56px; height: 56px; border-radius: 999px; background-color: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
   .figure-svg { width: 34px; height: 34px; stroke: #ffffff; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
   .anim-head-group { transform-origin: 17px 12px; animation: headTurnLoop 3.8s var(--ios-ease) infinite; }
   .anim-nose-tip { animation: noseShiftLoop 3.8s var(--ios-ease) infinite; }
@@ -464,8 +583,10 @@
     left: 8px;
     right: 8px;
     z-index: 4;
-    background: rgba(0, 0, 0, 0.84);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     color: #ffffff;
     font-size: 10px;
     padding: 5px 8px;
@@ -476,7 +597,7 @@
     pointer-events: none;
   }
 
-  .notice-banner { margin-top: 12px; background-color: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 16px; padding: 11px 13px; display: none; align-items: flex-start; gap: 9px; animation: iosCardEnter 0.35s var(--ios-spring); }
+  .notice-banner { margin-top: 12px; background-color: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-strong); border-radius: 22px; padding: 11px 13px; display: none; align-items: flex-start; gap: 9px; animation: iosCardEnter 0.35s var(--ios-spring); }
   .notice-banner svg { width: 16px; height: 16px; stroke: #ffffff; fill: none; stroke-width: 1.8; flex-shrink: 0; margin-top: 1px; }
   .notice-text { font-size: 12px; line-height: 1.4; color: #e5e5ea; }
 
@@ -484,14 +605,14 @@
   .control-group:last-child { margin-bottom: 0; }
   .control-label { font-size: 12.5px; color: #e5e5ea; margin-bottom: 7px; display: flex; align-items: center; gap: 8px; }
 
-  .state-icon-badge { width: 26px; height: 26px; border-radius: 8px; background-color: var(--surface-2); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: border-color 0.3s ease, background-color 0.3s ease; }
-  .state-icon-badge.good { border-color: rgba(255, 255, 255, 0.42); background-color: rgba(255, 255, 255, 0.09); }
+  .state-icon-badge { width: 28px; height: 28px; border-radius: 999px; background-color: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: border-color 0.3s ease, background-color 0.3s ease; }
+  .state-icon-badge.good { border-color: rgba(255, 255, 255, 0.42); background-color: rgba(255, 255, 255, 0.12); }
   .state-icon-badge svg { width: 14px; height: 14px; stroke: #ffffff; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
   .icon-morph { animation: smoothStateMorph 0.42s var(--ios-spring) both; }
   .icon-xs { width: 14px; height: 14px; stroke: var(--text-secondary); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
-  .segmented-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; background-color: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 3px; }
-  .seg-btn { background: transparent; color: var(--text-secondary); border: none; border-radius: 11px; padding: 8px 5px; font-size: 11.5px; cursor: pointer; transition: background-color 0.28s var(--ios-spring), color 0.28s var(--ios-spring), transform 0.2s var(--ios-spring); }
+  .segmented-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; background-color: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
+  .seg-btn { background: transparent; color: var(--text-secondary); border: none; border-radius: 999px; padding: 8px 5px; font-size: 11.5px; cursor: pointer; transition: background-color 0.28s var(--ios-spring), color 0.28s var(--ios-spring), transform 0.2s var(--ios-spring); }
   .seg-btn:active { transform: scale(0.95); }
   .seg-btn.active { background-color: #ffffff; color: #000000; }
 
@@ -517,27 +638,30 @@
   .btn-primary:disabled { opacity: 0.25; cursor: not-allowed; }
   .btn-primary:active:not(:disabled) { transform: scale(0.975); }
 
-  .btn-secondary { width: 100%; background-color: var(--surface-2); border: 1px solid var(--border); color: #ffffff; border-radius: 999px; padding: 14px 18px; font-size: 13.5px; cursor: pointer; flex-shrink: 0; transition: transform 0.22s var(--ios-spring), background-color 0.2s ease; }
-  .btn-secondary:active { transform: scale(0.98); background-color: var(--surface-3); }
+  .btn-secondary { width: 100%; background-color: rgba(255, 255, 255, 0.07); border: 1px solid var(--border); color: #ffffff; border-radius: 999px; padding: 14px 18px; font-size: 13.5px; cursor: pointer; flex-shrink: 0; transition: transform 0.22s var(--ios-spring), background-color 0.2s ease; }
+  .btn-secondary:active { transform: scale(0.98); background-color: rgba(255, 255, 255, 0.14); }
   .status-loader { text-align: center; font-size: 12px; color: var(--text-secondary); display: none; animation: pulseSubtle 1.5s infinite ease-in-out; }
-  .results-wrap { display: none; flex-direction: column; gap: 12px; }
+  .results-wrap { display: none; flex-direction: column; gap: 13px; }
 
-  .hero-score-card { background-color: #ffffff; color: #000000; border-radius: 28px; padding: 22px 18px 18px 18px; text-align: center; animation: iosCardEnter 0.45s var(--ios-spring) both; }
+  .hero-score-card { background-color: #ffffff; color: #000000; border-radius: 34px; padding: 22px 18px 18px 18px; text-align: center; animation: iosCardEnter 0.45s var(--ios-spring) both; }
   .hero-tag { display: inline-flex; align-items: center; gap: 6px; background-color: #000000; color: #ffffff; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px; }
   .score-number { font-size: 52px; line-height: 1; letter-spacing: -0.04em; color: #000000; }
   .score-number span { font-size: 20px; color: #636366; }
   .hero-desc { font-size: 12.5px; color: #48484a; margin-top: 6px; }
-  .potential-pill { margin-top: 14px; background-color: #f2f2f7; border-radius: 14px; padding: 10px 12px; font-size: 12.5px; color: #1c1c1e; display: flex; align-items: center; justify-content: space-between; }
+  .potential-pill { margin-top: 14px; background-color: #f2f2f7; border-radius: 20px; padding: 10px 14px; font-size: 12.5px; color: #1c1c1e; display: flex; align-items: center; justify-content: space-between; }
 
-  .tier-scale { margin-top: 12px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; background-color: #f2f2f7; padding: 4px; border-radius: 12px; }
-  .tier-cell { padding: 6px 2px; border-radius: 9px; font-size: 9.5px; color: #636366; text-align: center; line-height: 1.2; }
+  .tier-scale { margin-top: 12px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; background-color: #f2f2f7; padding: 4px; border-radius: 999px; }
+  .tier-cell { padding: 6px 2px; border-radius: 999px; font-size: 9.5px; color: #636366; text-align: center; line-height: 1.2; }
   .tier-cell.current { background-color: #000000; color: #ffffff; }
 
   .flow-feature-card {
-    background: linear-gradient(180deg, #17171b 0%, #0c0c0e 100%);
-    border: 1px solid rgba(255, 255, 255, 0.26);
-    border-radius: 26px;
-    padding: 18px;
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.025) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    border-radius: 34px;
+    padding: 19px;
     cursor: pointer;
     flex-shrink: 0;
     transition: transform 0.24s var(--ios-spring), border-color 0.22s ease;
@@ -563,31 +687,42 @@
   .flow-feature-card:active .flow-pill-btn { transform: scale(0.94); }
   .flow-pill-btn svg { width: 14px; height: 14px; stroke: #000000; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-  .flow-mini-diagram { margin-top: 10px; background-color: #080809; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px; padding: 10px; }
+  .flow-mini-diagram { margin-top: 10px; background-color: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 22px; padding: 10px; }
   .flow-mini-diagram svg { width: 100%; height: 52px; display: block; }
 
-  .overlay-toggle-card { background-color: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .overlay-toggle-card {
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.018) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 26px;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
   .toggle-info { display: flex; align-items: center; gap: 10px; }
-  .toggle-icon-box { width: 32px; height: 32px; border-radius: 10px; background-color: var(--surface-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .toggle-icon-box { width: 34px; height: 34px; border-radius: 999px; background-color: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .toggle-icon-box svg { width: 16px; height: 16px; stroke: #ffffff; fill: none; stroke-width: 1.8; }
   .toggle-title { font-size: 13px; color: #ffffff; }
   .toggle-sub { font-size: 11px; color: var(--text-secondary); margin-top: 1px; }
 
   .ios-switch { position: relative; width: 46px; height: 27px; flex-shrink: 0; }
   .ios-switch input { opacity: 0; width: 0; height: 0; }
-  .ios-slider { position: absolute; cursor: pointer; inset: 0; background-color: var(--surface-3); border: 1px solid var(--border); border-radius: 999px; transition: 0.28s var(--ios-spring); }
-  .ios-slider::before { content: ""; position: absolute; height: 21px; width: 21px; left: 2px; bottom: 2px; background-color: #8e8e93; border-radius: 50%; transition: 0.28s var(--ios-spring); }
+  .ios-slider { position: absolute; cursor: pointer; inset: 0; background-color: rgba(255, 255, 255, 0.12); border: 1px solid var(--border); border-radius: 999px; transition: 0.28s var(--ios-spring); }
+  .ios-slider::before { content: ""; position: absolute; height: 21px; width: 21px; left: 2px; bottom: 2px; background-color: #a1a1a6; border-radius: 50%; transition: 0.28s var(--ios-spring); }
   .ios-switch input:checked + .ios-slider { background-color: #ffffff; border-color: #ffffff; }
   .ios-switch input:checked + .ios-slider::before { transform: translateX(19px); background-color: #000000; }
 
-  .bw-table-wrap { background-color: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .bw-table-wrap { background-color: rgba(255, 255, 255, 0.045); border: 1px solid var(--border); border-radius: 24px; overflow: hidden; }
   .bw-table { width: 100%; border-collapse: collapse; font-size: 11.5px; text-align: left; }
-  .bw-table th { background-color: #19191b; color: var(--text-secondary); padding: 9px 10px; border-bottom: 1px solid var(--border); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .bw-table th { background-color: rgba(255, 255, 255, 0.06); color: var(--text-secondary); padding: 9px 10px; border-bottom: 1px solid var(--border); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.03em; }
   .bw-table td { padding: 8px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); color: #d1d1d6; }
   .bw-table tr:last-child td { border-bottom: none; }
   .bw-table tr.active-row td { background-color: #ffffff; color: #000000; }
 
-  /* Infinite Zoom Graph + Frosted Glass Nodes */
+  /* Infinite Zoom Graph + See-Through Frosted Glass Nodes */
   .node-canvas-wrap {
     position: relative;
     width: 100%;
@@ -599,7 +734,7 @@
     border: 1.5px solid rgba(255, 255, 255, 0.28);
     background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
     background-size: 22px 22px;
-    border-radius: 26px;
+    border-radius: 34px;
   }
 
   .node-world { position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: visible; transform-origin: 0 0; will-change: transform; }
@@ -609,28 +744,35 @@
     position: absolute;
     left: 0;
     top: 0;
-    width: 168px;
-    background-color: #121215;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    border-radius: 18px;
-    padding: 10px 12px;
+    width: 172px;
+    background-color: rgba(22, 22, 26, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 24px;
+    padding: 11px 13px;
     color: #ffffff;
     cursor: grab;
+    z-index: 5;
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.72);
     will-change: transform;
     transition: border-color 0.2s var(--ios-spring), box-shadow 0.2s var(--ios-spring);
   }
 
   .flow-node.glass-node {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.05) 100%);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.035) 100%);
+    backdrop-filter: blur(13px) saturate(170%);
+    -webkit-backdrop-filter: blur(13px) saturate(170%);
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.32);
     color: #ffffff;
+    z-index: 25;
   }
 
-  .flow-node.dragging { cursor: grabbing; border-color: #ffffff; z-index: 20; }
+  .flow-node.dragging {
+    cursor: grabbing;
+    border-color: #ffffff;
+    z-index: 40;
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
   .flow-node-top { display: flex; align-items: center; justify-content: space-between; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.72; margin-bottom: 3px; }
   .flow-node-title { font-size: 12.5px; line-height: 1.25; }
   .flow-node-val { font-size: 10.5px; opacity: 0.84; margin-top: 3px; line-height: 1.35; }
@@ -639,7 +781,7 @@
   .zoom-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
   .zoom-title { font-size: 13.5px; color: #ffffff; }
   .zoom-controls { display: flex; align-items: center; gap: 6px; }
-  .zoom-ctrl-btn { background-color: var(--surface-2); border: 1px solid var(--border); color: #ffffff; border-radius: 999px; padding: 6px 12px; font-size: 12px; cursor: pointer; transition: transform 0.18s var(--ios-spring); }
+  .zoom-ctrl-btn { background-color: rgba(255, 255, 255, 0.08); border: 1px solid var(--border); color: #ffffff; border-radius: 999px; padding: 6px 12px; font-size: 12px; cursor: pointer; transition: transform 0.18s var(--ios-spring); }
   .zoom-ctrl-btn:active { transform: scale(0.92); background-color: #ffffff; color: #000000; }
   .zoom-viewport { flex: 1; overflow: hidden; touch-action: none; display: flex; flex-direction: column; padding-top: 10px; }
 
@@ -648,15 +790,15 @@
   .telemetry-top { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; }
   .telemetry-name { display: flex; align-items: center; gap: 7px; color: #f2f2f7; }
   .telemetry-val { font-size: 11.5px; color: var(--text-secondary); }
-  .progress-track { width: 100%; height: 5px; background-color: var(--surface-2); border-radius: 999px; overflow: hidden; }
+  .progress-track { width: 100%; height: 5px; background-color: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; }
   .progress-fill { height: 100%; background-color: #ffffff; border-radius: 999px; width: 0%; transition: width 0.7s var(--ios-spring); }
 
   .acc-stack { display: flex; flex-direction: column; gap: 8px; }
-  .acc-card { background-color: var(--surface-2); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; transition: border-color 0.2s ease, background-color 0.2s ease; }
-  .acc-card.open { background-color: #161619; border-color: var(--border-strong); }
+  .acc-card { background-color: rgba(255, 255, 255, 0.045); border: 1px solid var(--border); border-radius: 24px; overflow: hidden; transition: border-color 0.2s ease, background-color 0.2s ease; }
+  .acc-card.open { background-color: rgba(255, 255, 255, 0.075); border-color: var(--border-strong); }
   .acc-trigger { width: 100%; background: transparent; border: none; color: #ffffff; padding: 13px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; cursor: pointer; }
   .acc-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
-  .acc-symbol { width: 30px; height: 30px; border-radius: 9px; background-color: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background-color 0.2s ease; }
+  .acc-symbol { width: 32px; height: 32px; border-radius: 999px; background-color: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background-color 0.2s ease; }
   .acc-card.open .acc-symbol { background-color: #ffffff; }
   .acc-symbol svg { width: 14.5px; height: 14.5px; stroke: #ffffff; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
   .acc-card.open .acc-symbol svg { stroke: #000000; }
@@ -667,7 +809,7 @@
   .status-chip.focus { background-color: transparent; border: 1px solid rgba(255, 255, 255, 0.25); color: #a1a1a6; }
   .chevron { width: 14px; height: 14px; stroke: var(--text-secondary); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s var(--ios-spring); }
   .acc-card.open .chevron { transform: rotate(180deg); stroke: #ffffff; }
-  .acc-body { display: none; padding: 0 14px 14px 53px; font-size: 12px; line-height: 1.54; color: #b0b0b5; animation: iosCardEnter 0.28s var(--ios-spring) both; }
+  .acc-body { display: none; padding: 0 14px 14px 55px; font-size: 12px; line-height: 1.54; color: #b0b0b5; animation: iosCardEnter 0.28s var(--ios-spring) both; }
   .acc-card.open .acc-body { display: block; }
   .acc-bullets { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
   .acc-bullet { display: flex; align-items: flex-start; gap: 6px; font-size: 11.5px; color: #d1d1d6; }
@@ -677,13 +819,13 @@
   /* Guides Library & Fullscreen 5-Page PDF Reader */
   .guide-cat-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
   .guide-cat-row::-webkit-scrollbar { display: none; }
-  .guide-cat-pill { background-color: var(--surface-2); border: 1px solid var(--border); color: var(--text-secondary); border-radius: 999px; padding: 6px 12px; font-size: 11px; white-space: nowrap; cursor: pointer; flex-shrink: 0; transition: all 0.22s var(--ios-spring); }
+  .guide-cat-pill { background-color: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: var(--text-secondary); border-radius: 999px; padding: 6px 12px; font-size: 11px; white-space: nowrap; cursor: pointer; flex-shrink: 0; transition: all 0.22s var(--ios-spring); }
   .guide-cat-pill.active { background-color: #ffffff; color: #000000; border-color: #ffffff; }
 
   .pdf-doc-item {
-    background-color: var(--surface-2);
+    background-color: rgba(255, 255, 255, 0.045);
     border: 1px solid var(--border);
-    border-radius: 20px;
+    border-radius: 24px;
     padding: 14px;
     display: flex;
     align-items: center;
@@ -693,9 +835,9 @@
     transition: transform 0.22s var(--ios-spring), border-color 0.2s ease, background-color 0.2s ease;
   }
 
-  .pdf-doc-item:active { transform: scale(0.98); border-color: #ffffff; background-color: #18181c; }
+  .pdf-doc-item:active { transform: scale(0.98); border-color: #ffffff; background-color: rgba(255, 255, 255, 0.09); }
   .pdf-doc-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-  .pdf-doc-badge { width: 38px; height: 44px; border-radius: 10px; background-color: #0b0b0d; border: 1px solid rgba(255, 255, 255, 0.22); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; font-size: 9px; letter-spacing: 0.04em; color: #ffffff; }
+  .pdf-doc-badge { width: 40px; height: 40px; border-radius: 999px; background-color: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.18); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #ffffff; }
   .pdf-doc-title { font-size: 13.5px; color: #ffffff; line-height: 1.3; }
   .pdf-doc-meta { font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
 
@@ -715,12 +857,12 @@
     justify-content: space-between;
     padding: calc(12px + env(safe-area-inset-top)) 14px 10px 14px;
     border-bottom: 1px solid var(--border);
-    background-color: rgba(10, 10, 12, 0.9);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background-color: rgba(10, 10, 12, 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
   }
 
-  .pdf-page-indicator { font-size: 11.5px; color: var(--text-secondary); background-color: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; }
+  .pdf-page-indicator { font-size: 11.5px; color: var(--text-secondary); background-color: rgba(255, 255, 255, 0.07); border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; }
 
   .pdf-scroll-area {
     flex: 1;
@@ -735,9 +877,9 @@
   .pdf-sheet-page {
     width: 100%;
     max-width: 460px;
-    background-color: #08080a;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
     border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 20px;
+    border-radius: 28px;
     padding: 22px 18px 16px 18px;
     display: flex;
     flex-direction: column;
@@ -747,7 +889,7 @@
 
   .pdf-h1 { font-size: 18px; line-height: 1.28; letter-spacing: -0.02em; color: #ffffff; text-transform: uppercase; }
   .pdf-lead { font-size: 13px; line-height: 1.48; color: #e5e5ea; }
-  .pdf-disclaimer { background-color: var(--surface-2); border-left: 2.5px solid #ffffff; padding: 10px 12px; border-radius: 8px; font-size: 11px; line-height: 1.48; color: #a1a1aa; }
+  .pdf-disclaimer { background-color: rgba(255, 255, 255, 0.05); border-left: 2.5px solid #ffffff; padding: 10px 12px; border-radius: 14px; font-size: 11px; line-height: 1.48; color: #a1a1aa; }
   .pdf-sec-title { font-size: 13.5px; color: #ffffff; text-transform: uppercase; letter-spacing: 0.02em; border-bottom: 1px solid rgba(255, 255, 255, 0.12); padding-bottom: 6px; margin-top: 2px; }
   .pdf-p { font-size: 12.5px; line-height: 1.56; color: #d1d1d6; }
   .pdf-list { display: flex; flex-direction: column; gap: 8px; }
@@ -756,64 +898,89 @@
   .pdf-footer-row { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 10px; margin-top: 4px; font-size: 10px; color: var(--text-tertiary); }
 
   /* Water & Anatomical Stomach */
-  .water-vessel-card { background-color: var(--surface); border: 1px solid var(--border); border-radius: 26px; padding: 18px 18px 20px 18px; display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+  .water-vessel-card {
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.018) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 34px;
+    padding: 18px 18px 20px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
   .stomach-vessel-box { width: 214px; height: 244px; position: relative; margin: 6px 0 12px 0; display: flex; align-items: center; justify-content: center; }
   .stomach-canvas { width: 214px; height: 244px; display: block; }
   .vessel-readout { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; text-align: center; padding-left: 18px; }
   .vessel-ml { font-size: 25px; letter-spacing: -0.03em; color: #ffffff; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9); }
   .vessel-sub { font-size: 10.5px; color: #d1d1d6; margin-top: 2px; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95); }
 
-  .water-actions-card { background-color: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 14px; flex-shrink: 0; }
+  .water-actions-card {
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.018) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 28px;
+    padding: 14px;
+    flex-shrink: 0;
+  }
   .water-quick-grid { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .water-add-btn { background-color: var(--surface-2); border: 1px solid var(--border); color: #ffffff; border-radius: 16px; padding: 12px 8px; font-size: 12.5px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; transition: transform 0.2s var(--ios-spring), background-color 0.2s ease, color 0.2s ease; }
+  .water-add-btn { background-color: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: #ffffff; border-radius: 22px; padding: 12px 8px; font-size: 12.5px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; transition: transform 0.2s var(--ios-spring), background-color 0.2s ease, color 0.2s ease; }
   .water-add-btn:active { transform: scale(0.94); background-color: #ffffff; color: #000000; }
   .water-add-btn span { font-size: 10px; opacity: 0.65; }
 
   .num-input-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-  .num-field { background-color: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 8px 10px; display: flex; flex-direction: column; gap: 3px; }
+  .num-field { background-color: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); border-radius: 20px; padding: 8px 11px; display: flex; flex-direction: column; gap: 3px; }
   .num-field label { font-size: 10px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.03em; }
   .num-field input { width: 100%; background: transparent; border: none; color: #ffffff; font-size: 15px; outline: none; }
 
   /* Macros (KBJU) Tab */
   .macro-grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
-  .macro-box { background-color: var(--surface-2); border: 1px solid var(--border); border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .macro-box { background-color: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); border-radius: 24px; padding: 13px; display: flex; flex-direction: column; gap: 6px; }
   .macro-box-top { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--text-secondary); }
   .macro-box-val { font-size: 15px; color: #ffffff; }
   .macro-preset-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
   .macro-preset-row::-webkit-scrollbar { display: none; }
-  .macro-chip { background-color: var(--surface-2); border: 1px solid var(--border); color: #e5e5ea; border-radius: 999px; padding: 7px 12px; font-size: 11px; white-space: nowrap; cursor: pointer; flex-shrink: 0; transition: transform 0.2s var(--ios-spring), background-color 0.2s ease; }
+  .macro-chip { background-color: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: #e5e5ea; border-radius: 999px; padding: 7px 12px; font-size: 11px; white-space: nowrap; cursor: pointer; flex-shrink: 0; transition: transform 0.2s var(--ios-spring), background-color 0.2s ease; }
   .macro-chip:active { transform: scale(0.94); background-color: #ffffff; color: #000000; }
 
   /* AI Lock & Chat */
-  .ai-lock-card { background-color: var(--surface); border: 1px solid var(--border-strong); border-radius: 26px; padding: 24px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-  .ai-lock-icon { width: 54px; height: 54px; border-radius: 16px; background-color: var(--surface-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
+  .ai-lock-card { background: linear-gradient(155deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--border-strong); border-radius: 34px; padding: 24px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .ai-lock-icon { width: 56px; height: 56px; border-radius: 999px; background-color: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
   .ai-lock-icon svg { width: 24px; height: 24px; stroke: #ffffff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .ai-lock-steps { width: 100%; background-color: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; text-align: left; display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: #d1d1d6; }
+  .ai-lock-steps { width: 100%; background-color: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); border-radius: 22px; padding: 12px 14px; text-align: left; display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: #d1d1d6; }
 
-  .ai-chat-shell { background-color: var(--surface); border: 1px solid var(--border); border-radius: 26px; padding: 16px; display: none; flex-direction: column; flex: 1; min-height: 420px; }
+  .ai-chat-shell { background: linear-gradient(155deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.018) 100%); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: 34px; padding: 16px; display: none; flex-direction: column; flex: 1; min-height: 420px; }
   .ai-chat-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-  .ai-clear-btn { background-color: var(--surface-2); border: 1px solid var(--border); color: var(--text-secondary); border-radius: 999px; padding: 6px 11px; font-size: 11px; cursor: pointer; }
+  .ai-clear-btn { background-color: rgba(255, 255, 255, 0.07); border: 1px solid var(--border); color: var(--text-secondary); border-radius: 999px; padding: 6px 11px; font-size: 11px; cursor: pointer; }
   .ai-clear-btn:active { background-color: #ffffff; color: #000000; }
   .ai-messages { flex: 1; overflow-y: auto; padding: 12px 2px; display: flex; flex-direction: column; gap: 10px; }
-  .ai-msg { max-width: 90%; padding: 12px 14px; border-radius: 18px; font-size: 12.5px; line-height: 1.52; white-space: pre-line; animation: iosCardEnter 0.28s var(--ios-spring) both; }
-  .ai-msg.bot { align-self: flex-start; background-color: var(--surface-2); border: 1px solid var(--border); color: #f2f2f7; border-bottom-left-radius: 6px; }
-  .ai-msg.user { align-self: flex-end; background-color: #ffffff; color: #000000; border-bottom-right-radius: 6px; }
+  .ai-msg { max-width: 90%; padding: 12px 15px; border-radius: 22px; font-size: 12.5px; line-height: 1.52; white-space: pre-line; animation: iosCardEnter 0.28s var(--ios-spring) both; }
+  .ai-msg.bot { align-self: flex-start; background-color: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: #f2f2f7; border-bottom-left-radius: 8px; }
+  .ai-msg.user { align-self: flex-end; background-color: #ffffff; color: #000000; border-bottom-right-radius: 8px; }
   .ai-chips-row { display: flex; gap: 6px; overflow-x: auto; padding: 6px 0 8px 0; scrollbar-width: none; }
   .ai-chips-row::-webkit-scrollbar { display: none; }
-  .ai-prompt-chip { background-color: var(--surface-2); border: 1px solid var(--border); color: #e5e5ea; border-radius: 999px; padding: 6px 11px; font-size: 11px; white-space: nowrap; cursor: pointer; flex-shrink: 0; }
+  .ai-prompt-chip { background-color: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: #e5e5ea; border-radius: 999px; padding: 6px 11px; font-size: 11px; white-space: nowrap; cursor: pointer; flex-shrink: 0; }
   .ai-prompt-chip:active { background-color: #ffffff; color: #000000; }
-  .ai-input-bar { display: flex; align-items: center; gap: 8px; background-color: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 999px; padding: 5px 6px 5px 14px; }
+  .ai-input-bar { display: flex; align-items: center; gap: 8px; background-color: rgba(255, 255, 255, 0.07); border: 1px solid var(--border-strong); border-radius: 999px; padding: 5px 6px 5px 14px; }
   .ai-input-bar input { flex: 1; background: transparent; border: none; color: #ffffff; font-size: 13px; outline: none; }
   .ai-send-btn { width: 34px; height: 34px; border-radius: 50%; background-color: #ffffff; color: #000000; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
   .ai-send-btn svg { width: 15px; height: 15px; stroke: #000000; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
   .social-links-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-  .social-card-link { background-color: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 10px 8px; color: #ffffff; text-decoration: none; font-size: 11.5px; display: flex; flex-direction: column; align-items: center; gap: 5px; transition: transform 0.2s var(--ios-spring), background-color 0.2s ease; }
+  .social-card-link { background-color: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); border-radius: 22px; padding: 11px 8px; color: #ffffff; text-decoration: none; font-size: 11.5px; display: flex; flex-direction: column; align-items: center; gap: 5px; transition: transform 0.2s var(--ios-spring), background-color 0.2s ease; }
   .social-card-link svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; }
   .social-card-link:active { transform: scale(0.95); background-color: #ffffff; color: #000000; }
 </style>
 </head>
 <body>
+<div class="edge-blur-top"></div>
+<div class="edge-blur-bottom"></div>
+<div class="ios-side-scroll-track">
+  <div class="ios-side-scroll-thumb" id="iosSideScrollThumb"></div>
+</div>
+
 <div class="app-shell">
   <header class="top-bar anim-in">
     <div class="brand-block">
@@ -1008,19 +1175,7 @@
           </div>
         </div>
         <div class="card-sub" style="margin-bottom: 0;" data-i18n="flowCardDesc">
-          Нажми + ZOOM, приближай 2 пальцами и перетаскивай узлы приоритетов вверх/вниз для симуляции тира.
-        </div>
-        <div class="flow-mini-diagram">
-          <svg viewBox="0 0 340 52" fill="none">
-            <rect x="4" y="12" width="76" height="28" rx="8" fill="#151517" stroke="rgba(255,255,255,0.28)"/>
-            <text x="42" y="29" fill="#ffffff" font-size="9" text-anchor="middle">0° + 90°</text>
-            <path d="M80 26 C102 26 108 26 130 26" stroke="rgba(255,255,255,0.55)" stroke-width="1.4"/>
-            <rect x="130" y="9" width="84" height="34" rx="9" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="1.2"/>
-            <text x="172" y="29" fill="#ffffff" font-size="9.5" text-anchor="middle">charlotteknows</text>
-            <path d="M214 26 C236 26 242 26 264 26" stroke="rgba(255,255,255,0.55)" stroke-width="1.4"/>
-            <rect x="264" y="12" width="72" height="28" rx="8" fill="#ffffff"/>
-            <text x="300" y="29" fill="#000000" font-size="9" text-anchor="middle">TIER • ZOOM</text>
-          </svg>
+          Нажми + ZOOM, приближай 2 пальцами и перетаскивай стеклянные узлы приоритетов вверх/вниз для смены тира.
         </div>
       </div>
 
@@ -1225,7 +1380,7 @@
         </div>
       </div>
 
-      <div class="potential-pill" style="width:100%; margin-top:2px; margin-bottom:0; background-color:var(--surface-2); color:#ffffff; border:1px solid var(--border);">
+      <div class="potential-pill" style="width:100%; margin-top:2px; margin-bottom:0; background-color:rgba(255,255,255,0.06); color:#ffffff; border:1px solid var(--border);">
         <span data-i18n="waterDailyProgress">Выпито за сегодня</span>
         <span id="waterDailyStat">1250 / 2650 мл</span>
       </div>
@@ -1275,7 +1430,7 @@
         </div>
       </div>
 
-      <div class="overlay-toggle-card" style="margin-top:12px; background-color:var(--surface-2);">
+      <div class="overlay-toggle-card" style="margin-top:12px;">
         <div class="toggle-info">
           <div>
             <div class="toggle-title" data-i18n="waterRemTitle">Напоминания о воде</div>
@@ -1318,20 +1473,8 @@
           <span>+ ZOOM</span>
         </div>
       </div>
-      <div class="card-sub" style="margin-bottom:0;" data-i18n="guideGraphDesc">
-        Открой граф, приближай 2 пальцами и перетаскивай узлы: вода, соль, кожа, волосы, глаза и челюсть.
-      </div>
-      <div class="flow-mini-diagram">
-        <svg viewBox="0 0 340 52" fill="none">
-          <rect x="4" y="12" width="84" height="28" rx="8" fill="#151517" stroke="rgba(255,255,255,0.28)"/>
-          <text x="46" y="29" fill="#ffffff" font-size="8.5" text-anchor="middle">ВОДА • СОЛЬ</text>
-          <path d="M88 26 C106 26 112 26 128 26" stroke="rgba(255,255,255,0.55)" stroke-width="1.4"/>
-          <rect x="128" y="9" width="84" height="34" rx="9" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="1.2"/>
-          <text x="170" y="29" fill="#ffffff" font-size="9" text-anchor="middle">КОЖА • ВОЛОСЫ</text>
-          <path d="M212 26 C230 26 236 26 254 26" stroke="rgba(255,255,255,0.55)" stroke-width="1.4"/>
-          <rect x="254" y="12" width="82" height="28" rx="8" fill="#ffffff"/>
-          <text x="295" y="29" fill="#000000" font-size="8.5" text-anchor="middle">ГЛАЗА • ЧЕЛЮСТЬ</text>
-        </svg>
+      <div class="card-sub" style="margin-bottom: 0;" data-i18n="guideGraphDesc">
+        Открой граф, приближай 2 пальцами и перетаскивай стеклянные узлы приоритетов вверх/вниз для смены главного фокуса.
       </div>
     </div>
 
@@ -1444,7 +1587,7 @@
         </div>
       </div>
 
-      <div class="overlay-toggle-card" style="margin-top:10px; background-color:var(--surface-2);">
+      <div class="overlay-toggle-card" style="margin-top:10px;">
         <div class="toggle-info">
           <div>
             <div class="toggle-title" data-i18n="setSoundTitle">Звуки нажатий</div>
@@ -1457,7 +1600,7 @@
         </label>
       </div>
 
-      <div class="overlay-toggle-card" style="margin-top:10px; background-color:var(--surface-2);">
+      <div class="overlay-toggle-card" style="margin-top:10px;">
         <div class="toggle-info">
           <div>
             <div class="toggle-title" data-i18n="setVibroTitle">Мягкая вибрация</div>
@@ -1494,34 +1637,39 @@
   </div>
 </div>
 
-<!-- iOS Dynamic Dock & Auto-hiding Home Pill -->
+<!-- iOS Liquid Glass Morphing Orb -> Capsule Dock -->
 <div class="ios-dock-anchor" id="iosDockAnchor">
-  <div class="ios-dock-sheet" id="iosDockSheet">
-    <button type="button" class="ios-dock-item active" id="dock-rating" onclick="switchTab('rating')">
-      <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-      <span data-i18n="navRating">Рейтинг</span>
-    </button>
-    <button type="button" class="ios-dock-item" id="dock-macros" onclick="switchTab('macros')">
-      <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-      <span data-i18n="navMacros">КБЖУ</span>
-    </button>
-    <button type="button" class="ios-dock-item" id="dock-water" onclick="switchTab('water')">
-      <svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-      <span data-i18n="navWater">Вода</span>
-    </button>
-    <button type="button" class="ios-dock-item" id="dock-guides" onclick="switchTab('guides')">
-      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      <span data-i18n="navGuides">Гайды</span>
-    </button>
-    <button type="button" class="ios-dock-item" id="dock-ai" onclick="switchTab('ai')">
-      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      <span data-i18n="navAi">ИИ</span>
+  <div class="ios-morph-capsule" id="iosMorphCapsule">
+    <div class="ios-dock-items-row" id="iosDockSheet">
+      <button type="button" class="ios-dock-item active" id="dock-rating" onclick="switchTab('rating')">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span data-i18n="navRating">Рейтинг</span>
+      </button>
+      <button type="button" class="ios-dock-item" id="dock-macros" onclick="switchTab('macros')">
+        <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        <span data-i18n="navMacros">КБЖУ</span>
+      </button>
+      <button type="button" class="ios-dock-item" id="dock-water" onclick="switchTab('water')">
+        <svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+        <span data-i18n="navWater">Вода</span>
+      </button>
+      <button type="button" class="ios-dock-item" id="dock-guides" onclick="switchTab('guides')">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span data-i18n="navGuides">Гайды</span>
+      </button>
+      <button type="button" class="ios-dock-item" id="dock-ai" onclick="switchTab('ai')">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span data-i18n="navAi">ИИ</span>
+      </button>
+    </div>
+
+    <button type="button" class="ios-orb-trigger" onclick="toggleIosDock()" aria-label="Menu">
+      <span class="ios-orb-dot"></span>
+      <span class="ios-orb-dot"></span>
+      <span class="ios-orb-dot"></span>
+      <span class="ios-orb-close">✕</span>
     </button>
   </div>
-  <button type="button" class="ios-home-pill" onclick="toggleIosDock()" aria-label="Navigation">
-    <span class="ios-home-bar-line"></span>
-    <span data-i18n="dockMenuHint">Разделы</span>
-  </button>
 </div>
 
 <!-- Fullscreen 5-Page PDF Reader Modal -->
@@ -1676,7 +1824,6 @@
       navWater: "Hydro",
       navGuides: "Guides",
       navAi: "AI",
-      dockMenuHint: "Sections",
       backPlain: "Back",
       step1: "step 01 • projection upload",
       photoTitle: "Front & side profile",
@@ -1705,8 +1852,8 @@
       potLabel: "Realistic potential ceiling",
       flowBadge: "interactive graph",
       flowCardTitle: "Tier & priority schema",
-      flowCardDesc: "Tap + ZOOM, pinch with 2 fingers, and drag priority nodes up or down to simulate tier shifts.",
-      flowHint: "Pinch with 2 fingers to zoom • Drag blocks freely",
+      flowCardDesc: "Tap + ZOOM, pinch with 2 fingers, and drag frosted glass priority nodes up or down to shift your tier.",
+      flowHint: "Pinch with 2 fingers to zoom • Drag glass blocks ↑↓",
       overlayTitle: "Facial overlay & measurements",
       overlaySub: "Lines, ratios & angles mapped on photo",
       metricsBadge: "facial telemetry",
@@ -1766,7 +1913,7 @@
       waterRemSub: "Every 90 min (stops 2.5h before sleep)",
       guideGraphBadge: "interactive map",
       guideGraphTitle: "Looksmaxxing connections schema",
-      guideGraphDesc: "Open the graph, pinch with 2 fingers to zoom, and drag nodes: water, salt, skin, hair, eyes, and jaw.",
+      guideGraphDesc: "Open the graph, pinch with 2 fingers to zoom, and drag frosted glass priority nodes up or down to shift your focus.",
       baseGuideBadge: "charlotteknows archive • 5 pages / guide",
       baseGuideTitle: "Protocols library",
       baseGuideSub: "Tap any protocol to open a fullscreen 5-page PDF document with anatomy, tables, and routines.",
@@ -1803,7 +1950,6 @@
       navWater: "Вода",
       navGuides: "Гайды",
       navAi: "ИИ",
-      dockMenuHint: "Разделы",
       backPlain: "Назад",
       step1: "шаг 01 • загрузка проекций",
       photoTitle: "Анфас и боковой профиль",
@@ -1832,8 +1978,8 @@
       potLabel: "Потенциал при проработке",
       flowBadge: "интерактивный граф",
       flowCardTitle: "Схема тиров и приоритетов",
-      flowCardDesc: "Нажми + ZOOM, приближай 2 пальцами и перетаскивай узлы приоритетов вверх/вниз для симуляции тира.",
-      flowHint: "Приближай 2 пальцами • Перетаскивай блоки без ограничений",
+      flowCardDesc: "Нажми + ZOOM, приближай 2 пальцами и перетаскивай стеклянные узлы приоритетов вверх/вниз для смены тира.",
+      flowHint: "Приближай 2 пальцами • Двигай стеклянные блоки ↑↓",
       overlayTitle: "Разметка и замеры на фото",
       overlaySub: "Оси, пропорции и углы поверх лица",
       metricsBadge: "телеметрия лица",
@@ -1893,7 +2039,7 @@
       waterRemSub: "Каждые 90 мин (стоп за 2.5 ч до сна)",
       guideGraphBadge: "интерактивная карта",
       guideGraphTitle: "Схема связей луксмаксинга",
-      guideGraphDesc: "Открой граф, приближай 2 пальцами и перетаскивай узлы: вода, соль, кожа, волосы, глаза и челюсть.",
+      guideGraphDesc: "Открой граф, приближай 2 пальцами и перетаскивай стеклянные узлы приоритетов вверх/вниз для смены главного фокуса.",
       baseGuideBadge: "архив charlotteknows • 5 стр / гайд",
       baseGuideTitle: "Библиотека протоколов",
       baseGuideSub: "Нажми на любой протокол, чтобы открыть полноэкранный 5-страничный PDF-документ с анатомией, схемами и таблицами.",
@@ -1969,10 +2115,31 @@
     }
   }
 
+  /* Liquid Glass Orb -> Capsule & Edge Collision Bounce Physics */
+  var dockHideTimer = null;
+  var sideThumbTimer = null;
+  var lastBounceTime = 0;
+  var prevScrollPos = 0;
+  var prevScrollTs = performance.now();
+
+  function revealIosOrbTemporarily() {
+    var anchor = document.getElementById('iosDockAnchor');
+    if (!anchor) return;
+    anchor.classList.add('visible');
+    if (dockHideTimer) clearTimeout(dockHideTimer);
+    if (!anchor.classList.contains('expanded')) {
+      dockHideTimer = setTimeout(function() {
+        if (!anchor.classList.contains('expanded')) {
+          anchor.classList.remove('visible');
+        }
+      }, 3600);
+    }
+  }
+
   function toggleIosDock(forceState) {
     var anchor = document.getElementById('iosDockAnchor');
     if (!anchor) return;
-    anchor.classList.remove('scroll-hidden');
+    anchor.classList.add('visible');
     playUiClick(640);
     triggerHaptic('light');
     if (typeof forceState === 'boolean') {
@@ -1980,22 +2147,100 @@
     } else {
       anchor.classList.toggle('expanded');
     }
+    if (!anchor.classList.contains('expanded')) {
+      revealIosOrbTemporarily();
+    } else if (dockHideTimer) {
+      clearTimeout(dockHideTimer);
+    }
   }
 
-  var lastScrollY = 0;
-  function handleAnyScroll(scrollTopVal) {
-    var anchor = document.getElementById('iosDockAnchor');
-    if (!anchor || anchor.classList.contains('expanded')) return;
-    if (scrollTopVal > lastScrollY + 12 && scrollTopVal > 50) {
-      anchor.classList.add('scroll-hidden');
-    } else if (scrollTopVal < lastScrollY - 8 || scrollTopVal <= 30) {
-      anchor.classList.remove('scroll-hidden');
+  function triggerEdgeBounce(direction, velocity) {
+    var now = Date.now();
+    if (now - lastBounceTime < 420) return;
+    lastBounceTime = now;
+
+    var force = Math.min(24, Math.max(10, Math.round(velocity * 12)));
+    var shiftY = direction === 'bottom' ? -force : force;
+
+    var container = currentTab === 'rating'
+      ? document.querySelector('.app-shell')
+      : document.getElementById('tab-' + currentTab);
+    var capsule = document.getElementById('iosMorphCapsule');
+    var thumb = document.getElementById('iosSideScrollThumb');
+
+    triggerHaptic('light');
+
+    if (container) {
+      container.style.transform = 'translate3d(0, ' + shiftY + 'px, 0)';
+      setTimeout(function() {
+        container.style.transform = 'translate3d(0, 0, 0)';
+      }, 150);
     }
-    lastScrollY = scrollTopVal;
+
+    if (capsule) {
+      var anchor = document.getElementById('iosDockAnchor');
+      if (anchor) anchor.classList.add('visible');
+      capsule.style.transform = direction === 'bottom'
+        ? 'translate3d(0, 5px, 0) scale(1.16, 0.82)'
+        : 'translate3d(0, -5px, 0) scale(1.16, 0.82)';
+      setTimeout(function() {
+        capsule.style.transform = 'translate3d(0, 0, 0) scale(1, 1)';
+      }, 180);
+    }
+
+    if (thumb) {
+      thumb.style.transform = thumb.style.transform.replace(/scaleY\([^)]+\)/g, '') + ' scaleY(0.58)';
+    }
+  }
+
+  function updateSideScrollIndicator(scrollTop, maxScroll, velocity) {
+    var thumb = document.getElementById('iosSideScrollThumb');
+    var track = document.querySelector('.ios-side-scroll-track');
+    if (!thumb || !track || maxScroll <= 10) return;
+
+    var ratio = Math.max(0, Math.min(1, scrollTop / maxScroll));
+    var travel = Math.max(0, track.clientHeight - 36);
+    var y = Math.round(ratio * travel);
+
+    thumb.classList.add('visible');
+    thumb.style.transform = 'translate3d(0, ' + y + 'px, 0) scaleY(1)';
+
+    if (sideThumbTimer) clearTimeout(sideThumbTimer);
+    sideThumbTimer = setTimeout(function() {
+      thumb.classList.remove('visible');
+    }, 1200);
+
+    if (velocity > 1.15) {
+      if (scrollTop >= maxScroll - 2) {
+        triggerEdgeBounce('bottom', velocity);
+      } else if (scrollTop <= 2) {
+        triggerEdgeBounce('top', velocity);
+      }
+    }
+  }
+
+  function handleAnyScroll(scrollTopVal, maxScrollVal) {
+    var now = performance.now();
+    var dt = Math.max(8, now - prevScrollTs);
+    var velocity = Math.abs(scrollTopVal - prevScrollPos) / dt;
+    prevScrollPos = scrollTopVal;
+    prevScrollTs = now;
+
+    if (scrollTopVal > 12) {
+      revealIosOrbTemporarily();
+    }
+
+    var maxS = typeof maxScrollVal === 'number'
+      ? maxScrollVal
+      : Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+    updateSideScrollIndicator(scrollTopVal, maxS, velocity);
   }
 
   window.addEventListener('scroll', function() {
-    handleAnyScroll(window.scrollY || document.documentElement.scrollTop);
+    var st = window.scrollY || document.documentElement.scrollTop;
+    var maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    handleAnyScroll(st, maxS);
   }, { passive: true });
 
   function switchTab(tabName) {
@@ -2015,7 +2260,9 @@
       if (tabName !== 'rating') {
         targetView.classList.add('fullscreen-sheet');
         targetView.scrollTop = 0;
-        targetView.onscroll = function() { handleAnyScroll(targetView.scrollTop); };
+        targetView.onscroll = function() {
+          handleAnyScroll(targetView.scrollTop, Math.max(1, targetView.scrollHeight - targetView.clientHeight));
+        };
       }
     }
 
@@ -2192,7 +2439,8 @@
     macroState.eatenC = 0;
     recalcMacros();
   }
-
+</script>
+<script>
   /* 5-PAGE PDF PROTOCOLS LIBRARY */
   var activeGuideCategory = 'all';
   var PDF_PROTOCOLS = [
@@ -2515,219 +2763,224 @@
         {
           h1: '2. БАЗОВЫЙ СТЕК МИКРОНУТРИЕНТОВ ДЛЯ ВНЕШНОСТИ',
           lead: 'Нутриенты с доказанным влиянием на кожу, костную ткань и восстановление.',
-table: {
-headers: ['Нутриент', 'Дозировка', 'Время приёма', 'Целевой эффект'],
-rows: [
-['Витамин D3 + K2 (MK-7)', '2000–4000 МЕ + 100 мкг', 'Утром с жирной пищей', 'Плотность костной ткани и иммунитет кожи'],
-['Омега-3 (EPA / DHA)', '1000–1500 мг суммы', 'Днём во время еды', 'Липидный барьер кожи, снижение воспалений'],
-['Магний глицинат', '300–400 мг', 'За 40 мин до сна', 'Глубокий сон, снижение кортизола и отёков'],
-['Цинк пиколинат + Вит. C', '15–20 мг + 500 мг', 'После обеда', 'Контроль себума и синтез проколлагена']
-]
-}
-},
-{
-h1: '3. КАК ПЕРЕУЧИТЬСЯ СПАТЬ НА СПИНЕ',
-lead: 'Практический алгоритм перехода на симметричное положение сна за 10–14 дней.',
-bullets: [
-'Подбор подушки: используй невысокую ортопедическую подушку с анатомическим валиком под шею (высота 8–10 см), чтобы голова не заваливалась вбок.',
-'Фиксация корпуса: подложи свёрнутое полотенце или небольшую подушку под колени — это снимает нагрузку с поясницы и убирает рефлекторное желание перевернуться на живот.',
-'Гигиена ткани: наволочка из натурального шёлка или гладкого тенселя снижает трение кожи и заломы.'
-]
-},
-{
-h1: '4. ВЕЧЕРНИЙ РИТУАЛ СНИЖЕНИЯ КОРТИЗОЛА',
-lead: 'Подготовка нервной системы к глубокому восстановлению.',
-bullets: [
-'Световой режим: за 60 минут до сна переводи экраны в тёплый спектр и приглушай верхний свет.',
-'Температура в спальне: прохладный воздух (18–20 °C) ускоряет засыпание и уменьшает утреннюю пастозность.'
-]
-},
-{
-h1: '5. БЕЗОПАСНЫЙ ПРИЁМ ДОБАВОК',
-lead: 'Правила разумного использования нутриентов.',
-bullets: [
-'Не принимай цинк натощак — это вызывает тошноту; курс цинка составляет 4–8 недель с перерывом.',
-'Перед длительным приёмом высоких доз витамина D3 или железа рекомендуется сдать анализ крови (25-OH-D и ферритин).'
-]
-}
-]
-}
-];
-function renderGuidesLibrary() {
-  var isEn = lang === 'en';
-  var cats = [
-    { id: 'all', label: isEn ? 'All PDFs' : 'Все PDF' },
-    { id: 'water', label: isEn ? 'Water & Salt' : 'Вода и соль' },
-    { id: 'skin', label: isEn ? 'Skin & Acne' : 'Кожа и акне' },
-    { id: 'hair', label: isEn ? 'Hair & Shampoo' : 'Волосы и шампунь' },
-    { id: 'eyes', label: isEn ? 'Eyes & Brows' : 'Глаза и брови' },
-    { id: 'jaw', label: isEn ? 'Jaw & Posture' : 'Челюсть и осанка' },
-    { id: 'habits', label: isEn ? 'Sleep & Supps' : 'Сон и добавки' }
+          table: {
+            headers: ['Нутриент', 'Дозировка', 'Время приёма', 'Целевой эффект'],
+            rows: [
+              ['Витамин D3 + K2 (MK-7)', '2000–4000 МЕ + 100 мкг', 'Утром с жирной пищей', 'Плотность костной ткани и иммунитет кожи'],
+              ['Омега-3 (EPA / DHA)', '1000–1500 мг суммы', 'Днём во время еды', 'Липидный барьер кожи, снижение воспалений'],
+              ['Магний глицинат', '300–400 мг', 'За 40 мин до сна', 'Глубокий сон, снижение кортизола и отёков'],
+              ['Цинк пиколинат + Вит. C', '15–20 мг + 500 мг', 'После обеда', 'Контроль себума и синтез проколлагена']
+            ]
+          }
+        },
+        {
+          h1: '3. КАК ПЕРЕУЧИТЬСЯ СПАТЬ НА СПИНЕ',
+          lead: 'Практический алгоритм перехода на симметричное положение сна за 10–14 дней.',
+          bullets: [
+            'Подбор подушки: используй невысокую ортопедическую подушку с анатомическим валиком под шею (высота 8–10 см), чтобы голова не заваливалась вбок.',
+            'Фиксация корпуса: подложи свёрнутое полотенце или небольшую подушку под колени — это снимает нагрузку с поясницы и убирает рефлекторное желание перевернуться на живот.',
+            'Гигиена ткани: наволочка из натурального шёлка или гладкого тенселя снижает трение кожи и заломы.'
+          ]
+        },
+        {
+          h1: '4. ВЕЧЕРНИЙ РИТУАЛ СНИЖЕНИЯ КОРТИЗОЛА',
+          lead: 'Подготовка нервной системы к глубокому восстановлению.',
+          bullets: [
+            'Световой режим: за 60 минут до сна переводи экраны в тёплый спектр и приглушай верхний свет.',
+            'Температура в спальне: прохладный воздух (18–20 °C) ускоряет засыпание и уменьшает утреннюю пастозность.'
+          ]
+        },
+        {
+          h1: '5. БЕЗОПАСНЫЙ ПРИЁМ ДОБАВОК',
+          lead: 'Правила разумного использования нутриентов.',
+          bullets: [
+            'Не принимай цинк натощак — это вызывает тошноту; курс цинка составляет 4–8 недель с перерывом.',
+            'Перед длительным приёмом высоких доз витамина D3 или железа рекомендуется сдать анализ крови (25-OH-D и ферритин).'
+          ]
+        }
+      ]
+    }
   ];
 
-  var catRow = document.getElementById('guideCategoryRow');
-  if (catRow) {
-    catRow.innerHTML = '';
-    cats.forEach(function(c) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'guide-cat-pill' + (activeGuideCategory === c.id ? ' active' : '');
-      btn.textContent = c.label;
-      btn.onclick = function() {
-        activeGuideCategory = c.id;
-        playUiClick(610);
-        triggerHaptic('light');
-        renderGuidesLibrary();
-      };
-      catRow.appendChild(btn);
+  function renderGuidesLibrary() {
+    var isEn = lang === 'en';
+    var cats = [
+      { id: 'all', label: isEn ? 'All PDFs' : 'Все PDF' },
+      { id: 'water', label: isEn ? 'Water & Salt' : 'Вода и соль' },
+      { id: 'skin', label: isEn ? 'Skin & Acne' : 'Кожа и акне' },
+      { id: 'hair', label: isEn ? 'Hair & Shampoo' : 'Волосы и шампунь' },
+      { id: 'eyes', label: isEn ? 'Eyes & Brows' : 'Глаза и брови' },
+      { id: 'jaw', label: isEn ? 'Jaw & Posture' : 'Челюсть и осанка' },
+      { id: 'habits', label: isEn ? 'Sleep & Supps' : 'Сон и добавки' }
+    ];
+
+    var catRow = document.getElementById('guideCategoryRow');
+    if (catRow) {
+      catRow.innerHTML = '';
+      cats.forEach(function(c) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'guide-cat-pill' + (activeGuideCategory === c.id ? ' active' : '');
+        btn.textContent = c.label;
+        btn.onclick = function() {
+          activeGuideCategory = c.id;
+          playUiClick(610);
+          triggerHaptic('light');
+          renderGuidesLibrary();
+        };
+        catRow.appendChild(btn);
+      });
+    }
+
+    var searchEl = document.getElementById('guideSearchInput');
+    var clearBtn = document.getElementById('guideSearchClear');
+    var query = searchEl ? searchEl.value.trim().toLowerCase() : '';
+    if (clearBtn) clearBtn.style.display = query.length > 0 ? 'block' : 'none';
+
+    var filtered = PDF_PROTOCOLS.filter(function(g) {
+      var catMatch = activeGuideCategory === 'all' || g.cat === activeGuideCategory;
+      if (!catMatch) return false;
+      if (!query) return true;
+      var fullStr = [
+        g.code, g.titleRu, g.titleEn, g.subRu, g.subEn,
+        g.pages.map(function(p) { return p.h1 + ' ' + p.lead + ' ' + (p.bullets || []).join(' '); }).join(' ')
+      ].join(' ').toLowerCase();
+      return fullStr.indexOf(query) !== -1;
+    });
+
+    var listEl = document.getElementById('libraryGuidesList');
+    if (!listEl) return;
+    listEl.innerHTML = '';
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<div style="text-align:center; padding:18px 10px; font-size:12.5px; color:#98989d;">' +
+        (isEn ? 'No PDF protocols matched your search.' : 'По этому запросу протоколов не найдено.') + '</div>';
+      return;
+    }
+
+    filtered.forEach(function(doc) {
+      var item = document.createElement('div');
+      item.className = 'pdf-doc-item';
+      item.onclick = function() { openPdfReader(doc); };
+
+      var title = isEn ? doc.titleEn : doc.titleRu;
+      var sub = isEn ? doc.subEn : doc.subRu;
+
+      item.innerHTML =
+        '<div class="pdf-doc-left">' +
+          '<div class="pdf-doc-badge">' +
+            '<svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:#ffffff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;">' +
+              '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>' +
+              '<polyline points="14 2 14 8 20 8"/>' +
+            '</svg>' +
+          '</div>' +
+          '<div style="min-width:0;">' +
+            '<div class="pdf-doc-title">' + title + '</div>' +
+            '<div class="pdf-doc-meta">' + sub + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<svg style="width:16px;height:16px;stroke:#98989f;fill:none;stroke-width:2;flex-shrink:0;" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>';
+
+      listEl.appendChild(item);
     });
   }
 
-  var searchEl = document.getElementById('guideSearchInput');
-  var clearBtn = document.getElementById('guideSearchClear');
-  var query = searchEl ? searchEl.value.trim().toLowerCase() : '';
-  if (clearBtn) clearBtn.style.display = query.length > 0 ? 'block' : 'none';
-
-  var filtered = PDF_PROTOCOLS.filter(function(g) {
-    var catMatch = activeGuideCategory === 'all' || g.cat === activeGuideCategory;
-    if (!catMatch) return false;
-    if (!query) return true;
-    var fullStr = [
-      g.code, g.titleRu, g.titleEn, g.subRu, g.subEn,
-      g.pages.map(function(p) { return p.h1 + ' ' + p.lead + ' ' + (p.bullets || []).join(' '); }).join(' ')
-    ].join(' ').toLowerCase();
-    return fullStr.indexOf(query) !== -1;
-  });
-
-  var listEl = document.getElementById('libraryGuidesList');
-  if (!listEl) return;
-  listEl.innerHTML = '';
-
-  if (filtered.length === 0) {
-    listEl.innerHTML = '<div style="text-align:center; padding:18px 10px; font-size:12.5px; color:#98989d;">' +
-      (isEn ? 'No PDF protocols matched your search.' : 'По этому запросу протоколов не найдено.') + '</div>';
-    return;
+  function filterGuides() { renderGuidesLibrary(); }
+  function clearGuideSearch() {
+    var searchEl = document.getElementById('guideSearchInput');
+    if (searchEl) searchEl.value = '';
+    renderGuidesLibrary();
   }
 
-  filtered.forEach(function(doc) {
-    var item = document.createElement('div');
-    item.className = 'pdf-doc-item';
-    item.onclick = function() { openPdfReader(doc); };
+  function openPdfReader(doc) {
+    playUiClick(680);
+    triggerHaptic('medium');
+    var modal = document.getElementById('pdfReaderModal');
+    var area = document.getElementById('pdfScrollArea');
+    var ind = document.getElementById('pdfPageIndicator');
+    if (!modal || !area) return;
 
-    var title = isEn ? doc.titleEn : doc.titleRu;
-    var sub = isEn ? doc.subEn : doc.subRu;
+    var isEn = lang === 'en';
+    var docTitle = isEn ? doc.titleEn : doc.titleRu;
+    var docSub = isEn ? doc.subEn : doc.subRu;
+    var totalPages = doc.pages.length;
 
-    item.innerHTML =
-      '<div class="pdf-doc-left">' +
-        '<div class="pdf-doc-badge"><span>PDF</span><span style="opacity:0.6;font-size:8px;margin-top:2px;">5 СТР</span></div>' +
-        '<div style="min-width:0;">' +
-          '<div class="pdf-doc-title">' + title + '</div>' +
-          '<div class="pdf-doc-meta">' + sub + '</div>' +
-        '</div>' +
-      '</div>' +
-      '<svg style="width:16px;height:16px;stroke:#98989f;fill:none;stroke-width:2;flex-shrink:0;" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>';
+    if (ind) ind.textContent = '1 / ' + totalPages;
+    area.innerHTML = '';
 
-    listEl.appendChild(item);
-  });
-}
+    doc.pages.forEach(function(pg, idx) {
+      var pageDiv = document.createElement('article');
+      pageDiv.className = 'pdf-sheet-page';
 
-function filterGuides() { renderGuidesLibrary(); }
-function clearGuideSearch() {
-  var searchEl = document.getElementById('guideSearchInput');
-  if (searchEl) searchEl.value = '';
-  renderGuidesLibrary();
-}
+      var html = '';
+      if (idx === 0) {
+        html +=
+          '<div style="font-size:10px;color:#98989f;letter-spacing:0.06em;text-transform:uppercase;">CHARLOTTEKNOWS PROTOCOL • ' + doc.code + '</div>' +
+          '<h1 class="pdf-h1">' + docTitle + '</h1>' +
+          '<p class="pdf-lead">' + docSub + '</p>' +
+          '<div class="pdf-disclaimer">' +
+            (isEn
+              ? 'DISCLAIMER: This analytical protocol is for educational and informational purposes only and does not constitute medical advice.'
+              : 'ДИСКЛЕЙМЕР: Настоящий справочно-аналитический протокол носит исключительно информационно-образовательный характер и не является индивидуальной медицинской рекомендацией.') +
+          '</div>';
+      }
 
-function openPdfReader(doc) {
-  playUiClick(680);
-  triggerHaptic('medium');
-  var modal = document.getElementById('pdfReaderModal');
-  var area = document.getElementById('pdfScrollArea');
-  var ind = document.getElementById('pdfPageIndicator');
-  if (!modal || !area) return;
+      html += '<h2 class="pdf-sec-title">' + pg.h1 + '</h2>';
+      html += '<p class="pdf-p">' + pg.lead + '</p>';
 
-  var isEn = lang === 'en';
-  var docTitle = isEn ? doc.titleEn : doc.titleRu;
-  var docSub = isEn ? doc.subEn : doc.subRu;
-  var totalPages = doc.pages.length;
+      if (pg.bullets && pg.bullets.length > 0) {
+        html += '<div class="pdf-list">';
+        pg.bullets.forEach(function(b) {
+          html += '<div class="pdf-list-item">' + b + '</div>';
+        });
+        html += '</div>';
+      }
 
-  if (ind) ind.textContent = '1 / ' + totalPages;
-  area.innerHTML = '';
+      if (pg.table) {
+        html += '<div class="bw-table-wrap"><table class="bw-table"><thead><tr>';
+        pg.table.headers.forEach(function(h) { html += '<th>' + h + '</th>'; });
+        html += '</tr></thead><tbody>';
+        pg.table.rows.forEach(function(r) {
+          html += '<tr>' + r.map(function(c) { return '<td>' + c + '</td>'; }).join('') + '</tr>';
+        });
+        html += '</tbody></table></div>';
+      }
 
-  doc.pages.forEach(function(pg, idx) {
-    var pageDiv = document.createElement('article');
-    pageDiv.className = 'pdf-sheet-page';
-
-    var html = '';
-    if (idx === 0) {
       html +=
-        '<div style="font-size:10px;color:#98989f;letter-spacing:0.06em;text-transform:uppercase;">CHARLOTTEKNOWS PROTOCOL • ' + doc.code + '</div>' +
-        '<h1 class="pdf-h1">' + docTitle + '</h1>' +
-        '<p class="pdf-lead">' + docSub + '</p>' +
-        '<div class="pdf-disclaimer">' +
-          (isEn
-            ? 'DISCLAIMER: This analytical protocol is for educational and informational purposes only and does not constitute medical advice.'
-            : 'ДИСКЛЕЙМЕР: Настоящий справочно-аналитический протокол носит исключительно информационно-образовательный характер и не является индивидуальной медицинской рекомендацией.') +
+        '<div class="pdf-footer-row">' +
+          '<span>© charlotteknows, 2026 • ' + doc.code + '</span>' +
+          '<span>' + (idx + 1) + ' / ' + totalPages + '</span>' +
         '</div>';
-    }
 
-    html += '<h2 class="pdf-sec-title">' + pg.h1 + '</h2>';
-    html += '<p class="pdf-p">' + pg.lead + '</p>';
+      pageDiv.innerHTML = html;
+      area.appendChild(pageDiv);
+    });
 
-    if (pg.bullets && pg.bullets.length > 0) {
-      html += '<div class="pdf-list">';
-      pg.bullets.forEach(function(b) {
-        html += '<div class="pdf-list-item">' + b + '</div>';
-      });
-      html += '</div>';
-    }
+    area.scrollTop = 0;
+    modal.style.display = 'flex';
+  }
 
-    if (pg.table) {
-      html += '<div class="bw-table-wrap"><table class="bw-table"><thead><tr>';
-      pg.table.headers.forEach(function(h) { html += '<th>' + h + '</th>'; });
-      html += '</tr></thead><tbody>';
-      pg.table.rows.forEach(function(r) {
-        html += '<tr>' + r.map(function(c) { return '<td>' + c + '</td>'; }).join('') + '</tr>';
-      });
-      html += '</tbody></table></div>';
-    }
+  function closePdfReader() {
+    playUiClick(540);
+    triggerHaptic('light');
+    var modal = document.getElementById('pdfReaderModal');
+    if (modal) modal.style.display = 'none';
+  }
 
-    html +=
-      '<div class="pdf-footer-row">' +
-        '<span>© charlotteknows, 2026 • ' + doc.code + '</span>' +
-        '<span>' + (idx + 1) + ' / ' + totalPages + '</span>' +
-      '</div>';
-
-    pageDiv.innerHTML = html;
-    area.appendChild(pageDiv);
-  });
-
-  area.scrollTop = 0;
-  modal.style.display = 'flex';
-}
-
-function closePdfReader() {
-  playUiClick(540);
-  triggerHaptic('light');
-  var modal = document.getElementById('pdfReaderModal');
-  if (modal) modal.style.display = 'none';
-}
-
-function updatePdfScrollIndicator() {
-  var area = document.getElementById('pdfScrollArea');
-  var ind = document.getElementById('pdfPageIndicator');
-  if (!area || !ind) return;
-  var pages = area.querySelectorAll('.pdf-sheet-page');
-  if (!pages.length) return;
-  var scrollMid = area.scrollTop + area.clientHeight * 0.4;
-  var activeIdx = 0;
-  pages.forEach(function(p, i) {
-    if (p.offsetTop <= scrollMid) activeIdx = i;
-  });
-  ind.textContent = (activeIdx + 1) + ' / ' + pages.length;
-}
+  function updatePdfScrollIndicator() {
+    var area = document.getElementById('pdfScrollArea');
+    var ind = document.getElementById('pdfPageIndicator');
+    if (!area || !ind) return;
+    var pages = area.querySelectorAll('.pdf-sheet-page');
+    if (!pages.length) return;
+    var scrollMid = area.scrollTop + area.clientHeight * 0.4;
+    var activeIdx = 0;
+    pages.forEach(function(p, i) {
+      if (p.offsetTop <= scrollMid) activeIdx = i;
+    });
+    ind.textContent = (activeIdx + 1) + ' / ' + pages.length;
+  }
 </script>
-
 <script>
   function updateAiAccessState() {
     var lockEl = document.getElementById('aiLockScreen');
@@ -2889,7 +3142,7 @@ function updatePdfScrollIndicator() {
     }, 200);
   }
 
-  /* WATER & ANATOMICAL STOMACH (FIXED TILT DIRECTION + POURING STREAM ANIMATION) */
+  /* WATER & ANATOMICAL STOMACH */
   var waterState = {
     weight: 72,
     height: 178,
@@ -3015,7 +3268,6 @@ function updatePdfScrollIndicator() {
   function handleDeviceTilt(e) {
     if (typeof e.gamma === 'number') {
       var clamped = Math.max(-45, Math.min(45, e.gamma));
-      /* Negative gamma = tilted LEFT, Positive gamma = tilted RIGHT */
       waterState.targetTiltX = (clamped / 45) * 0.65;
     }
   }
@@ -3100,7 +3352,6 @@ function updatePdfScrollIndicator() {
         }
       }
 
-      /* Smooth level interpolation when pouring water */
       waterState.visualVolume += (waterState.stomachVolume - waterState.visualVolume) * Math.min(1, dt * 6.5);
 
       if (waterState.pourAlpha > 0) {
@@ -3132,7 +3383,6 @@ function updatePdfScrollIndicator() {
         var fillRatio = Math.max(0, Math.min(1, waterState.visualVolume / waterState.stomachCapacity));
         var baseLevelY = h * 0.84 - fillRatio * (h * 0.68);
 
-        /* Pouring stream animation from esophagus down into water level */
         if (waterState.pourAlpha > 0.01) {
           var streamEndY = Math.max(h * 0.24, baseLevelY + 12);
           var curStreamY = h * 0.09 + (streamEndY - h * 0.09) * waterState.pourProgress;
@@ -3145,7 +3395,6 @@ function updatePdfScrollIndicator() {
           ctx.quadraticCurveTo(w * 0.37, h * 0.23, w * 0.56, curStreamY);
           ctx.stroke();
 
-          /* Splash droplets around impact point */
           ctx.fillStyle = 'rgba(255, 255, 255, ' + (waterState.pourAlpha * 0.85).toFixed(2) + ')';
           for (var dIdx = -2; dIdx <= 2; dIdx++) {
             var spX = w * 0.56 + dIdx * 14 * (1.2 - waterState.pourAlpha * 0.5);
@@ -3158,7 +3407,6 @@ function updatePdfScrollIndicator() {
         }
 
         if (fillRatio > 0.005) {
-          /* Corrected physics: tilting LEFT (tiltX < 0) lowers LEFT side (normX < 0) => +normX * tiltX */
           ctx.beginPath();
           ctx.moveTo(0, h);
           for (var x = 0; x <= w; x += 8) {
@@ -3236,7 +3484,7 @@ function updatePdfScrollIndicator() {
     }
   }
 
-  /* INFINITE ZOOM GRAPH WITH FROSTED GLASS KEY NODES */
+  /* INFINITE ZOOM GRAPH WITH SEE-THROUGH FROSTED GLASS PRIORITY NODES */
   var flowState = {
     scale: 0.62,
     panX: 16,
@@ -3299,13 +3547,13 @@ function updatePdfScrollIndicator() {
       { id: 'in_side', col: 'in', x: 14, y: 158, tag: isEn ? 'INPUT 02' : 'ВХОД 02', title: isEn ? 'Profile 90°' : 'Профиль 90°', val: (isEn ? 'Gonial ' : 'Угол ') + sm.gonialDeg + '°' },
       { id: 'in_soft', col: 'in', x: 14, y: 286, tag: isEn ? 'INPUT 03' : 'ВХОД 03', title: isEn ? 'Soft Tissue' : 'Мягкие ткани', val: (isEn ? 'Symmetry ' : 'Симм. ') + fm.symPercent + '%' },
 
-      { id: 'core', col: 'core', x: 256, y: 158, tag: 'CORE ENGINE', title: 'charlotteknows', val: (isEn ? 'Base: ' : 'База: ') + rawScore.toFixed(1) + ' / 10', glass: true },
+      { id: 'core', col: 'core', x: 256, y: 158, tag: 'CORE ENGINE', title: 'charlotteknows', val: (isEn ? 'Base: ' : 'База: ') + rawScore.toFixed(1) + ' / 10' },
 
-      { id: 'mod_lean', col: 'mod', x: 506, y: 14, tag: isEn ? 'DRAG • FACTOR' : 'ПЕРЕТЯНИ • ФАКТОР', title: isEn ? 'Leanness & De-bloat' : 'Сухость и рельеф', gain: 0.65, val: '+0.65 max' },
-      { id: 'mod_skin', col: 'mod', x: 506, y: 128, tag: isEn ? 'DRAG • FACTOR' : 'ПЕРЕТЯНИ • ФАКТОР', title: isEn ? 'Skin Clarity' : 'Чистота кожи', gain: 0.45, val: '+0.45 max' },
-      { id: 'mod_brow', col: 'mod', x: 506, y: 242, tag: isEn ? 'DRAG • FACTOR' : 'ПЕРЕТЯНИ • ФАКТОР', title: isEn ? 'Brows & Framing' : 'Брови и контур', gain: 0.35, val: '+0.35 max' },
+      { id: 'mod_lean', col: 'mod', x: 506, y: 14, tag: '', title: isEn ? 'Leanness & De-bloat' : 'Сухость и рельеф', gain: 0.65, val: '', glass: true },
+      { id: 'mod_skin', col: 'mod', x: 506, y: 128, tag: '', title: isEn ? 'Skin Clarity' : 'Чистота кожи', gain: 0.45, val: '', glass: true },
+      { id: 'mod_brow', col: 'mod', x: 506, y: 242, tag: '', title: isEn ? 'Brows & Framing' : 'Брови и контур', gain: 0.35, val: '', glass: true },
 
-      { id: 'out_tier', col: 'out', x: 506, y: 364, tag: isEn ? 'SIMULATED TIER' : 'ПРОГНОЗ В СХЕМЕ', title: 'MTN → HTN', val: '', glass: true }
+      { id: 'out_tier', col: 'out', x: 506, y: 364, tag: isEn ? 'RESULT • TIER' : 'ИТОГ СХЕМЫ • ТИР', title: 'MTN → HTN', val: '', glass: true }
     ];
 
     vp.innerHTML =
@@ -3340,11 +3588,13 @@ function updatePdfScrollIndicator() {
       { id: 'in_side', col: 'in', x: 14, y: 158, tag: 'DERMATOLOGY', title: isEn ? 'pH 5.5 + Actives + SPF' : 'pH 5.5 + Активы + SPF', val: isEn ? 'BHA / Azelaic + Ceramides' : 'BHA / Азелаиновая + Церамиды' },
       { id: 'in_soft', col: 'in', x: 14, y: 286, tag: 'HAIR • BROWS', title: isEn ? 'Scalp Shampoo + Oils' : 'Шампунь + Масла бровей', val: isEn ? 'Gentle surfactants + Peptides' : 'Мягкие ПАВ + Пептиды' },
 
-      { id: 'core', col: 'core', x: 256, y: 158, tag: 'SYNERGY HUB', title: 'charlotteknows', val: isEn ? 'Daily Habit Loop' : 'Ежедневная система', glass: true },
+      { id: 'core', col: 'core', x: 256, y: 158, tag: 'SYNERGY HUB', title: 'charlotteknows', val: isEn ? 'Drag glass cards ↑↓' : 'Двигай стеклянные блоки ↑↓' },
 
-      { id: 'mod_lean', col: 'mod', x: 506, y: 24, tag: 'FOCUS 01', title: isEn ? 'Sharp Cheekbones' : 'Рельеф скул и челюсти', gain: 0.65, val: isEn ? '10–13% BF + Tongue Posture' : '10–13% жира + Язык на нёбе', glass: true },
-      { id: 'mod_skin', col: 'mod', x: 506, y: 148, tag: 'FOCUS 02', title: isEn ? 'Clear Matte Skin' : 'Чистая ровная кожа', gain: 0.45, val: isEn ? 'Barrier intact + Zero marks' : 'Целый барьер + Без постакне' },
-      { id: 'mod_brow', col: 'mod', x: 506, y: 272, tag: 'FOCUS 03', title: isEn ? 'Low Thick Brows' : 'Низкие густые брови', gain: 0.35, val: isEn ? 'Alert upper-third frame' : 'Выразительная верхняя треть' }
+      { id: 'mod_lean', col: 'mod', x: 506, y: 14, tag: '', title: isEn ? 'Sharp Cheekbones' : 'Рельеф скул и челюсти', gain: 0.65, val: isEn ? '10–13% BF + Tongue Posture' : '10–13% жира + Язык на нёбе', glass: true },
+      { id: 'mod_skin', col: 'mod', x: 506, y: 128, tag: '', title: isEn ? 'Clear Matte Skin' : 'Чистая ровная кожа', gain: 0.45, val: isEn ? 'Barrier intact + Zero marks' : 'Целый барьер + Без постакне', glass: true },
+      { id: 'mod_brow', col: 'mod', x: 506, y: 242, tag: '', title: isEn ? 'Low Thick Brows' : 'Низкие густые брови', gain: 0.35, val: isEn ? 'Alert upper-third frame' : 'Выразительная верхняя треть', glass: true },
+
+      { id: 'out_tier', col: 'out', x: 506, y: 364, tag: isEn ? 'MAIN PROTOCOL FOCUS' : 'ИТОГ • ГЛАВНЫЙ ФОКУС', title: '', val: '', glass: true }
     ];
 
     vp.innerHTML =
@@ -3371,35 +3621,44 @@ function updatePdfScrollIndicator() {
   }
 
   function recalcSimulatedOutcome() {
-    if (flowState.mode !== 'rating') return;
+    var isEn = lang === 'en';
     var mods = flowState.nodes.filter(function(n) { return n.col === 'mod'; });
     mods.sort(function(a, b) { return a.y - b.y; });
 
     var weights = [1.0, 0.72, 0.45];
     var totalBonus = 0;
+
     mods.forEach(function(m, idx) {
       var w = weights[idx] || 0.45;
       var eff = Number((m.gain * w).toFixed(2));
       totalBonus += eff;
       var el = flowState.nodeEls[m.id];
       if (el) {
-        el.firstChild.firstChild.textContent = '#' + (idx + 1) + (lang === 'en' ? ' PRIORITY' : ' ПРИОРИТЕТ');
-        el.lastChild.textContent = '+' + eff.toFixed(2) + (lang === 'en' ? ' pts impact' : ' б. вклад');
+        el.firstChild.firstChild.textContent = '#' + (idx + 1) + (isEn ? ' PRIORITY' : ' ПРИОРИТЕТ');
+        if (flowState.mode === 'rating') {
+          el.lastChild.textContent = '+' + eff.toFixed(2) + (isEn ? ' pts impact' : ' б. вклад');
+        }
       }
     });
 
-    var simScore = Math.min(9.4, Number((flowState.baseScore + totalBonus).toFixed(1)));
-    var simTier = getTierFromScore(simScore);
     var outNode = flowState.nodes.find(function(n) { return n.id === 'out_tier'; });
-    if (outNode) {
+    var outEl = flowState.nodeEls['out_tier'];
+    if (!outNode || !outEl) return;
+
+    if (flowState.mode === 'rating') {
+      var simScore = Math.min(9.4, Number((flowState.baseScore + totalBonus).toFixed(1)));
+      var simTier = getTierFromScore(simScore);
       outNode.title = simTier + ' • ' + simScore.toFixed(1) + ' / 10';
-      outNode.val = (lang === 'en' ? 'Simulated (+' : 'Симуляция (+') + totalBonus.toFixed(2) + ')';
-      var outEl = flowState.nodeEls['out_tier'];
-      if (outEl) {
-        outEl.children[1].textContent = outNode.title;
-        outEl.children[2].textContent = outNode.val;
-      }
+      outNode.val = (isEn ? 'Total boost: +' : 'Прирост схемы: +') + totalBonus.toFixed(2);
+    } else {
+      var topMod = mods[0];
+      var secondMod = mods[1];
+      outNode.title = '#1: ' + (topMod ? topMod.title : '');
+      outNode.val = (isEn ? 'Next: ' : 'Далее: ') + (secondMod ? secondMod.title : '');
     }
+
+    outEl.children[1].textContent = outNode.title;
+    outEl.children[2].textContent = outNode.val;
   }
 
   function renderFlowNodes() {
@@ -3449,14 +3708,14 @@ function updatePdfScrollIndicator() {
       var a = map[pair[0]];
       var b = map[pair[1]];
       if (!a || !b) return;
-      var x1 = a.x + 168;
+      var x1 = a.x + 172;
       var y1 = a.y + 32;
       var x2 = b.x;
       var y2 = b.y + 32;
       if (pair[1] === 'out_tier') {
-        x1 = a.x + 84;
+        x1 = a.x + 86;
         y1 = a.y + 64;
-        x2 = b.x + 84;
+        x2 = b.x + 86;
         y2 = b.y;
       }
       var cx1 = x1 + (x2 - x1) * 0.5;
@@ -3994,7 +4253,6 @@ function updatePdfScrollIndicator() {
 
     return { gonialDeg: gonialDeg, projRatio: chinProj / Math.max(0.001, faceH) };
   }
-
   async function handleImage(event, type) {
     var file = event.target.files[0];
     if (!file) return;
@@ -4701,23 +4959,26 @@ function updatePdfScrollIndicator() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  
-function bootApp() {
-var sndEl = document.getElementById('soundToggle');
-var vibEl = document.getElementById('vibroToggle');
-if (sndEl) sndEl.checked = appPrefs.sound;
-if (vibEl) vibEl.checked = appPrefs.vibro;
-['mWeight', 'wWeight'].forEach(function(id) { var el = document.getElementById(id); if (el) el.value = waterState.weight; });
-['mHeight', 'wHeight'].forEach(function(id) { var el = document.getElementById(id); if (el) el.value = waterState.height; });
-['mAge', 'wAge'].forEach(function(id) { var el = document.getElementById(id); if (el) el.value = waterState.age; });
-recalcWaterTarget();
-recalcMacros();
-setLang(lang);
-}
-if (document.readyState === 'loading') {
-document.addEventListener('DOMContentLoaded', bootApp);
-} else {
-bootApp();
-}</script>
+  function bootApp() {
+    var sndEl = document.getElementById('soundToggle');
+    var vibEl = document.getElementById('vibroToggle');
+    if (sndEl) sndEl.checked = appPrefs.sound;
+    if (vibEl) vibEl.checked = appPrefs.vibro;
+
+    ['mWeight', 'wWeight'].forEach(function(id) { var el = document.getElementById(id); if (el) el.value = waterState.weight; });
+    ['mHeight', 'wHeight'].forEach(function(id) { var el = document.getElementById(id); if (el) el.value = waterState.height; });
+    ['mAge', 'wAge'].forEach(function(id) { var el = document.getElementById(id); if (el) el.value = waterState.age; });
+
+    recalcWaterTarget();
+    recalcMacros();
+    setLang(lang);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootApp);
+  } else {
+    bootApp();
+  }
+</script>
 </body>
 </html>
