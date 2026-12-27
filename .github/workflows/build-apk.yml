@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Android APK v2.0.0
 
 on:
   push:
@@ -24,17 +24,239 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
+      - name: Bundle Offline MediaPipe Engine
+        run: |
+          mkdir -p www/mediapipe/wasm
+          npm init -y
+          npm install @mediapipe/tasks-vision@0.10.14
+          cp node_modules/@mediapipe/tasks-vision/vision_bundle.mjs www/mediapipe/
+          cp -r node_modules/@mediapipe/tasks-vision/wasm/* www/mediapipe/wasm/
+          python3 -c "import urllib.request; urllib.request.urlretrieve('https://googleapis.com', 'www/mediapipe/face_landmarker.task')"
+
       - name: Install Capacitor & Generate Android Project
         run: |
-          npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
           npx cap add android
           npx cap sync android
 
-      - name: Add Camera & Gallery Permissions
+      - name: Generate App Icons
         run: |
-          MANIFEST="android/app/src/main/AndroidManifest.xml"
-          sed -i 's|<application|<uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />\n    <application|' $MANIFEST
+          if [ -f "assets/icon.png" ]; then
+            npx capacitor-assets generate --android --iconBackgroundColor '#000000'
+          fi
+
+      - name: Generate Native Monochrome Widgets (Hydro & Date/Time)
+        run: |
+          python3 -c '
+          import os
+          res_dir = "android/app/src/main/res"
+          java_dir = "android/app/src/main/java/com/charlotteknows/app"
+          for d in [f"{res_dir}/layout", f"{res_dir}/xml", f"{res_dir}/drawable", java_dir]:
+              os.makedirs(d, exist_ok=True)
+
+          ns = "http://android.com"
+
+          with open(f"{res_dir}/drawable/widget_bg.xml", "w") as f:
+              f.write(f"""<?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="{ns}" android:shape="rectangle">
+              <solid android:color="#0B0B0B" />
+              <corners android:radius="22dp" />
+              <stroke android:width="1dp" android:color="#2C2C2E" />
+          </shape>""")
+
+          with open(f"{res_dir}/drawable/widget_pill_btn.xml", "w") as f:
+              f.write(f"""<?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="{ns}" android:shape="rectangle">
+              <solid android:color="#FFFFFF" />
+              <corners android:radius="999dp" />
+          </shape>""")
+
+          with open(f"{res_dir}/layout/widget_hydro.xml", "w") as f:
+              f.write(f"""<?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="{ns}"
+              android:id="@+id/hydro_widget_root"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="@drawable/widget_bg"
+              android:orientation="vertical"
+              android:gravity="center_vertical"
+              android:padding="16dp">
+              <TextView
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:text="CHARLOTTEKNOWS • HYDRO"
+                  android:textColor="#98989D"
+                  android:textSize="10sp"
+                  android:fontFamily="sans-serif-medium"
+                  android:letterSpacing="0.06" />
+              <TextView
+                  android:id="@+id/hydro_status_text"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="4dp"
+                  android:text="De-bloat &amp; Hydration"
+                  android:textColor="#FFFFFF"
+                  android:textSize="17sp"
+                  android:fontFamily="sans-serif-medium" />
+              <TextView
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="2dp"
+                  android:text="Tap to log water &amp; check absorption"
+                  android:textColor="#8E8E93"
+                  android:textSize="11sp"
+                  android:fontFamily="sans-serif-medium" />
+              <TextView
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="10dp"
+                  android:background="@drawable/widget_pill_btn"
+                  android:paddingLeft="14dp"
+                  android:paddingRight="14dp"
+                  android:paddingTop="5dp"
+                  android:paddingBottom="5dp"
+                  android:text="+250 ml • Open"
+                  android:textColor="#000000"
+                  android:textSize="11sp"
+                  android:fontFamily="sans-serif-medium" />
+          </LinearLayout>""")
+
+          with open(f"{res_dir}/layout/widget_datetime.xml", "w") as f:
+              f.write(f"""<?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="{ns}"
+              android:id="@+id/datetime_widget_root"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="@drawable/widget_bg"
+              android:orientation="vertical"
+              android:gravity="center_vertical"
+              android:padding="16dp">
+              <TextView
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:text="charlotteknows"
+                  android:textColor="#8E8E93"
+                  android:textSize="10.5sp"
+                  android:fontFamily="sans-serif-medium" />
+              <TextClock
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="2dp"
+                  android:format12Hour="hh:mm"
+                  android:format24Hour="HH:mm"
+                  android:textColor="#FFFFFF"
+                  android:textSize="32sp"
+                  android:fontFamily="sans-serif-medium" />
+              <TextClock
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="2dp"
+                  android:format12Hour="EEEE, d MMM"
+                  android:format24Hour="EEEE, d MMM"
+                  android:textColor="#A1A1A6"
+                  android:textSize="12sp"
+                  android:fontFamily="sans-serif-medium" />
+          </LinearLayout>""")
+
+          with open(f"{res_dir}/xml/widget_hydro_info.xml", "w") as f:
+              f.write(f"""<?xml version="1.0" encoding="utf-8"?>
+          <appwidget-provider xmlns:android="{ns}"
+              android:minWidth="180dp"
+              android:minHeight="110dp"
+              android:targetCellWidth="3"
+              android:targetCellHeight="2"
+              android:updatePeriodMillis="1800000"
+              android:initialLayout="@layout/widget_hydro"
+              android:resizeMode="horizontal|vertical"
+              android:widgetCategory="home_screen" />""")
+
+          with open(f"{res_dir}/xml/widget_datetime_info.xml", "w") as f:
+              f.write(f"""<?xml version="1.0" encoding="utf-8"?>
+          <appwidget-provider xmlns:android="{ns}"
+              android:minWidth="180dp"
+              android:minHeight="110dp"
+              android:targetCellWidth="3"
+              android:targetCellHeight="2"
+              android:updatePeriodMillis="0"
+              android:initialLayout="@layout/widget_datetime"
+              android:resizeMode="horizontal|vertical"
+              android:widgetCategory="home_screen" />""")
+
+          with open(f"{java_dir}/HydroWidgetProvider.java", "w") as f:
+              f.write("""package com.charlotteknows.app;
+          import android.app.PendingIntent;
+          import android.appwidget.AppWidgetManager;
+          import android.appwidget.AppWidgetProvider;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.widget.RemoteViews;
+          public class HydroWidgetProvider extends AppWidgetProvider {
+              @Override
+              public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
+                  for (int appWidgetId : appWidgetIds) {
+                      RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_hydro);
+                      Intent intent = new Intent(context, MainActivity.class);
+                      PendingIntent pendingIntent = PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                      views.setOnClickPendingIntent(R.id.hydro_widget_root, pendingIntent);
+                      appWidgetManager.updateAppWidget(appWidgetId, views);
+                  }
+              }
+          }""")
+
+          with open(f"{java_dir}/DateTimeWidgetProvider.java", "w") as f:
+              f.write("""package com.charlotteknows.app;
+          import android.app.PendingIntent;
+          import android.appwidget.AppWidgetManager;
+          import android.appwidget.AppWidgetProvider;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.widget.RemoteViews;
+          public class DateTimeWidgetProvider extends AppWidgetProvider {
+              @Override
+              public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
+                  for (int appWidgetId : appWidgetIds) {
+                      RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_datetime);
+                      Intent intent = new Intent(context, MainActivity.class);
+                      PendingIntent pendingIntent = PendingIntent.getActivity(context, 1, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                      views.setOnClickPendingIntent(R.id.datetime_widget_root, pendingIntent);
+                      appWidgetManager.updateAppWidget(appWidgetId, views);
+                  }
+              }
+          }""")
+          '
+
+      - name: Update AndroidManifest with Permissions & Widgets
+        run: |
+          python3 -c '
+          with open("android/app/src/main/AndroidManifest.xml", "r") as f:
+              content = f.read()
+
+          perms = """    <uses-permission android:name="android.permission.CAMERA" />
+              <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+              <uses-permission android:name="android.permission.VIBRATE" />
+              <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+              <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+              <application"""
+
+          receivers = """        <receiver android:name=".HydroWidgetProvider" android:exported="true" android:label="charlotteknows • Hydro">
+                  <intent-filter>
+                      <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                  </intent-filter>
+                  <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_hydro_info" />
+              </receiver>
+              <receiver android:name=".DateTimeWidgetProvider" android:exported="true" android:label="charlotteknows • Date &amp; Time">
+                  <intent-filter>
+                      <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                  </intent-filter>
+                  <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_datetime_info" />
+              </receiver>
+          </application>"""
+
+          content = content.replace("<application", perms, 1)
+          content = content.replace("</application>", receivers, 1)
+          with open("android/app/src/main/AndroidManifest.xml", "w") as f:
+              f.write(content)
+          '
 
       - name: Build Debug APK
         run: |
@@ -45,5 +267,5 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: charlotteknows-apk
+          name: charlotteknows-v2.0.0-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
