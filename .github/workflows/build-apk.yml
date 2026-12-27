@@ -28,66 +28,56 @@ jobs:
         run: |
           mkdir -p ~/.gradle
           cat << 'EOF' > ~/.gradle/gradle.properties
-          systemProp.http.agent=Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+          systemProp.http.agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
           org.gradle.jvmargs=-Xmx3072m -Dfile.encoding=UTF-8
           EOF
 
           python3 -c '
           import os
-                  mc1 = "https://" + "repo.maven.apache.org" + "/maven2"
-          mc2 = "https://" + "repo1.maven.org" + "/maven2"
-          mirror = "https://" + "maven-central.storage-download." + "googleapis.com" + "/maven2/"
+          u1 = "https://" + "repo1." + "maven.org" + "/maven2/"
+          u2 = "https://" + "maven." + "aliyun.com" + "/repository/central"
+          u3 = "https://" + "maven." + "aliyun.com" + "/repository/public"
+          txt = f"""
 
-          init_script = f"""
           allprojects {{
               buildscript {{
                   repositories {{
-                      all {{ ArtifactRepository repo ->
-                          if (repo instanceof MavenArtifactRepository) {{
-                              def u = repo.url.toString()
-                              if (u.startsWith("{mc1}") || u.startsWith("{mc2}")) {{
-                                  remove repo
-                              }}
-                          }}
-                      }}
-                      maven {{ url "{mirror}" }}
+                      maven {{ url "{u1}" }}
+                      maven {{ url "{u2}" }}
+                      maven {{ url "{u3}" }}
                       google()
                   }}
               }}
               repositories {{
-                  all {{ ArtifactRepository repo ->
-                      if (repo instanceof MavenArtifactRepository) {{
-                          def u = repo.url.toString()
-                          if (u.startsWith("{mc1}") || u.startsWith("{mc2}")) {{
-                              remove repo
-                          }}
-                      }}
-                  }}
-                  maven {{ url "{mirror}" }}
+                  maven {{ url "{u1}" }}
+                  maven {{ url "{u2}" }}
+                  maven {{ url "{u3}" }}
                   google()
               }}
           }}
           settingsEvaluated {{ settings ->
               settings.pluginManagement {{
                   repositories {{
-                      maven {{ url "{mirror}" }}
+                      maven {{ url "{u1}" }}
+                      maven {{ url "{u2}" }}
                       google()
                       gradlePluginPortal()
                   }}
               }}
               settings.dependencyResolutionManagement {{
                   repositories {{
-                      maven {{ url "{mirror}" }}
+                      maven {{ url "{u1}" }}
+                      maven {{ url "{u2}" }}
+                      maven {{ url "{u3}" }}
                       google()
                   }}
               }}
           }}
           """
           with open(os.path.expanduser("~/.gradle/init.gradle"), "w") as f:
-              f.write(init_script)
+              f.write(txt)
           '
 
-      - name: Bundle Offline MediaPipe Engine
         run: |
           mkdir -p www/mediapipe/wasm
           npm init -y
