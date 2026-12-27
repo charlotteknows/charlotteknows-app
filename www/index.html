@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#000000">
-<title>charlotteknows — оценка внешности</title>
+<title>charlotteknows — v2.0.0</title>
 <script>
   (function() {
     if (window.Telegram && window.Telegram.WebApp) {
@@ -31,6 +31,7 @@
     --surface: #0b0b0b;
     --surface-2: #141414;
     --surface-3: #1c1c1e;
+    --glass: rgba(18, 18, 20, 0.72);
     --border: rgba(255, 255, 255, 0.11);
     --border-strong: rgba(255, 255, 255, 0.25);
     --text: #ffffff;
@@ -54,13 +55,14 @@
     color: var(--text);
     font-family: 'Google Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-weight: 500;
-    padding: calc(14px + env(safe-area-inset-top)) 14px calc(60px + env(safe-area-inset-bottom)) 14px;
+    padding: calc(12px + env(safe-area-inset-top)) 14px calc(86px + env(safe-area-inset-bottom)) 14px;
     display: flex;
     flex-direction: column;
     align-items: center;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     letter-spacing: -0.01em;
+    overflow-x: hidden;
   }
 
   .app-shell {
@@ -107,27 +109,37 @@
     50% { opacity: 1; }
   }
 
+  @keyframes socialFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-1.5px); }
+  }
+
   .anim-in { animation: macFadeUp 0.5s var(--spring) both; }
   .d-1 { animation-delay: 0.04s; }
   .d-2 { animation-delay: 0.08s; }
   .d-3 { animation-delay: 0.12s; }
 
   .top-bar {
-    background-color: var(--surface);
+    background-color: var(--glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--border);
     border-radius: 22px;
-    padding: 14px 16px;
+    padding: 12px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    position: sticky;
+    top: calc(8px + env(safe-area-inset-top));
+    z-index: 40;
   }
 
-  .brand-block { display: flex; align-items: center; gap: 11px; }
+  .brand-block { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
   .brand-emblem {
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
     background-color: var(--surface-2);
     border: 1px solid var(--border);
     display: flex;
@@ -136,35 +148,154 @@
     flex-shrink: 0;
   }
 
-  .brand-emblem svg { width: 20px; height: 20px; stroke: #ffffff; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .brand-emblem svg { width: 19px; height: 19px; stroke: #ffffff; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .scan-line-anim { animation: scanBeam 2.4s ease-in-out infinite; will-change: transform, opacity; }
-  .brand-name { font-size: 19px; line-height: 1.15; letter-spacing: -0.03em; color: #ffffff; text-transform: lowercase; }
-  .brand-caption { font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; }
+  .brand-name { font-size: 17.5px; line-height: 1.15; letter-spacing: -0.03em; color: #ffffff; text-transform: lowercase; }
+  .brand-caption { font-size: 11px; color: var(--text-secondary); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  .lang-pill-group {
-    display: inline-flex;
-    background-color: var(--surface-2);
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .social-dock {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background-color: rgba(255, 255, 255, 0.04);
     border: 1px solid var(--border);
     border-radius: 999px;
-    padding: 3px;
-    gap: 2px;
-    position: relative;
-    z-index: 10;
+    padding: 3px 5px;
   }
 
-  .lang-btn {
-    background: transparent;
+  .social-icon-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     color: var(--text-secondary);
+    text-decoration: none;
+    transition: background-color 0.22s var(--spring), color 0.22s var(--spring), transform 0.22s var(--spring);
+  }
+
+  .social-icon-btn svg {
+    width: 13.5px;
+    height: 13.5px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.85;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: socialFloat 3.4s ease-in-out infinite;
+  }
+
+  .social-icon-btn:nth-child(2) svg { animation-delay: 0.5s; }
+  .social-icon-btn:nth-child(3) svg { animation-delay: 1s; }
+  .social-icon-btn:active { transform: scale(0.88); background-color: #ffffff; color: #000000; }
+
+  .settings-gear-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.22s var(--spring), color 0.22s var(--spring), transform 0.22s var(--spring);
+  }
+
+  .settings-gear-btn svg {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.85;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.35s var(--spring);
+  }
+
+  .settings-gear-btn.active {
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  .settings-gear-btn.active svg {
+    transform: rotate(90deg);
+  }
+
+  .tab-view {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    animation: macFadeUp 0.35s var(--spring) both;
+  }
+
+  .tab-view.active {
+    display: flex;
+  }
+
+  .bottom-nav {
+    position: fixed;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 28px);
+    max-width: 430px;
+    background-color: rgba(14, 14, 16, 0.82);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 5px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    z-index: 60;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+  }
+
+  .nav-item {
+    background: transparent;
     border: none;
     border-radius: 999px;
-    padding: 6px 11px;
+    padding: 8px 4px;
+    color: var(--text-secondary);
     font-family: inherit;
-    font-size: 11px;
+    font-size: 10.5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
     cursor: pointer;
-    transition: background-color 0.25s var(--spring), color 0.25s var(--spring);
+    transition: background-color 0.25s var(--spring), color 0.25s var(--spring), transform 0.18s var(--spring);
   }
 
-  .lang-btn.active { background-color: #ffffff; color: #000000; }
+  .nav-item svg {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.85;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.25s var(--spring);
+  }
+
+  .nav-item:active { transform: scale(0.94); }
+  .nav-item.active {
+    background-color: #ffffff;
+    color: #000000;
+  }
+  .nav-item.active svg { transform: scale(1.06); }
 
   .card {
     background-color: var(--surface);
@@ -382,6 +513,7 @@
   .btn-secondary:active { transform: scale(0.98); background-color: var(--surface-3); }
   .status-loader { text-align: center; font-size: 12px; color: var(--text-secondary); display: none; animation: pulseSubtle 1.5s infinite ease-in-out; }
   .results-wrap { display: none; flex-direction: column; gap: 12px; }
+
   .hero-score-card {
     background-color: #ffffff;
     color: #000000;
@@ -609,7 +741,7 @@
     position: absolute;
     left: 0;
     top: 0;
-    width: 158px;
+    width: 164px;
     background-color: #121214;
     border: 1px solid rgba(255, 255, 255, 0.24);
     border-radius: 14px;
@@ -647,7 +779,7 @@
   }
 
   .flow-node-title { font-size: 12px; line-height: 1.25; }
-  .flow-node-val { font-size: 10.5px; opacity: 0.78; margin-top: 2px; }
+  .flow-node-val { font-size: 10.5px; opacity: 0.78; margin-top: 2px; line-height: 1.35; }
 
   .zoom-modal {
     position: fixed;
@@ -754,6 +886,256 @@
   .acc-bullet { display: flex; align-items: flex-start; gap: 6px; font-size: 11.5px; color: #d1d1d6; }
   .acc-bullet::before { content: "—"; color: var(--text-tertiary); flex-shrink: 0; }
   .footer-note { text-align: center; font-size: 11px; color: var(--text-tertiary); padding: 6px 12px 0 12px; line-height: 1.45; }
+
+  .water-vessel-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stomach-vessel-box {
+    width: 196px;
+    height: 236px;
+    position: relative;
+    margin: 8px 0 14px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stomach-canvas {
+    width: 196px;
+    height: 236px;
+    display: block;
+  }
+
+  .vessel-readout {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    text-align: center;
+  }
+
+  .vessel-ml {
+    font-size: 26px;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+  }
+
+  .vessel-sub {
+    font-size: 10.5px;
+    color: #d1d1d6;
+    margin-top: 2px;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+  }
+
+  .water-quick-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .water-add-btn {
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 11px 8px;
+    font-family: inherit;
+    font-size: 12.5px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: transform 0.2s var(--spring), background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .water-add-btn:active {
+    transform: scale(0.95);
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  .water-add-btn span { font-size: 10px; opacity: 0.65; }
+
+  .num-input-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .num-field {
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .num-field label {
+    font-size: 10px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .num-field input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+  }
+
+  .ai-chat-shell {
+    background-color: var(--glass);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 178px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    min-height: 410px;
+  }
+
+  .ai-chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ai-clear-btn {
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s var(--spring);
+  }
+
+  .ai-clear-btn:active { background-color: #ffffff; color: #000000; transform: scale(0.95); }
+
+  .ai-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ai-msg {
+    max-width: 86%;
+    padding: 11px 14px;
+    border-radius: 18px;
+    font-size: 12.5px;
+    line-height: 1.48;
+    animation: macFadeUp 0.28s var(--spring) both;
+  }
+
+  .ai-msg.bot {
+    align-self: flex-start;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+    color: #f2f2f7;
+    border-bottom-left-radius: 6px;
+  }
+
+  .ai-msg.user {
+    align-self: flex-end;
+    background-color: #ffffff;
+    color: #000000;
+    border-bottom-right-radius: 6px;
+  }
+
+  .ai-chips-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 6px 0 8px 0;
+    scrollbar-width: none;
+  }
+
+  .ai-chips-row::-webkit-scrollbar { display: none; }
+
+  .ai-prompt-chip {
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    color: #e5e5ea;
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-family: inherit;
+    font-size: 11px;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .ai-prompt-chip:active { background-color: #ffffff; color: #000000; }
+
+  .ai-input-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 5px 6px 5px 14px;
+  }
+
+  .ai-input-bar input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+  }
+
+  .ai-send-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.2s var(--spring);
+  }
+
+  .ai-send-btn:active { transform: scale(0.9); }
+  .ai-send-btn svg { width: 15px; height: 15px; stroke: #000000; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 </style>
 </head>
 <body>
@@ -771,270 +1153,516 @@
           <line class="scan-line-anim" x1="5" y1="5" x2="19" y2="5"/>
         </svg>
       </div>
-      <div>
+      <div style="min-width:0;">
         <div class="brand-name">charlotteknows</div>
         <div class="brand-caption" data-i18n="subtitle">оценка и рейтинг внешности</div>
       </div>
     </div>
 
-    <div class="lang-pill-group">
-      <button type="button" class="lang-btn" id="btnEn" onclick="setLang('en')">EN</button>
-      <button type="button" class="lang-btn active" id="btnRu" onclick="setLang('ru')">RU</button>
+    <div class="header-actions">
+      <div class="social-dock">
+        <a class="social-icon-btn" href="https://t.me/+TAXmGTxAMbBlMDYy" target="_blank" rel="noopener" onclick="playUiClick(); triggerHaptic('light')" aria-label="Telegram">
+          <svg viewBox="0 0 24 24"><path d="M21.5 3.5L2.5 10.8l6.8 2.4 2.6 7.3 3.9-4.1 5.1 3.7 2.6-16.6z"/><path d="M9.3 13.2L18.5 6.5"/></svg>
+        </a>
+        <a class="social-icon-btn" href="https://sites.google.com/view/charlotteknows" target="_blank" rel="noopener" onclick="playUiClick(); triggerHaptic('light')" aria-label="Website">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="3.6" y1="9" x2="20.4" y2="9"/><line x1="3.6" y1="15" x2="20.4" y2="15"/><path d="M12 3a14.5 14.5 0 0 1 0 18"/><path d="M12 3a14.5 14.5 0 0 0 0 18"/></svg>
+        </a>
+        <a class="social-icon-btn" href="https://www.tiktok.com/@charlotteknows9?_r=1&_t=ZS-9CX60WBhOcL" target="_blank" rel="noopener" onclick="playUiClick(); triggerHaptic('light')" aria-label="TikTok">
+          <svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+        </a>
+      </div>
+
+      <button type="button" class="settings-gear-btn" id="gearBtn" onclick="switchTab('settings')" aria-label="Settings">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+        </svg>
+      </button>
     </div>
   </header>
 
-  <section class="card anim-in d-1">
-    <div class="section-eyebrow">
-      <span class="dot"></span>
-      <span data-i18n="step1">шаг 01 • загрузка проекций</span>
-    </div>
-    <div class="card-heading" data-i18n="photoTitle">Анфас и боковой профиль</div>
-    <div class="card-sub" data-i18n="photoDesc">
-      Загрузи два фото с нейтральным выражением лица. Снимки принимаются в любых условиях — главное, чтобы в кадре было видно лицо.
-    </div>
-
-    <div class="upload-grid">
-      <div class="upload-cell" id="frontCell" onclick="triggerUpload('front')">
-        <input type="file" accept="image/*" id="frontInput" onchange="handleImage(event, 'front')">
-        <button type="button" class="remove-photo-btn" id="frontRemove" onclick="removePhoto(event, 'front')" aria-label="Remove front photo">
-          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-        <div class="figure-box">
-          <svg class="figure-svg" viewBox="0 0 34 34">
-            <circle cx="17" cy="11" r="5.5"/>
-            <path d="M7.5 29a9.5 9.5 0 0 1 19 0Z"/>
-          </svg>
-        </div>
-        <div class="cell-title" data-i18n="frontLabel">Анфас 0°</div>
-        <div class="cell-hint" data-i18n="frontHint">Прямой взгляд</div>
-        <canvas id="frontCanvas" class="preview-canvas"></canvas>
-        <div id="frontBadge" class="cell-badge"></div>
+  <main class="tab-view active" id="tab-rating">
+    <section class="card anim-in d-1">
+      <div class="section-eyebrow">
+        <span class="dot"></span>
+        <span data-i18n="step1">шаг 01 • загрузка проекций</span>
+      </div>
+      <div class="card-heading" data-i18n="photoTitle">Анфас и боковой профиль</div>
+      <div class="card-sub" data-i18n="photoDesc">
+        Загрузи два фото с нейтральным выражением лица. Снимки принимаются в любых условиях — главное, чтобы в кадре было видно лицо.
       </div>
 
-      <div class="upload-cell" id="sideCell" onclick="triggerUpload('side')">
-        <input type="file" accept="image/*" id="sideInput" onchange="handleImage(event, 'side')">
-        <button type="button" class="remove-photo-btn" id="sideRemove" onclick="removePhoto(event, 'side')" aria-label="Remove side photo">
-          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-        <div class="figure-box">
-          <svg class="figure-svg" viewBox="0 0 34 34">
-            <path d="M7.5 29a9.5 9.5 0 0 1 19 0Z"/>
-            <g class="anim-head-group">
+      <div class="upload-grid">
+        <div class="upload-cell" id="frontCell" onclick="triggerUpload('front')">
+          <input type="file" accept="image/*" id="frontInput" onchange="handleImage(event, 'front')">
+          <button type="button" class="remove-photo-btn" id="frontRemove" onclick="removePhoto(event, 'front')" aria-label="Remove front photo">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+          <div class="figure-box">
+            <svg class="figure-svg" viewBox="0 0 34 34">
               <circle cx="17" cy="11" r="5.5"/>
-              <path class="anim-nose-tip" d="M22.2 9.8l2 1.4-2 1.1"/>
-            </g>
+              <path d="M7.5 29a9.5 9.5 0 0 1 19 0Z"/>
+            </svg>
+          </div>
+          <div class="cell-title" data-i18n="frontLabel">Анфас 0°</div>
+          <div class="cell-hint" data-i18n="frontHint">Прямой взгляд</div>
+          <canvas id="frontCanvas" class="preview-canvas"></canvas>
+          <div id="frontBadge" class="cell-badge"></div>
+        </div>
+
+        <div class="upload-cell" id="sideCell" onclick="triggerUpload('side')">
+          <input type="file" accept="image/*" id="sideInput" onchange="handleImage(event, 'side')">
+          <button type="button" class="remove-photo-btn" id="sideRemove" onclick="removePhoto(event, 'side')" aria-label="Remove side photo">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+          <div class="figure-box">
+            <svg class="figure-svg" viewBox="0 0 34 34">
+              <path d="M7.5 29a9.5 9.5 0 0 1 19 0Z"/>
+              <g class="anim-head-group">
+                <circle cx="17" cy="11" r="5.5"/>
+                <path class="anim-nose-tip" d="M22.2 9.8l2 1.4-2 1.1"/>
+              </g>
+            </svg>
+          </div>
+          <div class="cell-title" data-i18n="sideLabel">Профиль 90°</div>
+          <div class="cell-hint" data-i18n="sideHint">Поворот вбок</div>
+          <canvas id="sideCanvas" class="preview-canvas"></canvas>
+          <div id="sideBadge" class="cell-badge"></div>
+        </div>
+      </div>
+
+      <div class="notice-banner" id="faceNotice">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <div class="notice-text" id="faceNoticeText"></div>
+      </div>
+    </section>
+
+    <section class="card anim-in d-2">
+      <div class="section-eyebrow">
+        <span class="dot"></span>
+        <span data-i18n="step2">шаг 02 • состояние тканей</span>
+      </div>
+      <div class="card-heading" data-i18n="softTitle">Текущая база внешности</div>
+      <div class="card-sub" data-i18n="softDesc">
+        Уточни параметры мягких тканей для точного расчёта потенциала улучшений.
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span class="state-icon-badge" id="skinStateBadge">
+            <svg id="skinStateSvg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          </span>
+          <span data-i18n="skinLbl">Состояние кожи</span>
+        </div>
+        <div class="segmented-row">
+          <button type="button" class="seg-btn" onclick="selectOpt(this, 'skin', 4.3, 'low')" data-i18n="skinLow">Плохо</button>
+          <button type="button" class="seg-btn active" onclick="selectOpt(this, 'skin', 5.8, 'mid')" data-i18n="skinMid">Среднее</button>
+          <button type="button" class="seg-btn" onclick="selectOpt(this, 'skin', 8.2, 'high')" data-i18n="skinHigh">Лучше</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span class="state-icon-badge" id="leanStateBadge">
+            <svg id="leanStateSvg" viewBox="0 0 24 24"><path d="M5 9c0-2.5 3-4.5 7-4.5s7 2 7 4.5v5c0 2.5-3 4.5-7 4.5s-7-2-7-4.5V9Z"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          </span>
+          <span data-i18n="leanLbl">Рельеф и отёчность</span>
+        </div>
+        <div class="segmented-row">
+          <button type="button" class="seg-btn" onclick="selectOpt(this, 'lean', 4.1, 'low')" data-i18n="leanLow">Плохо</button>
+          <button type="button" class="seg-btn active" onclick="selectOpt(this, 'lean', 5.8, 'mid')" data-i18n="leanMid">Среднее</button>
+          <button type="button" class="seg-btn" onclick="selectOpt(this, 'lean', 8.4, 'high')" data-i18n="leanHigh">Лучше</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span class="state-icon-badge" id="hairStateBadge">
+            <svg id="hairStateSvg" viewBox="0 0 24 24"><path d="M5 13c3-1.8 11-1.8 14 0" stroke-width="2.1"/></svg>
+          </span>
+          <span data-i18n="hairLbl">Брови и обрамление</span>
+        </div>
+        <div class="segmented-row">
+          <button type="button" class="seg-btn" onclick="selectOpt(this, 'hair', 4.4, 'low')" data-i18n="hairLow">Плохо</button>
+          <button type="button" class="seg-btn active" onclick="selectOpt(this, 'hair', 5.8, 'mid')" data-i18n="hairMid">Среднее</button>
+          <button type="button" class="seg-btn" onclick="selectOpt(this, 'hair', 8.2, 'high')" data-i18n="hairHigh">Лучше</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="status-loader" id="loaderText" data-i18n="loading">Калибровка антропометрической модели...</div>
+
+    <button type="button" class="btn-primary anim-in d-3" id="analyzeBtn" disabled onclick="runAnalysis()">
+      <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <span data-i18n="analyzeBtn">Рассчитать рейтинг и потенциал</span>
+    </button>
+
+    <div class="results-wrap" id="resultSection">
+      <div class="hero-score-card">
+        <div class="hero-tag" id="tierBadge">MTN • СРЕДНИЙ УРОВЕНЬ</div>
+        <div class="score-number" id="overallScore">5.6<span> / 10</span></div>
+        <div class="hero-desc" id="pslSubtitle">Честный расчёт костной структуры и гармонии</div>
+
+        <div class="tier-scale" id="tierScale">
+          <div class="tier-cell" data-tier="sub3">Sub 3</div>
+          <div class="tier-cell" data-tier="sub5">Sub 5</div>
+          <div class="tier-cell" data-tier="ltn">LTN</div>
+          <div class="tier-cell" data-tier="mtn">MTN</div>
+          <div class="tier-cell" data-tier="htn">HTN</div>
+          <div class="tier-cell" data-tier="chadlite">Chadlite</div>
+          <div class="tier-cell" data-tier="chad">Chad</div>
+        </div>
+
+        <div class="potential-pill">
+          <span data-i18n="potLabel">Потенциал при проработке</span>
+          <span id="potentialVal">6.7 / 10</span>
+        </div>
+      </div>
+
+      <div class="flow-feature-card" onclick="openInteractiveFlow()">
+        <div class="flow-feature-top">
+          <div>
+            <div class="section-eyebrow" style="margin-bottom: 4px;">
+              <span class="dot"></span>
+              <span data-i18n="flowBadge">интерактивный граф</span>
+            </div>
+            <div class="card-heading" style="margin-bottom: 0;" data-i18n="flowCardTitle">Схема тиров и связей</div>
+          </div>
+          <div class="flow-pill-btn">
+            <span>+ ZOOM</span>
+          </div>
+        </div>
+        <div class="card-sub" style="margin-bottom: 0;" data-i18n="flowCardDesc">
+          Открой схему, приближай 2 пальцами и перетаскивай факторы для симуляции тира.
+        </div>
+        <div class="flow-mini-diagram">
+          <svg viewBox="0 0 340 54" fill="none">
+            <rect x="4" y="13" width="76" height="28" rx="8" fill="#151517" stroke="rgba(255,255,255,0.28)"/>
+            <text x="42" y="30" fill="#ffffff" font-size="9" text-anchor="middle" font-family="sans-serif">0° + 90°</text>
+            <path d="M80 27 C102 27 108 27 130 27" stroke="rgba(255,255,255,0.55)" stroke-width="1.4"/>
+            <rect x="130" y="10" width="84" height="34" rx="9" fill="#1c1c1e" stroke="#ffffff" stroke-width="1.2"/>
+            <text x="172" y="30" fill="#ffffff" font-size="9.5" text-anchor="middle" font-family="sans-serif">charlotteknows</text>
+            <path d="M214 27 C236 27 242 27 264 27" stroke="rgba(255,255,255,0.55)" stroke-width="1.4"/>
+            <rect x="264" y="13" width="72" height="28" rx="8" fill="#ffffff"/>
+            <text x="300" y="30" fill="#000000" font-size="9" text-anchor="middle" font-family="sans-serif">TIER • ZOOM</text>
           </svg>
         </div>
-        <div class="cell-title" data-i18n="sideLabel">Профиль 90°</div>
-        <div class="cell-hint" data-i18n="sideHint">Поворот вбок</div>
-        <canvas id="sideCanvas" class="preview-canvas"></canvas>
-        <div id="sideBadge" class="cell-badge"></div>
+      </div>
+
+      <div class="overlay-toggle-card">
+        <div class="toggle-info">
+          <div class="toggle-icon-box">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+              <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+              <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+              <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+              <line x1="7" y1="12" x2="17" y2="12"/>
+              <line x1="12" y1="7" x2="12" y2="17"/>
+            </svg>
+          </div>
+          <div>
+            <div class="toggle-title" data-i18n="overlayTitle">Разметка и замеры на фото</div>
+            <div class="toggle-sub" data-i18n="overlaySub">Оси, пропорции и углы поверх лица</div>
+          </div>
+        </div>
+        <label class="ios-switch">
+          <input type="checkbox" id="overlayToggle" checked onchange="toggleOverlay(this.checked)">
+          <span class="ios-slider"></span>
+        </label>
+      </div>
+
+      <div class="card">
+        <div class="section-eyebrow">
+          <span class="dot"></span>
+          <span data-i18n="metricsBadge">телеметрия лица</span>
+        </div>
+        <div class="card-heading" data-i18n="metricsTitle">Ключевые индексы и углы</div>
+        <div id="metricsContainer"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-eyebrow">
+          <span class="dot"></span>
+          <span data-i18n="schemaBadge">шкала уровней</span>
+        </div>
+        <div class="card-heading" data-i18n="sch3Name">Таблица тиров charlotteknows</div>
+        <div class="bw-table-wrap" style="margin-top: 10px;">
+          <table class="bw-table">
+            <thead>
+              <tr>
+                <th data-i18n="tblTier">Тир</th>
+                <th data-i18n="tblScore">Балл</th>
+                <th data-i18n="tblShare">Доля</th>
+                <th data-i18n="tblDesc">Характеристика</th>
+              </tr>
+            </thead>
+            <tbody id="tierTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-eyebrow">
+          <span class="dot"></span>
+          <span data-i18n="zonesBadge">разбор по зонам</span>
+        </div>
+        <div class="card-heading" data-i18n="zonesTitle">Детальная оценка структуры</div>
+        <div class="card-sub" data-i18n="tapHint">Нажми на раздел, чтобы раскрыть замеры и индивидуальный вывод.</div>
+        <div class="acc-stack" id="zonesContainer"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-eyebrow">
+          <span class="dot"></span>
+          <span data-i18n="protoBadge">протокол charlotteknows</span>
+        </div>
+        <div class="card-heading" data-i18n="protoTitle">План улучшения внешности</div>
+        <div class="card-sub" data-i18n="protoSub">Индивидуальные рекомендации по уходу, рациону, добавкам и привычкам.</div>
+        <div class="acc-stack" id="actionContainer"></div>
+      </div>
+
+      <button type="button" class="btn-primary" onclick="saveReport()" data-i18n="saveBtn">Сохранить отчёт (.txt)</button>
+      <button type="button" class="btn-secondary" onclick="resetApp()" data-i18n="resetBtn">Загрузить другие фото</button>
+    </div>
+  </main>
+
+  <section class="tab-view" id="tab-water">
+    <div class="water-vessel-card">
+      <div style="width:100%; display:flex; justify-content:space-between; align-items:center;">
+        <div class="section-eyebrow" style="margin-bottom:0;">
+          <span class="dot"></span>
+          <span data-i18n="waterEyebrow">гидробаланс и снятие отёков</span>
+        </div>
+        <button type="button" class="zoom-ctrl-btn" style="padding:4px 10px; font-size:10.5px;" onclick="enableTiltSensor()" id="tiltEnableBtn" data-i18n="tiltBtn">Датчик наклона</button>
+      </div>
+
+      <div class="stomach-vessel-box">
+        <canvas id="stomachCanvas" class="stomach-canvas" width="392" height="472"></canvas>
+        <div class="vessel-readout">
+          <div class="vessel-ml" id="stomachCurrentMl">350 мл</div>
+          <div class="vessel-sub" id="stomachAbsorbRate">Всасывание: ~620 мл/ч</div>
+        </div>
+      </div>
+
+      <div class="potential-pill" style="width:100%; margin-top:0; margin-bottom:10px; background-color:var(--surface-2); color:#ffffff; border:1px solid var(--border);">
+        <span data-i18n="waterDailyProgress">Выпито за сегодня</span>
+        <span id="waterDailyStat">1250 / 2650 мл</span>
+      </div>
+
+      <div class="water-quick-grid">
+        <button type="button" class="water-add-btn" onclick="drinkWater(150)">+150 мл<span data-i18n="sipLbl">Глоток</span></button>
+        <button type="button" class="water-add-btn" onclick="drinkWater(250)">+250 мл<span data-i18n="glassLbl">Стакан</span></button>
+        <button type="button" class="water-add-btn" onclick="drinkWater(500)">+500 мл<span data-i18n="bottleLbl">Бутылка</span></button>
       </div>
     </div>
 
-    <div class="notice-banner" id="faceNotice">
-      <svg viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="10"/>
-        <line x1="12" y1="8" x2="12" y2="12"/>
-        <line x1="12" y1="16" x2="12.01" y2="16"/>
-      </svg>
-      <div class="notice-text" id="faceNoticeText"></div>
+    <div class="card">
+      <div class="section-eyebrow">
+        <span class="dot"></span>
+        <span data-i18n="waterCalcBadge">индивидуальный расчёт</span>
+      </div>
+      <div class="card-heading" data-i18n="waterCalcTitle">Параметры тела и отёчность</div>
+      <div class="card-sub" data-i18n="waterCalcDesc">
+        Норма воды и скорость усвоения рассчитываются по весу, росту, возрасту и задержке жидкости в мягких тканях.
+      </div>
+
+      <div class="num-input-grid">
+        <div class="num-field">
+          <label data-i18n="weightLbl">Вес (кг)</label>
+          <input type="number" id="wWeight" value="72" min="35" max="180" onchange="recalcWaterTarget()">
+        </div>
+        <div class="num-field">
+          <label data-i18n="heightLbl">Рост (см)</label>
+          <input type="number" id="wHeight" value="178" min="130" max="220" onchange="recalcWaterTarget()">
+        </div>
+        <div class="num-field">
+          <label data-i18n="ageLbl">Возраст</label>
+          <input type="number" id="wAge" value="21" min="14" max="80" onchange="recalcWaterTarget()">
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span data-i18n="bloatLevelLbl">Степень утренней отёчности лица</span>
+        </div>
+        <div class="segmented-row">
+          <button type="button" class="seg-btn" onclick="setBloatMode(this, 'low')" data-i18n="bloatLow">Нет</button>
+          <button type="button" class="seg-btn active" onclick="setBloatMode(this, 'mid')" data-i18n="bloatMid">Умеренная</button>
+          <button type="button" class="seg-btn" onclick="setBloatMode(this, 'high')" data-i18n="bloatHigh">Сильная</button>
+        </div>
+      </div>
+
+      <div class="overlay-toggle-card" style="margin-top:12px; background-color:var(--surface-2);">
+        <div class="toggle-info">
+          <div>
+            <div class="toggle-title" data-i18n="waterRemTitle">Напоминания о воде</div>
+            <div class="toggle-sub" id="waterRemSub" data-i18n="waterRemSub">Каждые 90 мин (стоп за 2.5 ч до сна)</div>
+          </div>
+        </div>
+        <label class="ios-switch">
+          <input type="checkbox" id="waterReminderToggle" onchange="toggleWaterReminders(this.checked)">
+          <span class="ios-slider"></span>
+        </label>
+      </div>
     </div>
   </section>
 
-  <section class="card anim-in d-2">
-    <div class="section-eyebrow">
-      <span class="dot"></span>
-      <span data-i18n="step2">шаг 02 • состояние тканей</span>
-    </div>
-    <div class="card-heading" data-i18n="softTitle">Текущая база внешности</div>
-    <div class="card-sub" data-i18n="softDesc">
-      Уточни параметры мягких тканей для точного расчёта потенциала улучшений.
-    </div>
-
-    <div class="control-group">
-      <div class="control-label">
-        <span class="state-icon-badge" id="skinStateBadge">
-          <svg id="skinStateSvg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-        </span>
-        <span data-i18n="skinLbl">Состояние кожи</span>
-      </div>
-      <div class="segmented-row">
-        <button type="button" class="seg-btn" onclick="selectOpt(this, 'skin', 4.3, 'low')" data-i18n="skinLow">Плохо</button>
-        <button type="button" class="seg-btn active" onclick="selectOpt(this, 'skin', 5.8, 'mid')" data-i18n="skinMid">Среднее</button>
-        <button type="button" class="seg-btn" onclick="selectOpt(this, 'skin', 8.2, 'high')" data-i18n="skinHigh">Лучше</button>
-      </div>
-    </div>
-
-    <div class="control-group">
-      <div class="control-label">
-        <span class="state-icon-badge" id="leanStateBadge">
-          <svg id="leanStateSvg" viewBox="0 0 24 24"><path d="M5 9c0-2.5 3-4.5 7-4.5s7 2 7 4.5v5c0 2.5-3 4.5-7 4.5s-7-2-7-4.5V9Z"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-        </span>
-        <span data-i18n="leanLbl">Рельеф и отёчность</span>
-      </div>
-      <div class="segmented-row">
-        <button type="button" class="seg-btn" onclick="selectOpt(this, 'lean', 4.1, 'low')" data-i18n="leanLow">Плохо</button>
-        <button type="button" class="seg-btn active" onclick="selectOpt(this, 'lean', 5.8, 'mid')" data-i18n="leanMid">Среднее</button>
-        <button type="button" class="seg-btn" onclick="selectOpt(this, 'lean', 8.4, 'high')" data-i18n="leanHigh">Лучше</button>
-      </div>
-    </div>
-
-    <div class="control-group">
-      <div class="control-label">
-        <span class="state-icon-badge" id="hairStateBadge">
-          <svg id="hairStateSvg" viewBox="0 0 24 24"><path d="M5 13c3-1.8 11-1.8 14 0" stroke-width="2.1"/></svg>
-        </span>
-        <span data-i18n="hairLbl">Брови и обрамление</span>
-      </div>
-      <div class="segmented-row">
-        <button type="button" class="seg-btn" onclick="selectOpt(this, 'hair', 4.4, 'low')" data-i18n="hairLow">Плохо</button>
-        <button type="button" class="seg-btn active" onclick="selectOpt(this, 'hair', 5.8, 'mid')" data-i18n="hairMid">Среднее</button>
-        <button type="button" class="seg-btn" onclick="selectOpt(this, 'hair', 8.2, 'high')" data-i18n="hairHigh">Лучше</button>
-      </div>
-    </div>
-  </section>
-
-  <div class="status-loader" id="loaderText" data-i18n="loading">Калибровка антропометрической модели...</div>
-
-  <button type="button" class="btn-primary anim-in d-3" id="analyzeBtn" disabled onclick="runAnalysis()">
-    <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-    <span data-i18n="analyzeBtn">Рассчитать рейтинг и потенциал</span>
-  </button>
-
-  <div class="results-wrap" id="resultSection">
-    <div class="hero-score-card">
-      <div class="hero-tag" id="tierBadge">MTN • СРЕДНИЙ УРОВЕНЬ</div>
-      <div class="score-number" id="overallScore">5.6<span> / 10</span></div>
-      <div class="hero-desc" id="pslSubtitle">Честный расчёт костной структуры и гармонии</div>
-
-      <div class="tier-scale" id="tierScale">
-        <div class="tier-cell" data-tier="sub3">Sub 3</div>
-        <div class="tier-cell" data-tier="sub5">Sub 5</div>
-        <div class="tier-cell" data-tier="ltn">LTN</div>
-        <div class="tier-cell" data-tier="mtn">MTN</div>
-        <div class="tier-cell" data-tier="htn">HTN</div>
-        <div class="tier-cell" data-tier="chadlite">Chadlite</div>
-        <div class="tier-cell" data-tier="chad">Chad</div>
-      </div>
-
-      <div class="potential-pill">
-        <span data-i18n="potLabel">Потенциал при проработке</span>
-        <span id="potentialVal">6.7 / 10</span>
-      </div>
-    </div>
-
-    <div class="flow-feature-card" onclick="openInteractiveFlow()">
+  <section class="tab-view" id="tab-guides">
+    <div class="flow-feature-card" onclick="openGuidesZoomGraph()">
       <div class="flow-feature-top">
         <div>
-          <div class="section-eyebrow" style="margin-bottom: 4px;">
+          <div class="section-eyebrow" style="margin-bottom:4px;">
             <span class="dot"></span>
-            <span data-i18n="flowBadge">интерактивный граф</span>
+            <span data-i18n="guideGraphBadge">карта луксмаксинга</span>
           </div>
-          <div class="card-heading" style="margin-bottom: 0;" data-i18n="flowCardTitle">Схема тиров и связей</div>
+          <div class="card-heading" style="margin-bottom:0;" data-i18n="guideGraphTitle">Интерактивная схема протоколов</div>
         </div>
-        <div class="flow-pill-btn">
-          <span>+ ZOOM</span>
-        </div>
+        <div class="flow-pill-btn"><span>+ ZOOM</span></div>
       </div>
-      <div class="card-sub" style="margin-bottom: 0;" data-i18n="flowCardDesc">
-        Открой схему, приближай 2 пальцами и перетаскивай факторы для симуляции тира.
+      <div class="card-sub" style="margin-bottom:0;" data-i18n="guideGraphDesc">
+        Приближай 2 пальцами и перетаскивай узлы: связь отёков, костной опоры, кожи и привычек.
       </div>
-      <div class="flow-mini-diagram">
-        <svg viewBox="0 0 340 54" fill="none">
-          <rect x="4" y="13" width="76" height="28" rx="8" fill="#151517" stroke="rgba(255,255,255,0.28)"/>
-          <text x="42" y="30" fill="#ffffff" font-size="9" text-anchor="middle" font-family="sans-serif">0° + 90°</text>
-          <path d="M80 27 C102 27 108 27 130 27" stroke="rgba(255,255,255,0.55)" stroke-width="1.4"/>
-          <rect x="130" y="10" width="84" height="34" rx="9" fill="#1c1c1e" stroke="#ffffff" stroke-width="1.2"/>
-          <text x="172" y="30" fill="#ffffff" font-size="9.5" text-anchor="middle" font-family="sans-serif">charlotteknows</text>
-          <path d="M214 27 C236 27 242 27 264 27" stroke="rgba(255,255,255,0.55)" stroke-width="1.4"/>
-          <rect x="264" y="13" width="72" height="28" rx="8" fill="#ffffff"/>
-          <text x="300" y="30" fill="#000000" font-size="9" text-anchor="middle" font-family="sans-serif">TIER • ZOOM</text>
-        </svg>
-      </div>
-    </div>
-
-    <div class="overlay-toggle-card">
-      <div class="toggle-info">
-        <div class="toggle-icon-box">
-          <svg viewBox="0 0 24 24">
-            <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
-            <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
-            <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
-            <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
-            <line x1="7" y1="12" x2="17" y2="12"/>
-            <line x1="12" y1="7" x2="12" y2="17"/>
-          </svg>
-        </div>
-        <div>
-          <div class="toggle-title" data-i18n="overlayTitle">Разметка и замеры на фото</div>
-          <div class="toggle-sub" data-i18n="overlaySub">Оси, пропорции и углы поверх лица</div>
-        </div>
-      </div>
-      <label class="ios-switch">
-        <input type="checkbox" id="overlayToggle" checked onchange="toggleOverlay(this.checked)">
-        <span class="ios-slider"></span>
-      </label>
     </div>
 
     <div class="card">
       <div class="section-eyebrow">
         <span class="dot"></span>
-        <span data-i18n="metricsBadge">телеметрия лица</span>
+        <span data-i18n="persGuideBadge">адаптация под тебя</span>
       </div>
-      <div class="card-heading" data-i18n="metricsTitle">Ключевые индексы и углы</div>
-      <div id="metricsContainer"></div>
+      <div class="card-heading" data-i18n="persGuideTitle">Персональный фокус</div>
+      <div class="card-sub" id="persGuideSummary" data-i18n="persGuideDefault">
+        Пройди скан во вкладке «Рейтинг» или настрой параметры воды — система автоматически подберёт индивидуальные протоколы ниже.
+      </div>
+      <div class="acc-stack" id="personalGuidesList"></div>
     </div>
 
     <div class="card">
       <div class="section-eyebrow">
         <span class="dot"></span>
-        <span data-i18n="schemaBadge">шкала уровней</span>
+        <span data-i18n="baseGuideBadge">база знаний charlotteknows</span>
       </div>
-      <div class="card-heading" data-i18n="sch3Name">Таблица тиров charlotteknows</div>
-      <div class="bw-table-wrap" style="margin-top: 10px;">
+      <div class="card-heading" data-i18n="baseGuideTitle">Базовые гайды и таблицы</div>
+      <div class="bw-table-wrap" style="margin:10px 0 12px 0;">
         <table class="bw-table">
           <thead>
             <tr>
-              <th data-i18n="tblTier">Тир</th>
-              <th data-i18n="tblScore">Балл</th>
-              <th data-i18n="tblShare">Доля</th>
-              <th data-i18n="tblDesc">Характеристика</th>
+              <th data-i18n="gTblZone">Зона</th>
+              <th data-i18n="gTblTarget">Ориентир</th>
+              <th data-i18n="gTblMethod">Метод воздействия</th>
             </tr>
           </thead>
-          <tbody id="tierTableBody"></tbody>
+          <tbody id="guidesRefTable"></tbody>
         </table>
       </div>
+      <div class="acc-stack" id="baseGuidesList"></div>
     </div>
+  </section>
 
+  <section class="tab-view" id="tab-ai">
+    <div class="ai-chat-shell">
+      <div class="ai-chat-header">
+        <div>
+          <div class="card-heading" style="font-size:15px; margin-bottom:1px;">charlotteknows AI</div>
+          <div style="font-size:11px; color:var(--text-secondary);" data-i18n="aiSub">Локальный разбор • стирается при выходе из приложения</div>
+        </div>
+        <button type="button" class="ai-clear-btn" onclick="clearAiChat()" data-i18n="aiClearBtn">Очистить чат</button>
+      </div>
+
+      <div class="ai-messages" id="aiMessages"></div>
+
+      <div class="ai-chips-row" id="aiQuickChips">
+        <button type="button" class="ai-prompt-chip" onclick="askAiChip(this)" data-i18n="chip1">Как быстро убрать отёки?</button>
+        <button type="button" class="ai-prompt-chip" onclick="askAiChip(this)" data-i18n="chip2">Разбор моих замеров</button>
+        <button type="button" class="ai-prompt-chip" onclick="askAiChip(this)" data-i18n="chip3">Как улучшить зону глаз?</button>
+        <button type="button" class="ai-prompt-chip" onclick="askAiChip(this)" data-i18n="chip4">План по коже и активам</button>
+      </div>
+
+      <form class="ai-input-bar" onsubmit="handleAiSubmit(event)">
+        <input type="text" id="aiInput" placeholder="Задай вопрос по луксмаксингу..." autocomplete="off">
+        <button type="submit" class="ai-send-btn" aria-label="Send">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <section class="tab-view" id="tab-settings">
     <div class="card">
       <div class="section-eyebrow">
         <span class="dot"></span>
-        <span data-i18n="zonesBadge">разбор по зонам</span>
+        <span data-i18n="setBadge">параметры системы</span>
       </div>
-      <div class="card-heading" data-i18n="zonesTitle">Детальная оценка структуры</div>
-      <div class="card-sub" data-i18n="tapHint">Нажми на раздел, чтобы раскрыть замеры и индивидуальный вывод.</div>
-      <div class="acc-stack" id="zonesContainer"></div>
-    </div>
+      <div class="card-heading" data-i18n="setTitle">Настройки приложения</div>
+      <div class="card-sub" data-i18n="setDesc">Персонализация языка, тактильного отклика и системных звуков.</div>
 
-    <div class="card">
-      <div class="section-eyebrow">
-        <span class="dot"></span>
-        <span data-i18n="protoBadge">протокол charlotteknows</span>
+      <div class="control-group">
+        <div class="control-label">
+          <span data-i18n="setLangLbl">Язык интерфейса</span>
+        </div>
+        <div class="segmented-row" style="grid-template-columns: 1fr 1fr;">
+          <button type="button" class="seg-btn active" id="setLangRu" onclick="setLang('ru')">Русский (RU)</button>
+          <button type="button" class="seg-btn" id="setLangEn" onclick="setLang('en')">English (EN)</button>
+        </div>
       </div>
-      <div class="card-heading" data-i18n="protoTitle">План улучшения внешности</div>
-      <div class="card-sub" data-i18n="protoSub">Индивидуальные рекомендации по уходу, рациону, добавкам и привычкам.</div>
-      <div class="acc-stack" id="actionContainer"></div>
-    </div>
 
-    <button type="button" class="btn-primary" onclick="saveReport()" data-i18n="saveBtn">Сохранить отчёт (.txt)</button>
-    <button type="button" class="btn-secondary" onclick="resetApp()" data-i18n="resetBtn">Загрузить другие фото</button>
+      <div class="overlay-toggle-card" style="margin-top:10px; background-color:var(--surface-2);">
+        <div class="toggle-info">
+          <div>
+            <div class="toggle-title" data-i18n="setSoundTitle">Звуки нажатий</div>
+            <div class="toggle-sub" data-i18n="setSoundSub">Короткий мягкий отклик при касании кнопок</div>
+          </div>
+        </div>
+        <label class="ios-switch">
+          <input type="checkbox" id="soundToggle" checked onchange="toggleSoundSetting(this.checked)">
+          <span class="ios-slider"></span>
+        </label>
+      </div>
 
-    <div class="footer-note" data-i18n="footerNote">
-      charlotteknows archive • методология и база знаний курируются администрацией проекта charlotteknows
+      <div class="overlay-toggle-card" style="margin-top:10px; background-color:var(--surface-2);">
+        <div class="toggle-info">
+          <div>
+            <div class="toggle-title" data-i18n="setVibroTitle">Мягкая вибрация</div>
+            <div class="toggle-sub" data-i18n="setVibroSub">Деликатный тактильный импульс при действиях</div>
+          </div>
+        </div>
+        <label class="ios-switch">
+          <input type="checkbox" id="vibroToggle" checked onchange="toggleVibroSetting(this.checked)">
+          <span class="ios-slider"></span>
+        </label>
+      </div>
+
+      <button type="button" class="btn-secondary" style="margin-top:14px;" onclick="switchTab('rating')" data-i18n="setBackBtn">Вернуться на главную</button>
     </div>
+  </section>
+
+  <div class="footer-note" data-i18n="footerNote">
+    charlotteknows archive • v2.0.0 • методология и база знаний курируются администрацией проекта charlotteknows
   </div>
 </div>
+
+<nav class="bottom-nav">
+  <button type="button" class="nav-item active" id="nav-rating" onclick="switchTab('rating')">
+    <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    <span data-i18n="navRating">Рейтинг</span>
+  </button>
+  <button type="button" class="nav-item" id="nav-water" onclick="switchTab('water')">
+    <svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+    <span data-i18n="navWater">Вода</span>
+  </button>
+  <button type="button" class="nav-item" id="nav-guides" onclick="switchTab('guides')">
+    <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <span data-i18n="navGuides">Гайды</span>
+  </button>
+  <button type="button" class="nav-item" id="nav-ai" onclick="switchTab('ai')">
+    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span data-i18n="navAi">ИИ-чат</span>
+  </button>
+</nav>
 
 <div class="zoom-modal" id="zoomModal">
   <div class="zoom-top">
@@ -1048,13 +1676,87 @@
   <div class="zoom-viewport" id="zoomViewport"></div>
 </div>
 <script>
-  var CDN_BASE = ['https://', 'cdn.jsdelivr.net', '/npm/@mediapipe/tasks-vision@0.10.14'].join('');
-  var MODEL_HOST = ['storage', 'googleapis.com'].join('.');
-  var MODEL_URL = 'https://' + MODEL_HOST + '/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+  var CDN_BASE = './mediapipe';
+  var MODEL_URL = './mediapipe/face_landmarker.task';
 
   var lang = 'ru';
   var faceLandmarker = null;
   var showOverlay = true;
+  var currentTab = 'rating';
+
+  var appPrefs = {
+    sound: true,
+    vibro: true
+  };
+
+  try {
+    var savedPrefs = JSON.parse(localStorage.getItem('ck_prefs_v2') || '{}');
+    if (typeof savedPrefs.sound === 'boolean') appPrefs.sound = savedPrefs.sound;
+    if (typeof savedPrefs.vibro === 'boolean') appPrefs.vibro = savedPrefs.vibro;
+    if (savedPrefs.lang === 'en' || savedPrefs.lang === 'ru') lang = savedPrefs.lang;
+  } catch (e) {}
+
+  function savePrefs() {
+    try {
+      localStorage.setItem('ck_prefs_v2', JSON.stringify({
+        sound: appPrefs.sound,
+        vibro: appPrefs.vibro,
+        lang: lang
+      }));
+    } catch (e) {}
+  }
+
+  var audioCtx = null;
+  function playUiClick(freq) {
+    if (!appPrefs.sound) return;
+    try {
+      var AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      if (!audioCtx) audioCtx = new AudioContext();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = 'sine';
+      var baseFreq = freq || 620;
+      osc.frequency.setValueAtTime(baseFreq, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.45, audioCtx.currentTime + 0.028);
+
+      gain.gain.setValueAtTime(0.055, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.03);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.032);
+    } catch (e) {}
+  }
+
+  var lastHapticTime = 0;
+  function triggerHaptic(type) {
+    if (!appPrefs.vibro) return;
+    var now = Date.now();
+    if (now - lastHapticTime < 45) return;
+    lastHapticTime = now;
+
+    try {
+      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
+        if (type === 'error' || type === 'success' || type === 'warning') {
+          window.Telegram.WebApp.HapticFeedback.notificationOccurred(type);
+        } else {
+          window.Telegram.WebApp.HapticFeedback.impactOccurred('light');
+        }
+        return;
+      }
+      if (navigator && navigator.vibrate) {
+        if (type === 'error') navigator.vibrate([8, 45, 8]);
+        else if (type === 'success') navigator.vibrate([5, 35, 7]);
+        else if (type === 'heavy') navigator.vibrate(7);
+        else if (type === 'medium') navigator.vibrate(5);
+        else navigator.vibrate(3);
+      }
+    } catch (e) {}
+  }
 
   var photoState = {
     front: { img: null, pts: null, valid: false, metrics: null },
@@ -1080,6 +1782,7 @@
       high: '<path d="M4 13.5c3.5-2.8 12.5-2.8 16 0" stroke-width="2.6"/><path d="M6 10.5c3-1.8 9-1.8 12 0" stroke-width="1.5"/>'
     }
   };
+
   var ICONS = {
     eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
     jaw: '<path d="M5 4v7c0 4.5 3.1 8 7 9 3.9-1 7-4.5 7-9V4"/><path d="M9 13l3 2 3-2"/>',
@@ -1098,6 +1801,10 @@
   var i18n = {
     en: {
       subtitle: "facial appearance rating",
+      navRating: "Rating",
+      navWater: "Hydro",
+      navGuides: "Guides",
+      navAi: "AI Chat",
       step1: "step 01 • projection upload",
       photoTitle: "Front & side profile",
       photoDesc: "Upload two photos with a neutral expression. Any lighting or camera setup works — a retake is only requested if no face is detected.",
@@ -1126,7 +1833,7 @@
       flowBadge: "interactive graph",
       flowCardTitle: "Tier & connection schema",
       flowCardDesc: "Open the graph, pinch with 2 fingers to zoom, and drag factors to simulate tier shifts.",
-      flowHint: "Pinch with 2 fingers to zoom • Drag blocks to reorder priority",
+      flowHint: "Pinch with 2 fingers to zoom • Drag blocks to move freely",
       overlayTitle: "Facial overlay & measurements",
       overlaySub: "Lines, ratios & angles mapped on photo",
       metricsBadge: "facial telemetry",
@@ -1146,14 +1853,62 @@
       saveBtn: "Save report (.txt)",
       savedMsg: "Report saved / copied",
       resetBtn: "Upload new photos",
-      footerNote: "charlotteknows archive • curated and maintained by the charlotteknows team",
+      footerNote: "charlotteknows archive • v2.0.0 • curated and maintained by the charlotteknows team",
       mapped: "FACE MAPPED",
       noFaceShort: "NO FACE",
       noFaceFront: "No face was detected in the front photo. Please upload a clearer image where your face is visible.",
-      noFaceSide: "No face was detected in the side profile photo. Please upload a clearer image showing your side profile."
+      noFaceSide: "No face was detected in the side profile photo. Please upload a clearer image showing your side profile.",
+      waterEyebrow: "hydro balance & de-bloat",
+      tiltBtn: "Tilt Sensor",
+      waterDailyProgress: "Consumed today",
+      sipLbl: "Sip",
+      glassLbl: "Glass",
+      bottleLbl: "Bottle",
+      waterCalcBadge: "custom calculation",
+      waterCalcTitle: "Body metrics & puffiness",
+      waterCalcDesc: "Daily water target and gastric absorption speed are calculated from weight, height, age, and facial water retention.",
+      weightLbl: "Weight (kg)",
+      heightLbl: "Height (cm)",
+      ageLbl: "Age",
+      bloatLevelLbl: "Morning facial puffiness level",
+      bloatLow: "None",
+      bloatMid: "Moderate",
+      bloatHigh: "High",
+      waterRemTitle: "Hydration reminders",
+      waterRemSub: "Every 90 min (stops 2.5h before sleep)",
+      guideGraphBadge: "looksmaxxing map",
+      guideGraphTitle: "Interactive protocol schema",
+      guideGraphDesc: "Pinch with 2 fingers to zoom and drag nodes: connection of de-bloating, bone support, skin, and habits.",
+      persGuideBadge: "tailored to you",
+      persGuideTitle: "Personal focus",
+      persGuideDefault: "Run a scan in Rating or configure your water metrics — personalized protocols will appear below automatically.",
+      baseGuideBadge: "charlotteknows knowledge base",
+      baseGuideTitle: "Core guides & reference tables",
+      gTblZone: "Zone",
+      gTblTarget: "Benchmark",
+      gTblMethod: "Protocol method",
+      aiSub: "Local analysis • clears when closing the app",
+      aiClearBtn: "Clear chat",
+      chip1: "How to de-bloat fast?",
+      chip2: "Audit my measurements",
+      chip3: "How to improve eye area?",
+      chip4: "Skin & actives routine",
+      setBadge: "system preferences",
+      setTitle: "App settings",
+      setDesc: "Customize interface language, tactile feedback, and system click sounds.",
+      setLangLbl: "Interface language",
+      setSoundTitle: "Click sounds",
+      setSoundSub: "Short soft acoustic feedback on button taps",
+      setVibroTitle: "Soft haptics",
+      setVibroSub: "Delicate tactile pulse on interactions",
+      setBackBtn: "Back to main screen"
     },
     ru: {
       subtitle: "оценка и рейтинг внешности",
+      navRating: "Рейтинг",
+      navWater: "Вода",
+      navGuides: "Гайды",
+      navAi: "ИИ-чат",
       step1: "шаг 01 • загрузка проекций",
       photoTitle: "Анфас и боковой профиль",
       photoDesc: "Загрузи два фото с нейтральным выражением лица. Снимки принимаются в любых условиях — главное, чтобы в кадре было видно лицо.",
@@ -1182,7 +1937,7 @@
       flowBadge: "интерактивный граф",
       flowCardTitle: "Схема тиров и связей",
       flowCardDesc: "Открой схему, приближай 2 пальцами и перетаскивай факторы для симуляции тира.",
-      flowHint: "Приближай 2 пальцами • Перетаскивай блоки для смены приоритета",
+      flowHint: "Приближай 2 пальцами • Перетаскивай блоки свободно",
       overlayTitle: "Разметка и замеры на фото",
       overlaySub: "Оси, пропорции и углы поверх лица",
       metricsBadge: "телеметрия лица",
@@ -1202,809 +1957,385 @@
       saveBtn: "Сохранить отчёт (.txt)",
       savedMsg: "Отчёт сохранён / скопирован",
       resetBtn: "Загрузить другие фото",
-      footerNote: "charlotteknows archive • методология и база знаний курируются администрацией проекта charlotteknows",
+      footerNote: "charlotteknows archive • v2.0.0 • методология и база знаний курируются администрацией проекта charlotteknows",
       mapped: "ЛИЦО НАЙДЕНО",
       noFaceShort: "НЕТ ЛИЦА",
       noFaceFront: "На фото анфас не удалось распознать лицо. Пожалуйста, загрузи другое фото, где лицо хорошо видно.",
-      noFaceSide: "На фото в профиль не удалось распознать лицо. Пожалуйста, загрузи другое фото с видом сбоку."
+      noFaceSide: "На фото в профиль не удалось распознать лицо. Пожалуйста, загрузи другое фото с видом сбоку.",
+      waterEyebrow: "гидробаланс и снятие отёков",
+      tiltBtn: "Датчик наклона",
+      waterDailyProgress: "Выпито за сегодня",
+      sipLbl: "Глоток",
+      glassLbl: "Стакан",
+      bottleLbl: "Бутылка",
+      waterCalcBadge: "индивидуальный расчёт",
+      waterCalcTitle: "Параметры тела и отёчность",
+      waterCalcDesc: "Норма воды и скорость усвоения рассчитываются по весу, росту, возрасту и задержке жидкости в мягких тканях.",
+      weightLbl: "Вес (кг)",
+      heightLbl: "Рост (см)",
+      ageLbl: "Возраст",
+      bloatLevelLbl: "Степень утренней отёчности лица",
+      bloatLow: "Нет",
+      bloatMid: "Умеренная",
+      bloatHigh: "Сильная",
+      waterRemTitle: "Напоминания о воде",
+      waterRemSub: "Каждые 90 мин (стоп за 2.5 ч до сна)",
+      guideGraphBadge: "карта луксмаксинга",
+      guideGraphTitle: "Интерактивная схема протоколов",
+      guideGraphDesc: "Приближай 2 пальцами и перетаскивай узлы: связь отёков, костной опоры, кожи и привычек.",
+      persGuideBadge: "адаптация под тебя",
+      persGuideTitle: "Персональный фокус",
+      persGuideDefault: "Пройди скан во вкладке «Рейтинг» или настрой параметры воды — система автоматически подберёт индивидуальные протоколы ниже.",
+      baseGuideBadge: "база знаний charlotteknows",
+      baseGuideTitle: "Базовые гайды и таблицы",
+      gTblZone: "Зона",
+      gTblTarget: "Ориентир",
+      gTblMethod: "Метод воздействия",
+      aiSub: "Локальный разбор • стирается при выходе из приложения",
+      aiClearBtn: "Очистить чат",
+      chip1: "Как быстро убрать отёки?",
+      chip2: "Разбор моих замеров",
+      chip3: "Как улучшить зону глаз?",
+      chip4: "План по коже и активам",
+      setBadge: "параметры системы",
+      setTitle: "Настройки приложения",
+      setDesc: "Персонализация языка, тактильного отклика и системных звуков.",
+      setLangLbl: "Язык интерфейса",
+      setSoundTitle: "Звуки нажатий",
+      setSoundSub: "Короткий мягкий отклик при касании кнопок",
+      setVibroTitle: "Мягкая вибрация",
+      setVibroSub: "Деликатный тактильный импульс при действиях",
+      setBackBtn: "Вернуться на главную"
     }
   };
 
-  var lastHapticTime = 0;
-  function triggerHaptic(type) {
-    var now = Date.now();
-    if (now - lastHapticTime < 45) return;
-    lastHapticTime = now;
+  function switchTab(tabName) {
+    if (currentTab === tabName) return;
+    currentTab = tabName;
+    playUiClick(580);
+    triggerHaptic('light');
 
+    document.querySelectorAll('.tab-view').forEach(function(v) {
+      v.classList.remove('active');
+    });
+    var targetView = document.getElementById('tab-' + tabName);
+    if (targetView) targetView.classList.add('active');
+
+    document.querySelectorAll('.nav-item').forEach(function(btn) {
+      btn.classList.remove('active');
+    });
+    var navBtn = document.getElementById('nav-' + tabName);
+    if (navBtn) navBtn.classList.add('active');
+
+    var gearBtn = document.getElementById('gearBtn');
+    if (gearBtn) gearBtn.classList.toggle('active', tabName === 'settings');
+
+    if (tabName === 'water') {
+      startStomachWaveLoop();
+    } else if (tabName === 'guides') {
+      renderGuidesTab();
+    } else if (tabName === 'ai') {
+      initAiWelcomeIfEmpty();
+    }
+  }
+
+  function toggleSoundSetting(val) {
+    appPrefs.sound = val;
+    savePrefs();
+    if (val) playUiClick(680);
+    triggerHaptic('light');
+  }
+
+  function toggleVibroSetting(val) {
+    appPrefs.vibro = val;
+    savePrefs();
+    playUiClick(600);
+    if (val) triggerHaptic('medium');
+  }
+
+  var waterState = {
+    weight: 72,
+    height: 178,
+    age: 21,
+    bloat: 'mid',
+    dailyTarget: 2650,
+    dailyConsumed: 1250,
+    stomachVolume: 350,
+    stomachCapacity: 1000,
+    absorbRatePerHour: 620,
+    lastTickTime: Date.now(),
+    tiltX: 0,
+    targetTiltX: 0,
+    sloshVel: 0,
+    wavePhase: 0,
+    remindersEnabled: false,
+    reminderTimer: null,
+    waveLoopId: null
+  };
+
+  try {
+    var savedWater = JSON.parse(localStorage.getItem('ck_water_v2') || '{}');
+    if (savedWater.weight) waterState.weight = savedWater.weight;
+    if (savedWater.height) waterState.height = savedWater.height;
+    if (savedWater.age) waterState.age = savedWater.age;
+    if (savedWater.bloat) waterState.bloat = savedWater.bloat;
+    if (typeof savedWater.dailyConsumed === 'number') waterState.dailyConsumed = savedWater.dailyConsumed;
+    if (typeof savedWater.stomachVolume === 'number') {
+      var elapsedHours = Math.max(0, (Date.now() - (savedWater.lastTickTime || Date.now())) / 3600000);
+      var absorbed = elapsedHours * (savedWater.absorbRatePerHour || 620);
+      waterState.stomachVolume = Math.max(0, savedWater.stomachVolume - absorbed);
+    }
+  } catch (e) {}
+
+  function saveWaterState() {
     try {
-      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
-        if (type === 'error' || type === 'success' || type === 'warning') {
-          window.Telegram.WebApp.HapticFeedback.notificationOccurred(type);
-        } else {
-          window.Telegram.WebApp.HapticFeedback.impactOccurred('light');
-        }
-        return;
-      }
-      if (navigator && navigator.vibrate) {
-        if (type === 'error') navigator.vibrate([8, 45, 8]);
-        else if (type === 'success') navigator.vibrate([5, 35, 7]);
-        else if (type === 'heavy') navigator.vibrate(7);
-        else if (type === 'medium') navigator.vibrate(5);
-        else navigator.vibrate(3);
-      }
+      localStorage.setItem('ck_water_v2', JSON.stringify({
+        weight: waterState.weight,
+        height: waterState.height,
+        age: waterState.age,
+        bloat: waterState.bloat,
+        dailyConsumed: waterState.dailyConsumed,
+        stomachVolume: waterState.stomachVolume,
+        absorbRatePerHour: waterState.absorbRatePerHour,
+        lastTickTime: Date.now()
+      }));
     } catch (e) {}
   }
 
-  function triggerUpload(type) {
-    var inp = document.getElementById(type + 'Input');
-    if (inp) {
-      inp.value = '';
-      inp.click();
-    }
-  }
-
-  function setLang(newLang) {
-    lang = newLang;
+  function setBloatMode(btn, mode) {
+    waterState.bloat = mode;
+    playUiClick(600);
     triggerHaptic('light');
-    document.getElementById('btnEn').classList.toggle('active', lang === 'en');
-    document.getElementById('btnRu').classList.toggle('active', lang === 'ru');
-    document.querySelectorAll('[data-i18n]').forEach(function(el) {
-      var key = el.getAttribute('data-i18n');
-      if (i18n[lang][key]) el.textContent = i18n[lang][key];
-    });
-    ['front', 'side'].forEach(function(t) {
-      if (photoState[t].img) {
-        var badge = document.getElementById(t + 'Badge');
-        badge.textContent = photoState[t].valid ? i18n[lang].mapped : i18n[lang].noFaceShort;
-      }
-    });
-    updateNoticeState();
-    if (document.getElementById('resultSection').style.display === 'flex') {
-      runAnalysis(true);
-    }
-  }
-
-  function selectOpt(btn, group, val, level) {
-    softScores[group] = val;
-    triggerHaptic('light');
-    btn.parentElement.querySelectorAll('.seg-btn').forEach(function(p) {
-      p.classList.remove('active');
-    });
+    btn.parentElement.querySelectorAll('.seg-btn').forEach(function(b) { b.classList.remove('active'); });
     btn.classList.add('active');
-
-    var svgEl = document.getElementById(group + 'StateSvg');
-    var badgeEl = document.getElementById(group + 'StateBadge');
-    if (svgEl && STATE_ICONS[group] && STATE_ICONS[group][level]) {
-      badgeEl.classList.toggle('good', level === 'high');
-      svgEl.innerHTML = STATE_ICONS[group][level];
-      svgEl.classList.remove('icon-morph');
-      void svgEl.getBBox();
-      svgEl.classList.add('icon-morph');
-    }
+    recalcWaterTarget();
   }
 
-  function removePhoto(event, type) {
-    if (event) {
-      event.preventDefault();
-      event.stopPropagation();
-    }
-    triggerHaptic('light');
-    photoState[type] = { img: null, pts: null, valid: false, metrics: null };
-    document.getElementById(type + 'Input').value = '';
-    var canvas = document.getElementById(type + 'Canvas');
-    canvas.style.display = 'none';
-    var cell = document.getElementById(type + 'Cell');
-    cell.classList.remove('has-face', 'no-face');
-    var badge = document.getElementById(type + 'Badge');
-    badge.style.display = 'none';
-    var remBtn = document.getElementById(type + 'Remove');
-    if (remBtn) remBtn.style.display = 'none';
-    updateNoticeState();
+  function recalcWaterTarget() {
+    var wEl = document.getElementById('wWeight');
+    var hEl = document.getElementById('wHeight');
+    var aEl = document.getElementById('wAge');
+
+    waterState.weight = Math.max(35, Math.min(180, Number(wEl ? wEl.value : 72) || 72));
+    waterState.height = Math.max(130, Math.min(220, Number(hEl ? hEl.value : 178) || 178));
+    waterState.age = Math.max(14, Math.min(80, Number(aEl ? aEl.value : 21) || 21));
+
+    var base = waterState.weight * 33 + (waterState.height - 170) * 4 - Math.max(0, waterState.age - 30) * 5;
+    var bloatBonus = waterState.bloat === 'high' ? 350 : (waterState.bloat === 'mid' ? 180 : 0);
+    waterState.dailyTarget = Math.round(Math.max(1600, Math.min(4500, base + bloatBonus)) / 50) * 50;
+    waterState.absorbRatePerHour = Math.round(540 + (waterState.weight - 60) * 4.5 + (waterState.bloat === 'high' ? 80 : 0));
+
+    updateWaterUiLabels();
+    saveWaterState();
   }
 
-  function toggleOverlay(checked) {
-    showOverlay = checked;
-    triggerHaptic('light');
-    ['front', 'side'].forEach(function(type) {
-      var st = photoState[type];
-      if (!st.img || !st.valid || !st.pts) return;
-      var canvas = document.getElementById(type + 'Canvas');
-      var ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(st.img, 0, 0);
-      if (showOverlay) {
-        drawMonochromeOverlay(ctx, st.pts, st.img.width, st.img.height, type, st.metrics);
-      }
-    });
-  }
-
-  var flowState = {
-    scale: 0.62,
-    targetScale: 0.62,
-    panX: 16,
-    panY: 24,
-    targetPanX: 16,
-    targetPanY: 24,
-    velX: 0,
-    velY: 0,
-    lastMoveX: 0,
-    lastMoveY: 0,
-    baseScore: 5.6,
-    nodes: [],
-    nodeEls: {},
-    activeNode: null,
-    startX: 0,
-    startY: 0,
-    isPanning: false,
-    pinchStartDist: 0,
-    pinchStartScale: 0.62,
-    animLoopId: null,
-    wiresDirty: false
-  };
-
-  function startSmoothFlowLoop() {
-    if (flowState.animLoopId) return;
-    function tick() {
-      var modal = document.getElementById('zoomModal');
-      if (!modal || modal.style.display === 'none') {
-        flowState.animLoopId = null;
-        return;
-      }
-
-      if (!flowState.isPanning && !flowState.activeNode && flowState.pinchStartDist === 0) {
-        if (Math.abs(flowState.velX) > 0.08 || Math.abs(flowState.velY) > 0.08) {
-          flowState.targetPanX += flowState.velX;
-          flowState.targetPanY += flowState.velY;
-          flowState.velX *= 0.91;
-          flowState.velY *= 0.91;
-        }
-      }
-
-      flowState.scale += (flowState.targetScale - flowState.scale) * 0.24;
-      flowState.panX += (flowState.targetPanX - flowState.panX) * 0.26;
-      flowState.panY += (flowState.targetPanY - flowState.panY) * 0.26;
-
-      var world = document.getElementById('nodeWorld');
-      if (world) {
-        world.style.transform = 'translate3d(' + flowState.panX.toFixed(2) + 'px, ' + flowState.panY.toFixed(2) + 'px, 0) scale(' + flowState.scale.toFixed(4) + ')';
-      }
-
-      flowState.nodes.forEach(function(n) {
-        var el = flowState.nodeEls[n.id];
-        if (!el) return;
-        var isDragged = flowState.activeNode && flowState.activeNode.id === n.id;
-        var targetLift = isDragged ? 1.04 : 1.0;
-        n.cx += (n.x - n.cx) * (isDragged ? 0.42 : 0.28);
-        n.cy += (n.y - n.cy) * (isDragged ? 0.42 : 0.28);
-        n.cScale += (targetLift - n.cScale) * 0.28;
-
-        if (Math.abs(n.x - n.cx) > 0.05 || Math.abs(n.y - n.cy) > 0.05 || Math.abs(targetLift - n.cScale) > 0.002) {
-          el.style.transform = 'translate3d(' + n.cx.toFixed(2) + 'px, ' + n.cy.toFixed(2) + 'px, 0) scale(' + n.cScale.toFixed(3) + ')';
-          flowState.wiresDirty = true;
-        }
-      });
-
-      if (flowState.wiresDirty) {
-        flowState.wiresDirty = false;
-        updateFlowWires();
-      }
-
-      flowState.animLoopId = requestAnimationFrame(tick);
-    }
-    flowState.animLoopId = requestAnimationFrame(tick);
-  }
-
-  function changeZoom(delta) {
-    triggerHaptic('light');
-    var wrap = document.getElementById('nodeCanvasWrap');
-    var cx = wrap ? wrap.clientWidth / 2 : 180;
-    var cy = wrap ? wrap.clientHeight / 2 : 240;
-    var oldS = flowState.targetScale;
-    var newS = Math.max(0.2, Math.min(3.5, Number((oldS + delta).toFixed(2))));
-    var ratio = newS / oldS;
-    flowState.targetPanX = cx - (cx - flowState.targetPanX) * ratio;
-    flowState.targetPanY = cy - (cy - flowState.targetPanY) * ratio;
-    flowState.targetScale = newS;
-    flowState.velX = 0;
-    flowState.velY = 0;
-  }
-
-  function closeZoomModal() {
-    triggerHaptic('light');
-    document.getElementById('zoomModal').style.display = 'none';
-    if (flowState.animLoopId) {
-      cancelAnimationFrame(flowState.animLoopId);
-      flowState.animLoopId = null;
-    }
-  }
-
-  function openInteractiveFlow() {
-    triggerHaptic('medium');
-    var modal = document.getElementById('zoomModal');
-    var vp = document.getElementById('zoomViewport');
-    var titleEl = document.getElementById('zoomModalTitle');
+  function updateWaterUiLabels() {
     var isEn = lang === 'en';
+    var mlUnit = isEn ? ' ml' : ' мл';
+    var rateUnit = isEn ? 'Absorption: ~' : 'Всасывание: ~';
+    var perH = isEn ? ' ml/h' : ' мл/ч';
 
-    titleEl.textContent = isEn ? 'charlotteknows • interactive node graph' : 'charlotteknows • интерактивная схема';
+    var curEl = document.getElementById('stomachCurrentMl');
+    var absEl = document.getElementById('stomachAbsorbRate');
+    var dayEl = document.getElementById('waterDailyStat');
 
-    var rawScore = parseFloat(document.getElementById('overallScore').textContent) || 5.6;
-    flowState.baseScore = rawScore;
-    var initScale = Math.min(0.88, Math.max(0.48, (window.innerWidth - 36) / 680));
-    flowState.scale = initScale;
-    flowState.targetScale = initScale;
-    flowState.panX = 14;
-    flowState.targetPanX = 14;
-    flowState.panY = 24;
-    flowState.targetPanY = 24;
-    flowState.velX = 0;
-    flowState.velY = 0;
-
-    var fm = photoState.front.metrics || { avgDeg: 1.5, fwhr: 1.88, symPercent: 92 };
-    var sm = photoState.side.metrics || { gonialDeg: 121 };
-
-    flowState.nodes = [
-      { id: 'in_front', col: 'in', x: 18, y: 38, cx: 18, cy: 38, cScale: 1, tag: isEn ? 'INPUT 01' : 'ВХОД 01', title: isEn ? 'Front 0°' : 'Анфас 0°', val: 'CT ' + fm.avgDeg.toFixed(1) + '° • fWHR ' + fm.fwhr.toFixed(2) },
-      { id: 'in_side', col: 'in', x: 18, y: 162, cx: 18, cy: 162, cScale: 1, tag: isEn ? 'INPUT 02' : 'ВХОД 02', title: isEn ? 'Profile 90°' : 'Профиль 90°', val: (isEn ? 'Gonial ' : 'Угол ') + sm.gonialDeg + '°' },
-      { id: 'in_soft', col: 'in', x: 18, y: 286, cx: 18, cy: 286, cScale: 1, tag: isEn ? 'INPUT 03' : 'ВХОД 03', title: isEn ? 'Soft Tissue' : 'Мягкие ткани', val: (isEn ? 'Symmetry ' : 'Симм. ') + fm.symPercent + '%' },
-
-      { id: 'core', col: 'core', x: 256, y: 162, cx: 256, cy: 162, cScale: 1, tag: 'ENGINE', title: 'charlotteknows', val: (isEn ? 'Base: ' : 'База: ') + rawScore.toFixed(1) + ' / 10' },
-
-      { id: 'mod_lean', col: 'mod', x: 498, y: 24, cx: 498, cy: 24, cScale: 1, tag: isEn ? 'DRAG • FACTOR' : 'ПЕРЕТЯНИ • ФАКТОР', title: isEn ? 'Leanness & De-bloat' : 'Сухость и рельеф', gain: 0.65, val: '+0.65 max' },
-      { id: 'mod_skin', col: 'mod', x: 498, y: 136, cx: 498, cy: 136, cScale: 1, tag: isEn ? 'DRAG • FACTOR' : 'ПЕРЕТЯНИ • ФАКТОР', title: isEn ? 'Skin Clarity' : 'Чистота кожи', gain: 0.45, val: '+0.45 max' },
-      { id: 'mod_brow', col: 'mod', x: 498, y: 248, cx: 498, cy: 248, cScale: 1, tag: isEn ? 'DRAG • FACTOR' : 'ПЕРЕТЯНИ • ФАКТОР', title: isEn ? 'Brows & Framing' : 'Брови и контур', gain: 0.35, val: '+0.35 max' },
-
-      { id: 'out_tier', col: 'out', x: 498, y: 366, cx: 498, cy: 366, cScale: 1, tag: isEn ? 'SIMULATED TIER' : 'ПРОГНОЗ В СХЕМЕ', title: 'MTN → HTN', val: '', highlight: true }
-    ];
-
-    vp.innerHTML =
-      '<div style="font-size:11px;color:#98989d;text-align:center;margin-bottom:8px;flex-shrink:0;">' + i18n[lang].flowHint + '</div>' +
-      '<div class="node-canvas-wrap" id="nodeCanvasWrap">' +
-        '<div class="node-world" id="nodeWorld">' +
-          '<svg class="node-wires" id="nodeWires"></svg>' +
-        '</div>' +
-      '</div>';
-
-    modal.style.display = 'flex';
-    renderFlowNodes();
-    bindFlowGestures();
-    startSmoothFlowLoop();
+    if (curEl) curEl.textContent = Math.round(waterState.stomachVolume) + mlUnit;
+    if (absEl) absEl.textContent = rateUnit + waterState.absorbRatePerHour + perH;
+    if (dayEl) dayEl.textContent = Math.round(waterState.dailyConsumed) + ' / ' + waterState.dailyTarget + mlUnit;
   }
 
-  function getTierFromScore(sc) {
-    if (sc >= 8.2) return 'CHAD';
-    if (sc >= 7.2) return 'CHADLITE';
-    if (sc >= 6.2) return 'HTN';
-    if (sc >= 5.1) return 'MTN';
-    if (sc >= 4.2) return 'LTN';
-    if (sc >= 3.2) return 'SUB 5';
-    return 'SUB 3';
+  function drinkWater(ml) {
+    playUiClick(740);
+    triggerHaptic('medium');
+    waterState.dailyConsumed += ml;
+    waterState.stomachVolume = Math.min(waterState.stomachCapacity, waterState.stomachVolume + ml);
+    waterState.sloshVel += (Math.random() > 0.5 ? 1 : -1) * 0.14;
+    updateWaterUiLabels();
+    saveWaterState();
+    startStomachWaveLoop();
   }
 
-  function recalcSimulatedOutcome() {
-    var mods = flowState.nodes.filter(function(n) { return n.col === 'mod'; });
-    mods.sort(function(a, b) { return a.y - b.y; });
-
-    var weights = [1.0, 0.72, 0.45];
-    var totalBonus = 0;
-    mods.forEach(function(m, idx) {
-      var w = weights[idx] || 0.45;
-      var eff = Number((m.gain * w).toFixed(2));
-      totalBonus += eff;
-      var el = flowState.nodeEls[m.id];
-      if (el) {
-        el.firstChild.firstChild.textContent = '#' + (idx + 1) + (lang === 'en' ? ' PRIORITY' : ' ПРИОРИТЕТ');
-        el.lastChild.textContent = '+' + eff.toFixed(2) + (lang === 'en' ? ' pts impact' : ' б. вклад');
-      }
-    });
-
-    var simScore = Math.min(9.4, Number((flowState.baseScore + totalBonus).toFixed(1)));
-    var simTier = getTierFromScore(simScore);
-    var outNode = flowState.nodes.find(function(n) { return n.id === 'out_tier'; });
-    if (outNode) {
-      outNode.title = simTier + ' • ' + simScore.toFixed(1) + ' / 10';
-      outNode.val = (lang === 'en' ? 'Simulated (+' : 'Симуляция (+') + totalBonus.toFixed(2) + ')';
-      var outEl = flowState.nodeEls['out_tier'];
-      if (outEl) {
-        outEl.children[1].textContent = outNode.title;
-        outEl.children[2].textContent = outNode.val;
-      }
+  function enableTiltSensor() {
+    playUiClick(650);
+    triggerHaptic('light');
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      DeviceOrientationEvent.requestPermission().then(function(state) {
+        if (state === 'granted') {
+          window.addEventListener('deviceorientation', handleDeviceTilt);
+          var btn = document.getElementById('tiltEnableBtn');
+          if (btn) btn.textContent = lang === 'en' ? 'Sensor Active' : 'Активен ✓';
+        }
+      }).catch(function() {});
+    } else {
+      window.addEventListener('deviceorientation', handleDeviceTilt);
+      var btn = document.getElementById('tiltEnableBtn');
+      if (btn) btn.textContent = lang === 'en' ? 'Sensor Active' : 'Активен ✓';
     }
   }
 
-  function renderFlowNodes() {
-    var world = document.getElementById('nodeWorld');
-    flowState.nodeEls = {};
-    world.querySelectorAll('.flow-node').forEach(function(el) { el.remove(); });
-
-    flowState.nodes.forEach(function(n) {
-      var div = document.createElement('div');
-      div.className = 'flow-node' + (n.highlight ? ' highlight-node' : '');
-      div.id = 'node_' + n.id;
-      div.style.transform = 'translate3d(' + n.cx + 'px, ' + n.cy + 'px, 0) scale(1)';
-      div.innerHTML =
-        '<div class="flow-node-top"><span>' + n.tag + '</span><span>⋮⋮</span></div>' +
-        '<div class="flow-node-title">' + n.title + '</div>' +
-        '<div class="flow-node-val">' + n.val + '</div>';
-      world.appendChild(div);
-      flowState.nodeEls[n.id] = div;
-    });
-
-    recalcSimulatedOutcome();
-    updateFlowWires();
+  function handleDeviceTilt(e) {
+    if (typeof e.gamma === 'number') {
+      var clamped = Math.max(-45, Math.min(45, e.gamma));
+      waterState.targetTiltX = (clamped / 45) * 0.55;
+    }
   }
 
-  function updateFlowWires() {
-    var svg = document.getElementById('nodeWires');
-    if (!svg) return;
-    var map = {};
-    flowState.nodes.forEach(function(n) { map[n.id] = n; });
+  function startStomachWaveLoop() {
+    if (waterState.waveLoopId) return;
+    var lastFrame = performance.now();
 
-    var edges = [
-      ['in_front', 'core'],
-      ['in_side', 'core'],
-      ['in_soft', 'core'],
-      ['core', 'mod_lean'],
-      ['core', 'mod_skin'],
-      ['core', 'mod_brow'],
-      ['mod_lean', 'out_tier'],
-      ['mod_skin', 'out_tier'],
-      ['mod_brow', 'out_tier']
-    ];
-
-    var paths = ['<defs><marker id="bwArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#ffffff"/></marker></defs>'];
-    edges.forEach(function(pair) {
-      var a = map[pair[0]];
-      var b = map[pair[1]];
-      if (!a || !b) return;
-      var x1 = a.cx + 158;
-      var y1 = a.cy + 30;
-      var x2 = b.cx;
-      var y2 = b.cy + 30;
-      if (pair[1] === 'out_tier') {
-        x1 = a.cx + 79;
-        y1 = a.cy + 60;
-        x2 = b.cx + 79;
-        y2 = b.cy;
-      }
-      var cx1 = x1 + (x2 - x1) * 0.5;
-      var cy1 = y1;
-      var cx2 = x1 + (x2 - x1) * 0.5;
-      var cy2 = y2;
-      paths.push('<path d="M' + x1.toFixed(1) + ',' + y1.toFixed(1) + ' C' + cx1.toFixed(1) + ',' + cy1.toFixed(1) + ' ' + cx2.toFixed(1) + ',' + cy2.toFixed(1) + ' ' + x2.toFixed(1) + ',' + y2.toFixed(1) + '" fill="none" stroke="rgba(255,255,255,0.48)" stroke-width="1.6" marker-end="url(#bwArrow)"/>');
-    });
-    svg.innerHTML = paths.join('');
-  }
-
-  function bindFlowGestures() {
-    var wrap = document.getElementById('nodeCanvasWrap');
-    if (!wrap) return;
-    var pointers = new Map();
-
-    wrap.addEventListener('pointerdown', function(e) {
-      wrap.setPointerCapture(e.pointerId);
-      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      flowState.velX = 0;
-      flowState.velY = 0;
-
-      if (pointers.size === 2) {
-        flowState.activeNode = null;
-        flowState.isPanning = false;
-        var pts = Array.from(pointers.values());
-        flowState.pinchStartDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-        flowState.pinchStartScale = flowState.targetScale;
+    function drawFrame(now) {
+      if (currentTab !== 'water') {
+        waterState.waveLoopId = null;
         return;
       }
 
-      var nodeEl = e.target.closest('.flow-node');
-      if (nodeEl) {
-        var id = nodeEl.id.replace('node_', '');
-        flowState.activeNode = flowState.nodes.find(function(n) { return n.id === id; });
-        flowState.startX = e.clientX / flowState.scale - flowState.activeNode.x;
-        flowState.startY = e.clientY / flowState.scale - flowState.activeNode.y;
-        nodeEl.classList.add('dragging');
-        triggerHaptic('light');
-      } else {
-        flowState.isPanning = true;
-        flowState.startX = e.clientX - flowState.targetPanX;
-        flowState.startY = e.clientY - flowState.targetPanY;
-        flowState.lastMoveX = e.clientX;
-        flowState.lastMoveY = e.clientY;
-      }
-    });
+      var dt = Math.min(0.1, (now - lastFrame) / 1000);
+      lastFrame = now;
 
-    wrap.addEventListener('pointermove', function(e) {
-      if (!pointers.has(e.pointerId)) return;
-      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-
-      if (pointers.size === 2 && flowState.pinchStartDist > 0) {
-        var pts = Array.from(pointers.values());
-        var distNow = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-        var midX = (pts[0].x + pts[1].x) / 2;
-        var midY = (pts[0].y + pts[1].y) / 2;
-        var oldS = flowState.targetScale;
-        var newS = Math.max(0.2, Math.min(3.5, flowState.pinchStartScale * (distNow / flowState.pinchStartDist)));
-        var ratio = newS / oldS;
-        flowState.targetPanX = midX - (midX - flowState.targetPanX) * ratio;
-        flowState.targetPanY = midY - (midY - flowState.targetPanY) * ratio;
-        flowState.targetScale = newS;
-        return;
+      if (waterState.stomachVolume > 0) {
+        var absorbedNow = (waterState.absorbRatePerHour / 3600) * dt;
+        waterState.stomachVolume = Math.max(0, waterState.stomachVolume - absorbedNow);
+        if (Math.floor(now / 1000) !== Math.floor((now - dt * 1000) / 1000)) {
+          updateWaterUiLabels();
+        }
       }
 
-      if (flowState.activeNode) {
-        flowState.activeNode.x = e.clientX / flowState.scale - flowState.startX;
-        flowState.activeNode.y = e.clientY / flowState.scale - flowState.startY;
-        recalcSimulatedOutcome();
-      } else if (flowState.isPanning) {
-        flowState.velX = (e.clientX - flowState.lastMoveX) * 0.45;
-        flowState.velY = (e.clientY - flowState.lastMoveY) * 0.45;
-        flowState.lastMoveX = e.clientX;
-        flowState.lastMoveY = e.clientY;
-        flowState.targetPanX = e.clientX - flowState.startX;
-        flowState.targetPanY = e.clientY - flowState.startY;
-      }
-    });
+      var tiltDiff = waterState.targetTiltX - waterState.tiltX;
+      waterState.sloshVel += tiltDiff * 7.5 * dt;
+      waterState.sloshVel *= 0.92;
+      waterState.tiltX += waterState.sloshVel * dt * 8;
+      waterState.wavePhase += dt * (2.6 + Math.abs(waterState.sloshVel) * 14);
 
-    function releasePointer(e) {
-      pointers.delete(e.pointerId);
-      if (flowState.activeNode) {
-        var el = flowState.nodeEls[flowState.activeNode.id];
-        if (el) el.classList.remove('dragging');
-        flowState.activeNode = null;
-      }
-      if (pointers.size === 0) {
-        flowState.isPanning = false;
-        flowState.pinchStartDist = 0;
-      }
-    }
+      var canvas = document.getElementById('stomachCanvas');
+      if (canvas) {
+        var ctx = canvas.getContext('2d');
+        var w = canvas.width;
+        var h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
 
-    wrap.addEventListener('pointerup', releasePointer);
-    wrap.addEventListener('pointercancel', releasePointer);
-
-    wrap.addEventListener('wheel', function(e) {
-      e.preventDefault();
-      var delta = e.deltaY < 0 ? 0.14 : -0.14;
-      var oldS = flowState.targetScale;
-      var newS = Math.max(0.2, Math.min(3.5, Number((oldS + delta).toFixed(2))));
-      var ratio = newS / oldS;
-      flowState.targetPanX = e.clientX - (e.clientX - flowState.targetPanX) * ratio;
-      flowState.targetPanY = e.clientY - (e.clientY - flowState.targetPanY) * ratio;
-      flowState.targetScale = newS;
-    }, { passive: false });
-  }
-  async function initModel() {
-    if (faceLandmarker) return faceLandmarker;
-    var loader = document.getElementById('loaderText');
-    loader.style.display = 'block';
-    try {
-      var mp = await import(CDN_BASE + '/vision_bundle.mjs');
-      var vision = await mp.FilesetResolver.forVisionTasks(CDN_BASE + '/wasm');
-      faceLandmarker = await mp.FaceLandmarker.createFromOptions(vision, {
-        baseOptions: {
-          modelAssetPath: MODEL_URL,
-          delegate: 'CPU'
-        },
-        outputFaceBlendshapes: false,
-        runningMode: 'IMAGE',
-        numFaces: 1,
-        minFaceDetectionConfidence: 0.35,
-        minFacePresenceConfidence: 0.35
-      });
-    } catch (e) {
-      console.warn('MediaPipe load issue:', e);
-    }
-    loader.style.display = 'none';
-    return faceLandmarker;
-  }
-
-  function updateNoticeState() {
-    var notice = document.getElementById('faceNotice');
-    var noticeText = document.getElementById('faceNoticeText');
-    var msgs = [];
-
-    if (photoState.front.img && !photoState.front.valid) {
-      msgs.push(i18n[lang].noFaceFront);
-    }
-    if (photoState.side.img && !photoState.side.valid) {
-      msgs.push(i18n[lang].noFaceSide);
-    }
-
-    if (msgs.length > 0) {
-      notice.style.display = 'flex';
-      noticeText.textContent = msgs.join(' ');
-    } else {
-      notice.style.display = 'none';
-    }
-
-    var ready = photoState.front.valid && photoState.side.valid;
-    document.getElementById('analyzeBtn').disabled = !ready;
-  }
-
-  function drawHudLabel(ctx, text, x, y, scale) {
-    var fontSize = Math.max(11, Math.round(12 * scale));
-    ctx.font = '500 ' + fontSize + 'px "Google Sans", -apple-system, sans-serif';
-    var padX = Math.round(8 * scale);
-    var padY = Math.round(4 * scale);
-    var metrics = ctx.measureText(text);
-    var boxW = metrics.width + padX * 2;
-    var boxH = fontSize + padY * 2;
-
-    var drawX = Math.min(ctx.canvas.width - boxW - 6, Math.max(6, x - boxW / 2));
-    var drawY = Math.min(ctx.canvas.height - boxH - 6, Math.max(6, y - boxH / 2));
-
-    ctx.save();
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.88)';
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
-    ctx.lineWidth = Math.max(1, 1.1 * scale);
-
-    var r = boxH / 2;
-    ctx.beginPath();
-    if (ctx.roundRect) {
-      ctx.roundRect(drawX, drawY, boxW, boxH, r);
-    } else {
-      ctx.rect(drawX, drawY, boxW, boxH);
-    }
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#ffffff';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(text, drawX + padX, drawY + boxH / 2 + 0.5);
-    ctx.restore();
-  }
-
-  function drawFrameCorners(ctx, w, h, scale) {
-    var m = Math.round(14 * scale);
-    var l = Math.round(20 * scale);
-    ctx.save();
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
-    ctx.lineWidth = Math.max(1.8, 2 * scale);
-    ctx.lineCap = 'round';
-
-    ctx.beginPath();
-    ctx.moveTo(m, m + l); ctx.lineTo(m, m); ctx.lineTo(m + l, m);
-    ctx.moveTo(w - m - l, m); ctx.lineTo(w - m, m); ctx.lineTo(w - m, m + l);
-    ctx.moveTo(m, h - m - l); ctx.lineTo(m, h - m); ctx.lineTo(m + l, h - m);
-    ctx.moveTo(w - m - l, h - m); ctx.lineTo(w - m, h - m); ctx.lineTo(w - m, h - m - l);
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  function drawAngleArc(ctx, vertex, p1, p2, radius, labelText, scale) {
-    var a1 = Math.atan2(p1.y - vertex.y, p1.x - vertex.x);
-    var a2 = Math.atan2(p2.y - vertex.y, p2.x - vertex.x);
-
-    ctx.save();
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = Math.max(1.4, 1.6 * scale);
-    ctx.beginPath();
-    ctx.arc(vertex.x, vertex.y, radius, a1, a2, false);
-    ctx.stroke();
-
-    var midA = (a1 + a2) / 2;
-    var lx = vertex.x + Math.cos(midA) * (radius + 26 * scale);
-    var ly = vertex.y + Math.sin(midA) * (radius + 26 * scale);
-    drawHudLabel(ctx, labelText, lx, ly, scale);
-    ctx.restore();
-  }
-
-  function drawMonochromeOverlay(ctx, pts, w, h, type, metrics) {
-    var scale = Math.max(0.65, w / 420);
-    ctx.save();
-
-    var grad = ctx.createRadialGradient(w / 2, h / 2, w * 0.25, w / 2, h / 2, w * 0.78);
-    grad.addColorStop(0, 'rgba(0,0,0,0.03)');
-    grad.addColorStop(1, 'rgba(0,0,0,0.42)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h);
-
-    drawFrameCorners(ctx, w, h, scale);
-
-    var pt = function(idx) {
-      return { x: pts[idx].x * w, y: pts[idx].y * h };
-    };
-
-    if (type === 'front') {
-      var top = pt(10);
-      var glabella = pt(168);
-      var noseTip = pt(1);
-      var subnasale = pt(2);
-      var upperLip = pt(13);
-      var lowerLip = pt(17);
-      var chin = pt(152);
-      var leftZyg = pt(234);
-      var rightZyg = pt(454);
-      var lOut = pt(33);
-      var lIn = pt(133);
-      var lEyeTop = pt(159);
-      var lEyeBot = pt(145);
-      var rIn = pt(362);
-      var rOut = pt(263);
-      var rEyeTop = pt(386);
-      var rEyeBot = pt(374);
-      var lBrowOut = pt(70);
-      var lBrowIn = pt(107);
-      var rBrowIn = pt(336);
-      var rBrowOut = pt(300);
-      var lGon = pt(172);
-      var rGon = pt(397);
-      var lMouth = pt(61);
-      var rMouth = pt(291);
-
-      /* Central vertical & horizontal thirds grid */
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.36)';
-      ctx.setLineDash([4 * scale, 4 * scale]);
-      ctx.lineWidth = Math.max(1.0, 1.2 * scale);
-      ctx.beginPath();
-      ctx.moveTo(top.x, top.y - 10 * scale);
-      ctx.lineTo(chin.x, chin.y + 10 * scale);
-      ctx.stroke();
-
-      [top, glabella, subnasale, chin].forEach(function(p) {
+        ctx.save();
         ctx.beginPath();
-        ctx.moveTo(leftZyg.x * 0.92, p.y);
-        ctx.lineTo(rightZyg.x * 1.04, p.y);
+        ctx.moveTo(w * 0.36, h * 0.08);
+        ctx.bezierCurveTo(w * 0.78, h * 0.08, w * 0.92, h * 0.32, w * 0.88, h * 0.62);
+        ctx.bezierCurveTo(w * 0.84, h * 0.88, w * 0.58, h * 0.94, w * 0.34, h * 0.90);
+        ctx.bezierCurveTo(w * 0.12, h * 0.86, w * 0.10, h * 0.62, w * 0.22, h * 0.44);
+        ctx.bezierCurveTo(w * 0.30, h * 0.32, w * 0.24, h * 0.18, w * 0.36, h * 0.08);
+        ctx.closePath();
+
+        ctx.fillStyle = '#111113';
+        ctx.fill();
+
+        ctx.save();
+        ctx.clip();
+
+        var fillRatio = Math.max(0, Math.min(1, waterState.stomachVolume / waterState.stomachCapacity));
+        var baseLevelY = h * 0.91 - fillRatio * (h * 0.80);
+
+        if (fillRatio > 0.005) {
+          ctx.beginPath();
+          ctx.moveTo(0, h);
+          for (var x = 0; x <= w; x += 8) {
+            var normX = (x - w / 2) / (w / 2);
+            var tiltOffset = normX * waterState.tiltX * 95;
+            var waveY = Math.sin(x * 0.022 - waterState.wavePhase * 0.85) * (7 + Math.abs(waterState.sloshVel) * 28);
+            ctx.lineTo(x, baseLevelY - tiltOffset + waveY);
+          }
+          ctx.lineTo(w, h);
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+          ctx.fill();
+
+          var liqGrad = ctx.createLinearGradient(0, baseLevelY - 20, 0, h);
+          liqGrad.addColorStop(0, 'rgba(255, 255, 255, 0.78)');
+          liqGrad.addColorStop(1, 'rgba(255, 255, 255, 0.36)');
+
+          ctx.beginPath();
+          ctx.moveTo(0, h);
+          for (var x2 = 0; x2 <= w; x2 += 8) {
+            var normX2 = (x2 - w / 2) / (w / 2);
+            var tiltOffset2 = normX2 * waterState.tiltX * 110;
+            var waveY2 = Math.sin(x2 * 0.026 + waterState.wavePhase) * (9 + Math.abs(waterState.sloshVel) * 36);
+            ctx.lineTo(x2, baseLevelY + tiltOffset2 + waveY2);
+          }
+          ctx.lineTo(w, h);
+          ctx.closePath();
+          ctx.fillStyle = liqGrad;
+          ctx.fill();
+        }
+        ctx.restore();
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
+        ctx.lineWidth = 3;
         ctx.stroke();
-      });
+        ctx.restore();
+      }
 
-      /* Bizygomatic width, Bigonial width & Canthal axes */
-      ctx.setLineDash([]);
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = Math.max(1.4, 1.6 * scale);
-      ctx.beginPath();
-      ctx.moveTo(leftZyg.x, leftZyg.y);
-      ctx.lineTo(rightZyg.x, rightZyg.y);
-      ctx.moveTo(lGon.x, lGon.y);
-      ctx.lineTo(rGon.x, rGon.y);
-      ctx.moveTo(lOut.x, lOut.y);
-      ctx.lineTo(lIn.x, lIn.y);
-      ctx.moveTo(rIn.x, rIn.y);
-      ctx.lineTo(rOut.x, rOut.y);
-      ctx.stroke();
-
-      /* Brow & lip structural lines */
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
-      ctx.beginPath();
-      ctx.moveTo(lBrowOut.x, lBrowOut.y);
-      ctx.lineTo(lBrowIn.x, lBrowIn.y);
-      ctx.moveTo(rBrowIn.x, rBrowIn.y);
-      ctx.lineTo(rBrowOut.x, rBrowOut.y);
-      ctx.moveTo(lMouth.x, lMouth.y);
-      ctx.lineTo(rMouth.x, rMouth.y);
-      ctx.stroke();
-
-      /* Mandible & zygomatic diamond */
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.82)';
-      ctx.beginPath();
-      ctx.moveTo(leftZyg.x, leftZyg.y);
-      ctx.lineTo(lGon.x, lGon.y);
-      ctx.lineTo(chin.x, chin.y);
-      ctx.lineTo(rGon.x, rGon.y);
-      ctx.lineTo(rightZyg.x, rightZyg.y);
-      ctx.stroke();
-
-      var frontNodes = [
-        top, glabella, noseTip, subnasale, upperLip, lowerLip, chin,
-        leftZyg, rightZyg, lOut, lIn, lEyeTop, lEyeBot, rIn, rOut, rEyeTop, rEyeBot,
-        lBrowOut, lBrowIn, rBrowIn, rBrowOut, lGon, rGon, lMouth, rMouth
-      ];
-
-      frontNodes.forEach(function(p) {
-        ctx.fillStyle = '#000000';
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 3.3 * scale, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 1.9 * scale, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      var tiltStr = (metrics.avgDeg >= 0 ? '+' : '') + metrics.avgDeg.toFixed(1) + '°';
-      drawHudLabel(ctx, 'CT ' + tiltStr, (lOut.x + rOut.x) / 2, Math.min(lBrowOut.y, rBrowOut.y) - 16 * scale, scale);
-      drawHudLabel(ctx, 'fWHR ' + metrics.fwhr.toFixed(2), (leftZyg.x + rightZyg.x) / 2, leftZyg.y + 15 * scale, scale);
-      drawHudLabel(ctx, 'JAW ' + Math.round(metrics.jawRatio * 100) + '%', chin.x, chin.y + 18 * scale, scale);
-
-    } else if (type === 'side') {
-      var isFacingRight = pts[1].x > pts[234].x;
-      var tragus = isFacingRight ? pt(234) : pt(454);
-      var gonion = isFacingRight ? pt(172) : pt(397);
-      var glabellaS = pt(168);
-      var noseTipS = pt(1);
-      var subnasaleS = pt(2);
-      var upperLipS = pt(13);
-      var chinS = pt(152);
-      var foreheadS = pt(10);
-
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
-      ctx.setLineDash([4 * scale, 4 * scale]);
-      ctx.lineWidth = Math.max(1.1, 1.3 * scale);
-      ctx.beginPath();
-      ctx.moveTo(glabellaS.x, foreheadS.y);
-      ctx.lineTo(glabellaS.x, chinS.y + 12 * scale);
-      ctx.stroke();
-
-      ctx.setLineDash([]);
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = Math.max(1.6, 1.9 * scale);
-      ctx.beginPath();
-      ctx.moveTo(tragus.x, tragus.y);
-      ctx.lineTo(gonion.x, gonion.y);
-      ctx.lineTo(chinS.x, chinS.y);
-      ctx.stroke();
-
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
-      ctx.setLineDash([3 * scale, 3 * scale]);
-      ctx.beginPath();
-      ctx.moveTo(noseTipS.x, noseTipS.y);
-      ctx.lineTo(chinS.x, chinS.y);
-      ctx.moveTo(glabellaS.x, glabellaS.y);
-      ctx.lineTo(subnasaleS.x, subnasaleS.y);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      [foreheadS, glabellaS, noseTipS, subnasaleS, upperLipS, chinS, gonion, tragus].forEach(function(p) {
-        ctx.fillStyle = '#000000';
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 3.8 * scale, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 2.1 * scale, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      drawAngleArc(ctx, gonion, tragus, chinS, 22 * scale, metrics.gonialDeg + '°', scale);
-      drawHudLabel(ctx, 'E-LINE', (noseTipS.x + chinS.x) / 2 + (isFacingRight ? 24 : -24) * scale, (noseTipS.y + chinS.y) / 2, scale);
+      waterState.waveLoopId = requestAnimationFrame(drawFrame);
     }
-
-    ctx.restore();
+    waterState.waveLoopId = requestAnimationFrame(drawFrame);
   }
 
+  function toggleWaterReminders(enabled) {
+    waterState.remindersEnabled = enabled;
+    playUiClick(620);
+    triggerHaptic('light');
+    if (waterState.reminderTimer) {
+      clearInterval(waterState.reminderTimer);
+      waterState.reminderTimer = null;
+    }
+    if (enabled) {
+      if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission().catch(function() {});
+      }
+      waterState.reminderTimer = setInterval(function() {
+        var hr = new Date().getHours();
+        if (hr >= 9 && hr <= 21) {
+          if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification('charlotteknows • Hydro', {
+              body: lang === 'en'
+                ? 'Time for 250 ml of water to keep facial puffiness low.'
+                : 'Пора выпить 250 мл воды для поддержания рельефа и снятия отёков.'
+            });
+          }
+        }
+      }, 90 * 60 * 1000);
+    }
+  }
   function dist(a, b) {
     return Math.hypot(a.x - b.x, a.y - b.y);
   }
 
   function computeFrontMetrics(p) {
-    /* 1. Head roll compensation via inner canthi line */
     var headRollRad = Math.atan2(p[362].y - p[133].y, p[362].x - p[133].x);
-
-    /* 2. True Canthal Tilt (in degrees, positive = outer corner higher than inner) */
     var leftAngle = Math.atan2(p[133].y - p[33].y, Math.abs(p[133].x - p[33].x)) + headRollRad;
     var rightAngle = Math.atan2(p[362].y - p[263].y, Math.abs(p[263].x - p[362].x)) - headRollRad;
     var avgDeg = ((leftAngle + rightAngle) / 2) * (180 / Math.PI);
 
-    /* 3. Eye Aspect Ratio (Hunter eyes = lower vertical opening relative to eye width) */
     var lEyeW = dist(p[33], p[133]);
     var lEyeH = dist(p[159], p[145]);
     var rEyeW = dist(p[362], p[263]);
     var rEyeH = dist(p[386], p[374]);
     var eyeAspect = ((lEyeH / Math.max(0.001, lEyeW)) + (rEyeH / Math.max(0.001, rEyeW))) / 2;
 
-    /* 4. Craniofacial Symmetry along midline */
     var centerAxisX = (p[168].x + p[152].x) / 2;
     var dLeft = Math.abs(centerAxisX - p[234].x);
     var dRight = Math.abs(p[454].x - centerAxisX);
     var symRatio = Math.min(dLeft, dRight) / Math.max(0.001, Math.max(dLeft, dRight));
     var symPercent = Math.max(75, Math.min(99, Math.round(symRatio * 100)));
 
-    /* 5. Bizygomatic & Bigonial Jaw Ratio */
     var bizygomatic = dist(p[234], p[454]);
     var bigonial = dist(p[172], p[397]);
     var jawRatio = bigonial / Math.max(0.001, bizygomatic);
 
-    /* 6. Midface fWHR with 2D perspective factor */
     var upperFaceH = dist(p[168], p[13]);
     var fwhr = Number(((bizygomatic / Math.max(0.001, upperFaceH)) * 1.05).toFixed(2));
 
-    /* 7. Facial Thirds Balance */
     var upperThird = dist(p[10], p[168]);
     var midThird = dist(p[168], p[2]);
     var lowerThird = dist(p[2], p[152]);
     var thirdsBalance = Math.min(upperThird, midThird, lowerThird) / Math.max(0.001, Math.max(upperThird, midThird, lowerThird));
 
-    /* 8. Chin-to-Philtrum Ratio (ideal ~2.0 - 2.35) */
     var philtrum = dist(p[2], p[13]);
     var chinH = dist(p[17], p[152]);
     var chinPhiltrumRatio = chinH / Math.max(0.001, philtrum);
@@ -2021,7 +2352,6 @@
   }
 
   function computeSideMetrics(s) {
-    /* Detect which way the profile is facing */
     var isFacingRight = s[1].x > s[234].x;
     var tragus = isFacingRight ? s[234] : s[454];
     var gonion = isFacingRight ? s[172] : s[397];
@@ -2038,7 +2368,6 @@
     var cosAngle = Math.max(-1, Math.min(1, dot / Math.max(0.0001, mag1 * mag2)));
     var rawDeg = Math.acos(cosAngle) * (180 / Math.PI);
 
-    /* Calibrated gonial angle in true anthropometric range (115° - 137°) */
     var gonialDeg = Math.round(Math.max(115, Math.min(137, rawDeg * 0.91)));
     var chinProj = Math.abs(s[152].x - s[168].x);
     var faceH = dist(s[10], s[152]);
@@ -2092,6 +2421,7 @@
           }
           cellEl.classList.add('has-face');
           badgeEl.textContent = i18n[lang].mapped;
+          playUiClick(760);
           triggerHaptic('success');
         } else {
           photoState[type].valid = false;
@@ -2181,6 +2511,7 @@
 
   function renderAccordions(containerId, items) {
     var container = document.getElementById(containerId);
+    if (!container) return;
     container.innerHTML = '';
 
     items.forEach(function(data) {
@@ -2191,6 +2522,7 @@
       trigger.type = 'button';
       trigger.className = 'acc-trigger';
       trigger.onclick = function() {
+        playUiClick(590);
         triggerHaptic('light');
         card.classList.toggle('open');
       };
@@ -2244,15 +2576,16 @@
       container.appendChild(card);
     });
   }
-
   function runAnalysis(isLangRefresh) {
     if (!photoState.front.valid || !photoState.side.valid) return;
-    if (!isLangRefresh) triggerHaptic('heavy');
+    if (!isLangRefresh) {
+      playUiClick(720);
+      triggerHaptic('heavy');
+    }
 
     var fm = photoState.front.metrics;
     var sm = photoState.side.metrics;
 
-    /* 1. Eye Area = Canthal Tilt + Compact Hunter Eye Aspect Ratio */
     var tiltSub = fm.avgDeg >= 1.5
       ? Math.min(9.4, 6.4 + (fm.avgDeg - 1.5) * 0.9)
       : Math.max(2.6, 4.6 + fm.avgDeg * 0.95);
@@ -2261,7 +2594,6 @@
       : Math.max(2.8, 7.4 - (fm.eyeAspect - 0.30) * 28);
     var eyeScore = clampScore(tiltSub * 0.62 + compactSub * 0.38);
 
-    /* 2. Lower Third = True Gonial Angle + Bigonial Width + Chin/Philtrum */
     var gonialDiff = Math.abs(sm.gonialDeg - 119.0);
     var gonialSub = gonialDiff <= 4.0
       ? 8.7 - gonialDiff * 0.35
@@ -2273,23 +2605,19 @@
     var chinSub = Math.max(3.2, 8.4 - chinDiff * 4.2);
     var jawScore = clampScore(gonialSub * 0.50 + jawWidthSub * 0.30 + chinSub * 0.20);
 
-    /* 3. Midface Compactness (fWHR) */
     var fwhrDiff = Math.abs(fm.fwhr - 1.88);
     var midfaceScore = fwhrDiff <= 0.09
       ? clampScore(8.8 - fwhrDiff * 11.0)
       : clampScore(7.8 - (fwhrDiff - 0.09) * 15.5);
 
-    /* 4. Craniofacial Symmetry */
     var symScore = fm.symPercent >= 94
       ? clampScore(7.4 + (fm.symPercent - 94) * 0.5)
       : (fm.symPercent >= 89
           ? clampScore(4.8 + (fm.symPercent - 89) * 0.5)
           : clampScore(2.6 + (fm.symPercent - 81) * 0.27));
 
-    /* 5. Facial Thirds */
     var thirdsScore = clampScore(3.8 + fm.thirdsBalance * 5.2);
 
-    /* 6. Soft Tissue */
     var softLean = softScores.lean === 5.8 ? 5.0 : softScores.lean;
     var softSkin = softScores.skin === 5.8 ? 5.0 : softScores.skin;
     var softHair = softScores.hair === 5.8 ? 5.0 : softScores.hair;
@@ -2304,7 +2632,6 @@
       softSkin * 0.03 +
       softHair * 0.03;
 
-    /* Non-linear PSL S-curve + Halo Synergy + Failo Penalties */
     var delta = rawWeighted - 5.25;
     var stretched = delta >= 0
       ? 5.25 + Math.pow(delta, 1.15) * 1.32
@@ -2649,6 +2976,7 @@
   }
 
   function saveReport() {
+    playUiClick(740);
     triggerHaptic('success');
     var isEn = lang === 'en';
     var lines = [
@@ -2685,7 +3013,7 @@
       lines.push('');
     });
 
-    lines.push('charlotteknows archive');
+    lines.push('charlotteknows archive • v2.0.0');
     var reportText = lines.join('\n');
 
     try {
@@ -2713,12 +3041,30 @@
   }
 
   function resetApp() {
+    playUiClick(520);
     triggerHaptic('medium');
     removePhoto(null, 'front');
     removePhoto(null, 'side');
     document.getElementById('resultSection').style.display = 'none';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+
+  (function bootApp() {
+    var sndEl = document.getElementById('soundToggle');
+    var vibEl = document.getElementById('vibroToggle');
+    if (sndEl) sndEl.checked = appPrefs.sound;
+    if (vibEl) vibEl.checked = appPrefs.vibro;
+
+    var wEl = document.getElementById('wWeight');
+    var hEl = document.getElementById('wHeight');
+    var aEl = document.getElementById('wAge');
+    if (wEl) wEl.value = waterState.weight;
+    if (hEl) hEl.value = waterState.height;
+    if (aEl) aEl.value = waterState.age;
+
+    recalcWaterTarget();
+    setLang(lang);
+  })();
 </script>
 </body>
 </html>
