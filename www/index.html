@@ -69,15 +69,22 @@
     background: transparent !important;
   }
 
-  html, body {
+  html {
     background-color: var(--bg);
     color: var(--text);
     overflow-x: hidden;
-    overscroll-behavior-y: contain;
-    scrollbar-width: none !important;
+    overflow-y: auto;
+    height: auto;
+    min-height: 100%;
+    -webkit-overflow-scrolling: touch;
   }
 
   body {
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    overflow-y: visible;
+    touch-action: pan-y;
     padding: calc(14px + env(safe-area-inset-top)) 14px calc(88px + env(safe-area-inset-bottom)) 14px;
     display: flex;
     flex-direction: column;
@@ -166,7 +173,6 @@
     color: var(--text-secondary);
     animation: splashLogoIn 0.65s var(--ios-spring) 0.14s both;
   }
-
   .gesture-toast {
     position: fixed;
     top: calc(16px + env(safe-area-inset-top));
@@ -199,6 +205,7 @@
     display: flex;
     flex-direction: column;
     gap: 13px;
+    touch-action: pan-y;
   }
 
   @keyframes iosCardEnter {
@@ -246,7 +253,7 @@
   .d-1 { animation-delay: 0.03s; }
   .d-2 { animation-delay: 0.07s; }
   .d-3 { animation-delay: 0.11s; }
-  /* Side Scroll Thumb */
+
   .ios-side-scroll-track {
     position: fixed;
     right: 4px;
@@ -368,7 +375,6 @@
   .settings-gear-btn.active { background-color: #ffffff; color: #000000; }
   .settings-gear-btn.active svg { transform: rotate(90deg); }
 
-  /* Smooth Liquid Glass Morphing Orb -> Capsule Dock */
   .ios-dock-anchor {
     position: fixed;
     left: 50%;
@@ -422,7 +428,6 @@
     padding: 5px;
     justify-content: space-between;
   }
-
   .ios-orb-trigger {
     width: 48px;
     height: 48px;
@@ -441,19 +446,8 @@
   }
 
   .ios-orb-trigger:active { transform: scale(0.88); }
-
-  .ios-orb-dot {
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background-color: #ffffff;
-  }
-
-  .ios-orb-close {
-    display: none;
-    font-size: 13px;
-    color: #ffffff;
-  }
+  .ios-orb-dot { width: 4px; height: 4px; border-radius: 50%; background-color: #ffffff; }
+  .ios-orb-close { display: none; font-size: 13px; color: #ffffff; }
 
   .ios-dock-anchor.expanded .ios-orb-trigger {
     width: 48px;
@@ -478,10 +472,7 @@
     transition: opacity 0.2s ease 0.05s;
   }
 
-  .ios-dock-anchor.expanded .ios-dock-items-row {
-    display: flex;
-    opacity: 1;
-  }
+  .ios-dock-anchor.expanded .ios-dock-items-row { display: flex; opacity: 1; }
 
   .dock-active-glass-pill {
     position: absolute;
@@ -526,169 +517,48 @@
   .ios-dock-item.active { color: #ffffff; }
   .ios-dock-item svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
 
-  .tab-view { display: none; }
+  .tab-view { display: none; touch-action: pan-y; }
   .tab-view.active { display: block; animation: iosSheetFade 0.22s var(--ios-smooth) both; }
   .tab-view.active > * { margin-bottom: 13px; }
   .tab-view.active > *:last-child { margin-bottom: 0; }
   .app-shell.in-subtab .top-bar, .app-shell.in-subtab .footer-note { display: none; }
   .tab-view.fullscreen-sheet { width: 100%; }
 
-  .sheet-top-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 2px 2px 4px 2px;
-  }
-
-  .sheet-back-plain {
-    background: none;
-    border: none;
-    color: #ffffff;
-    font-size: 14px;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 6px 4px;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: opacity 0.2s ease, transform 0.2s var(--ios-spring);
-  }
-
+  .sheet-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 2px 4px 2px; }
+  .sheet-back-plain { background: none; border: none; color: #ffffff; font-size: 14px; display: inline-flex; align-items: center; gap: 4px; padding: 6px 4px; cursor: pointer; flex-shrink: 0; transition: opacity 0.2s ease, transform 0.2s var(--ios-spring); }
   .sheet-back-plain:active { opacity: 0.55; transform: translateX(-3px); }
   .sheet-back-plain svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
   .sheet-title-lbl { font-size: 15px; color: #ffffff; letter-spacing: -0.015em; }
 
-  /* Large Search Bar in Top-Right of Guides */
-  .guides-search-bar {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
-    backdrop-filter: blur(18px) saturate(165%);
-    -webkit-backdrop-filter: blur(18px) saturate(165%);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65), 0 3px 8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-    border-radius: 999px;
-    padding: 11px 16px;
-    flex: 1;
-    max-width: 280px;
-    transition: max-width 0.28s var(--ios-spring), border-color 0.2s ease, background 0.2s ease;
-  }
-
-  .guides-search-bar:focus-within {
-    max-width: 325px;
-    border-color: rgba(255, 255, 255, 0.55);
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.07) 100%);
-  }
-
+  .guides-search-bar { display: flex; align-items: center; gap: 9px; background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%); backdrop-filter: blur(18px) saturate(165%); -webkit-backdrop-filter: blur(18px) saturate(165%); border: 1px solid rgba(255, 255, 255, 0.28); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65), 0 3px 8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28); border-radius: 999px; padding: 11px 16px; flex: 1; max-width: 280px; transition: max-width 0.28s var(--ios-spring), border-color 0.2s ease, background 0.2s ease; }
+  .guides-search-bar:focus-within { max-width: 325px; border-color: rgba(255, 255, 255, 0.55); background: linear-gradient(145deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.07) 100%); }
   .guides-search-bar svg { width: 16px; height: 16px; stroke: rgba(255, 255, 255, 0.88); fill: none; stroke-width: 2; flex-shrink: 0; }
   .guides-search-bar input { width: 100%; background: transparent; border: none; color: #ffffff; font-size: 14px; outline: none; }
   .guides-search-bar input::placeholder { color: rgba(255, 255, 255, 0.56); }
-  .card {
-    background: linear-gradient(155deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.022) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    border-radius: 34px;
-    padding: 19px;
-    flex-shrink: 0;
-  }
 
-  .section-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11px;
-    color: var(--text-secondary);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-  }
-
+  .card { background: linear-gradient(155deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.022) 100%); border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14); border-radius: 34px; padding: 19px; flex-shrink: 0; }
+  .section-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-secondary); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px; }
   .section-eyebrow .dot { width: 5px; height: 5px; border-radius: 50%; background-color: #ffffff; }
   .card-heading { font-size: 17px; line-height: 1.25; letter-spacing: -0.02em; color: #ffffff; margin-bottom: 5px; }
   .card-sub { font-size: 12.5px; line-height: 1.45; color: var(--text-secondary); margin-bottom: 14px; }
 
   .upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-
-  .upload-cell {
-    background-color: rgba(255, 255, 255, 0.04);
-    border: 1px dashed rgba(255, 255, 255, 0.22);
-    border-radius: 28px;
-    height: 210px;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 12px;
-    cursor: pointer;
-    user-select: none;
-    transition: transform 0.2s var(--ios-spring), border-color 0.2s ease, background-color 0.2s ease;
-  }
-
+  .upload-cell { background-color: rgba(255, 255, 255, 0.04); border: 1px dashed rgba(255, 255, 255, 0.22); border-radius: 28px; height: 210px; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 12px; cursor: pointer; user-select: none; transition: transform 0.2s var(--ios-spring), border-color 0.2s ease, background-color 0.2s ease; }
   .upload-cell:active { transform: scale(0.975); }
   .upload-cell.has-face { border-style: solid; border-color: rgba(255, 255, 255, 0.35); }
   .upload-cell.no-face { border-style: solid; border-color: rgba(255, 255, 255, 0.22); background-color: rgba(255, 255, 255, 0.06); }
-
   .file-overlay-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 5; }
-
-  .remove-photo-btn {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    z-index: 8;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.72);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65);
-    color: #ffffff;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: transform 0.18s var(--ios-spring), background-color 0.2s ease;
-  }
-
+  .remove-photo-btn { position: absolute; top: 10px; right: 10px; z-index: 8; width: 28px; height: 28px; border-radius: 50%; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.28); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65); color: #ffffff; display: none; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.18s var(--ios-spring), background-color 0.2s ease; }
   .remove-photo-btn:active { transform: scale(0.88); background-color: #ffffff; color: #000000; }
   .remove-photo-btn svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; }
-
   .figure-box { width: 56px; height: 56px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
   .figure-svg { width: 34px; height: 34px; stroke: #ffffff; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
   .anim-head-group { transform-origin: 17px 12px; animation: headTurnLoop 3.8s var(--ios-ease) infinite; }
   .anim-nose-tip { animation: noseShiftLoop 3.8s var(--ios-ease) infinite; }
-
   .cell-title { font-size: 13px; color: #ffffff; letter-spacing: -0.01em; }
   .cell-hint { font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
   .preview-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; z-index: 2; pointer-events: none; }
-
-  .cell-badge {
-    position: absolute;
-    bottom: 8px;
-    left: 8px;
-    right: 8px;
-    z-index: 4;
-    background: rgba(0, 0, 0, 0.72);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65);
-    color: #ffffff;
-    font-size: 10px;
-    padding: 5px 8px;
-    border-radius: 999px;
-    display: none;
-    text-align: center;
-    letter-spacing: 0.02em;
-    pointer-events: none;
-  }
-
+  .cell-badge { position: absolute; bottom: 8px; left: 8px; right: 8px; z-index: 4; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65); color: #ffffff; font-size: 10px; padding: 5px 8px; border-radius: 999px; display: none; text-align: center; letter-spacing: 0.02em; pointer-events: none; }
   .notice-banner { margin-top: 12px; background-color: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-strong); border-radius: 22px; padding: 11px 13px; display: none; align-items: flex-start; gap: 9px; animation: iosCardEnter 0.28s var(--ios-spring); }
   .notice-banner svg { width: 16px; height: 16px; stroke: #ffffff; fill: none; stroke-width: 1.8; flex-shrink: 0; margin-top: 1px; }
   .notice-text { font-size: 12px; line-height: 1.4; color: #e5e5ea; }
@@ -696,7 +566,6 @@
   .control-group { margin-bottom: 13px; }
   .control-group:last-child { margin-bottom: 0; }
   .control-label { font-size: 12.5px; color: #e5e5ea; margin-bottom: 7px; display: flex; align-items: center; gap: 8px; }
-
   .state-icon-badge { width: 28px; height: 28px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: border-color 0.22s ease, background-color 0.22s ease; }
   .state-icon-badge.good { border-color: rgba(255, 255, 255, 0.42); background-color: rgba(255, 255, 255, 0.12); }
   .state-icon-badge svg { width: 14px; height: 14px; stroke: #ffffff; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
@@ -708,87 +577,32 @@
   .seg-btn:active { transform: scale(0.95); }
   .seg-btn.active { background-color: #ffffff; color: #000000; }
 
-  .btn-primary {
-    width: 100%;
-    background-color: #ffffff;
-    color: #000000;
-    border: none;
-    border-radius: 999px;
-    padding: 15px 20px;
-    font-size: 14.5px;
-    letter-spacing: -0.01em;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    flex-shrink: 0;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
-    transition: opacity 0.2s ease, transform 0.18s var(--ios-spring);
-  }
-
+  .btn-primary { width: 100%; background-color: #ffffff; color: #000000; border: none; border-radius: 999px; padding: 15px 20px; font-size: 14.5px; letter-spacing: -0.01em; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; flex-shrink: 0; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55); transition: opacity 0.2s ease, transform 0.18s var(--ios-spring); }
   .btn-primary svg { width: 16px; height: 16px; stroke: #000000; fill: none; stroke-width: 2; }
   .btn-primary:disabled { opacity: 0.25; cursor: not-allowed; }
   .btn-primary:active:not(:disabled) { transform: scale(0.975); }
-
   .btn-secondary { width: 100%; background-color: rgba(255, 255, 255, 0.07); border: 1px solid var(--border); color: #ffffff; border-radius: 999px; padding: 14px 18px; font-size: 13.5px; cursor: pointer; flex-shrink: 0; transition: transform 0.18s var(--ios-spring), background-color 0.2s ease; }
   .btn-secondary:active { transform: scale(0.98); background-color: rgba(255, 255, 255, 0.14); }
   .status-loader { text-align: center; font-size: 12px; color: var(--text-secondary); display: none; animation: pulseSubtle 1.5s infinite ease-in-out; }
   .results-wrap { display: none; flex-direction: column; gap: 13px; }
-
   .hero-score-card { background-color: #ffffff; color: #000000; border-radius: 34px; padding: 22px 18px 18px 18px; text-align: center; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); animation: iosCardEnter 0.36s var(--ios-spring) both; }
   .hero-tag { display: inline-flex; align-items: center; gap: 6px; background-color: #000000; color: #ffffff; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px; }
   .score-number { font-size: 52px; line-height: 1; letter-spacing: -0.04em; color: #000000; }
   .score-number span { font-size: 20px; color: #636366; }
   .hero-desc { font-size: 12.5px; color: #48484a; margin-top: 6px; }
   .potential-pill { margin-top: 14px; background-color: #f2f2f7; border-radius: 20px; padding: 10px 14px; font-size: 12.5px; color: #1c1c1e; display: flex; align-items: center; justify-content: space-between; }
-
   .tier-scale { margin-top: 12px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; background-color: #f2f2f7; padding: 4px; border-radius: 999px; }
   .tier-cell { padding: 6px 2px; border-radius: 999px; font-size: 9.5px; color: #636366; text-align: center; line-height: 1.2; }
   .tier-cell.current { background-color: #000000; color: #ffffff; }
 
-  .flow-feature-card {
-    background: linear-gradient(155deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.028) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    border-radius: 34px;
-    padding: 19px;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: transform 0.2s var(--ios-spring), border-color 0.2s ease;
-  }
-
+  .flow-feature-card { background: linear-gradient(155deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.028) 100%); border: 1px solid rgba(255, 255, 255, 0.22); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18); border-radius: 34px; padding: 19px; cursor: pointer; flex-shrink: 0; transition: transform 0.2s var(--ios-spring), border-color 0.2s ease; }
   .flow-feature-card:active { transform: scale(0.985); border-color: #ffffff; }
   .flow-feature-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
-
-  .flow-pill-btn {
-    background-color: #ffffff;
-    color: #000000;
-    font-size: 12px;
-    padding: 9px 15px;
-    border-radius: 999px;
-    letter-spacing: 0.04em;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), 0 2px 10px rgba(255, 255, 255, 0.18);
-    transition: transform 0.18s var(--ios-spring);
-  }
+  .flow-pill-btn { background-color: #ffffff; color: #000000; font-size: 12px; padding: 9px 15px; border-radius: 999px; letter-spacing: 0.04em; display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), 0 2px 10px rgba(255, 255, 255, 0.18); transition: transform 0.18s var(--ios-spring); }
   .flow-feature-card:active .flow-pill-btn { transform: scale(0.94); }
   .flow-pill-btn svg { width: 14px; height: 14px; stroke: #000000; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-  .overlay-toggle-card {
-    background: linear-gradient(155deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    border-radius: 26px;
-    padding: 13px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
+  .overlay-toggle-card { background: linear-gradient(155deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%); border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12); border-radius: 26px; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .toggle-info { display: flex; align-items: center; gap: 10px; }
   .toggle-icon-box { width: 34px; height: 34px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .toggle-icon-box svg { width: 16px; height: 16px; stroke: #ffffff; fill: none; stroke-width: 1.8; }
@@ -808,51 +622,12 @@
   .bw-table td { padding: 8px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); color: #d1d1d6; vertical-align: top; }
   .bw-table tr:last-child td { border-bottom: none; }
   .bw-table tr.active-row td { background-color: #ffffff; color: #000000; }
-  /* Infinite Zoom Graph + See-Through Frosted Glass Nodes */
-  .node-canvas-wrap {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    touch-action: none;
-    user-select: none;
-    background-color: #050506;
-    border: 1.5px solid rgba(255, 255, 255, 0.28);
-    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
-    background-size: 22px 22px;
-    border-radius: 34px;
-  }
 
+  .node-canvas-wrap { position: relative; width: 100%; height: 100%; overflow: hidden; touch-action: none; user-select: none; background-color: #050506; border: 1.5px solid rgba(255, 255, 255, 0.28); background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px); background-size: 22px 22px; border-radius: 34px; }
   .node-world { position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: visible; transform-origin: 0 0; will-change: transform; }
   .node-wires { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
-
-  .flow-node {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 172px;
-    background-color: rgba(22, 22, 26, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 24px;
-    padding: 11px 13px;
-    color: #ffffff;
-    cursor: grab;
-    z-index: 5;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.72);
-    will-change: transform;
-    transition: border-color 0.18s var(--ios-spring), box-shadow 0.18s var(--ios-spring);
-  }
-
-  .flow-node.glass-node {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.035) 100%);
-    backdrop-filter: blur(13px) saturate(170%);
-    -webkit-backdrop-filter: blur(13px) saturate(170%);
-    border: 1px solid rgba(255, 255, 255, 0.42);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.72), 0 4px 10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.32);
-    color: #ffffff;
-    z-index: 25;
-  }
-
+  .flow-node { position: absolute; left: 0; top: 0; width: 172px; background-color: rgba(22, 22, 26, 0.85); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 24px; padding: 11px 13px; color: #ffffff; cursor: grab; z-index: 5; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.72); will-change: transform; transition: border-color 0.18s var(--ios-spring), box-shadow 0.18s var(--ios-spring); }
+  .flow-node.glass-node { background: linear-gradient(145deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.035) 100%); backdrop-filter: blur(13px) saturate(170%); -webkit-backdrop-filter: blur(13px) saturate(170%); border: 1px solid rgba(255, 255, 255, 0.42); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.72), 0 4px 10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.32); color: #ffffff; z-index: 25; }
   .flow-node.dragging { cursor: grabbing; border-color: #ffffff; z-index: 40; box-shadow: 0 20px 42px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.45); }
   .flow-node-top { display: flex; align-items: center; justify-content: space-between; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.72; margin-bottom: 3px; }
   .flow-node-title { font-size: 12.5px; line-height: 1.25; }
@@ -897,7 +672,6 @@
   .acc-bullet::before { content: "—"; color: var(--text-tertiary); flex-shrink: 0; }
   .footer-note { text-align: center; font-size: 11px; color: var(--text-tertiary); padding: 6px 12px 0 12px; line-height: 1.45; }
 
-  /* Guides & PDF Reader */
   .guide-cat-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; }
   .guide-cat-pill { background-color: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: var(--text-secondary); border-radius: 999px; padding: 6px 12px; font-size: 11px; white-space: nowrap; cursor: pointer; flex-shrink: 0; transition: all 0.2s var(--ios-spring); }
   .guide-cat-pill.active { background-color: #ffffff; color: #000000; border-color: #ffffff; }
@@ -910,7 +684,7 @@
   .pdf-reader-modal { position: fixed; inset: 0; z-index: 950; background-color: #000000; display: none; flex-direction: column; animation: iosSheetFade 0.22s var(--ios-smooth); }
   .pdf-reader-bar { display: flex; align-items: center; justify-content: space-between; padding: calc(12px + env(safe-area-inset-top)) 14px 10px 14px; border-bottom: 1px solid var(--border); background-color: rgba(10, 10, 12, 0.78); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.75); }
   .pdf-page-indicator { font-size: 11.5px; color: var(--text-secondary); background-color: rgba(255, 255, 255, 0.07); border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; }
-  .pdf-scroll-area { flex: 1; overflow-y: auto; padding: 14px 14px calc(36px + env(safe-area-inset-bottom)) 14px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .pdf-scroll-area { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px 14px calc(36px + env(safe-area-inset-bottom)) 14px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
   .pdf-sheet-page { width: 100%; max-width: 460px; background: linear-gradient(160deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 28px; padding: 22px 18px 16px 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.8); }
   .pdf-h1 { font-size: 18px; line-height: 1.28; letter-spacing: -0.02em; color: #ffffff; text-transform: uppercase; }
   .pdf-lead { font-size: 13px; line-height: 1.48; color: #e5e5ea; }
@@ -922,7 +696,6 @@
   .pdf-list-item::before { content: "•"; position: absolute; left: 0; color: #ffffff; }
   .pdf-footer-row { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 10px; margin-top: 4px; font-size: 10px; color: var(--text-tertiary); }
 
-  /* Water & Stomach & Bars */
   .water-vessel-card { background: linear-gradient(155deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.022) 100%); border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); border-radius: 34px; padding: 18px 18px 20px 18px; display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
   .stomach-vessel-box { width: 214px; height: 244px; position: relative; margin: 6px 0 12px 0; display: flex; align-items: center; justify-content: center; }
   .stomach-canvas { width: 214px; height: 244px; display: block; }
@@ -947,7 +720,6 @@
   .num-field label { font-size: 10px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.03em; }
   .num-field input { width: 100%; background: transparent; border: none; color: #ffffff; font-size: 14.5px; outline: none; }
 
-  /* Macros, Photo Scanner, Manual Fallback, Plate & Pedometer */
   .macro-grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
   .macro-box { background-color: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); border-radius: 24px; padding: 13px; display: flex; flex-direction: column; gap: 6px; }
   .macro-box-top { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--text-secondary); }
@@ -979,7 +751,6 @@
   .step-stat-val { font-size: 13px; color: #ffffff; }
   .step-stat-lbl { font-size: 10px; color: var(--text-secondary); margin-top: 1px; }
 
-  /* AI Lock & Chat & Social */
   .ai-lock-card { background: linear-gradient(155deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.022) 100%); border: 1px solid var(--border-strong); border-radius: 34px; padding: 24px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .ai-lock-icon { width: 56px; height: 56px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
   .ai-lock-icon svg { width: 24px; height: 24px; stroke: #ffffff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -988,7 +759,7 @@
   .ai-chat-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
   .ai-clear-btn { background-color: rgba(255, 255, 255, 0.07); border: 1px solid var(--border); color: var(--text-secondary); border-radius: 999px; padding: 6px 11px; font-size: 11px; cursor: pointer; }
   .ai-clear-btn:active { background-color: #ffffff; color: #000000; }
-  .ai-messages { flex: 1; overflow-y: auto; padding: 12px 2px; display: flex; flex-direction: column; gap: 10px; }
+  .ai-messages { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px 2px; display: flex; flex-direction: column; gap: 10px; }
   .ai-msg { max-width: 90%; padding: 12px 15px; border-radius: 22px; font-size: 12.5px; line-height: 1.52; white-space: pre-line; animation: iosCardEnter 0.22s var(--ios-spring) both; }
   .ai-msg.bot { align-self: flex-start; background-color: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: #f2f2f7; border-bottom-left-radius: 8px; }
   .ai-msg.user { align-self: flex-end; background-color: #ffffff; color: #000000; border-bottom-right-radius: 8px; }
@@ -1364,7 +1135,6 @@
       </div>
     </div>
 
-    <!-- Photo Calorie Scanner + Manual Name & Grams Fallback -->
     <div class="card">
       <div class="section-eyebrow">
         <span class="dot"></span>
@@ -1398,7 +1168,6 @@
         </div>
         <div style="font-size:12px; color:#d1d1d6; line-height:1.45;" id="foodScanDetails"></div>
 
-        <!-- Manual Override / Unrecognized Food Input -->
         <div id="manualFoodFallback" style="display:none; border-top:1px solid rgba(255,255,255,0.12); padding-top:9px;">
           <div style="font-size:11.5px; color:var(--text-secondary); margin-bottom:6px;" data-i18n="manualFoodHint">
             Уточни, что на фото, и укажи вес в граммах для точного расчёта:
@@ -1424,7 +1193,6 @@
       </div>
     </div>
 
-    <!-- Body Metrics & BMI / Obesity Stages -->
     <div class="card">
       <div class="section-eyebrow">
         <span class="dot"></span>
@@ -1461,7 +1229,6 @@
       </div>
     </div>
 
-    <!-- Healthy Plate Builder -->
     <div class="card">
       <div class="section-eyebrow">
         <span class="dot"></span>
@@ -1492,7 +1259,6 @@
       </div>
     </div>
 
-    <!-- Nutrition Encyclopedia Accordions -->
     <div class="card">
       <div class="section-eyebrow">
         <span class="dot"></span>
@@ -1549,7 +1315,6 @@
       </button>
     </div>
 
-    <!-- Hourly / Daily Water Column Analytics -->
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
         <div class="section-eyebrow" style="margin-bottom:0;">
@@ -1728,7 +1493,6 @@
       </div>
     </div>
   </section>
-
   <!-- TAB 6: AI CHAT -->
   <section class="tab-view" id="tab-ai">
     <div class="sheet-top-bar">
@@ -1850,15 +1614,15 @@
       </div>
 
       <div class="social-links-grid">
-        <a class="social-card-link" href="https://t.me" target="_blank" rel="noopener">
+        <a class="social-card-link" href="https://t.me/+TAXmGTxAMbBlMDYy" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24"><path d="M21.5 3.5L2.5 10.8l6.8 2.4 2.6 7.3 3.9-4.1 5.1 3.7 2.6-16.6z"/><path d="M9.3 13.2L18.5 6.5"/></svg>
           <span>Telegram</span>
         </a>
-        <a class="social-card-link" href="https://google.com" target="_blank" rel="noopener">
+        <a class="social-card-link" href="https://sites.google.com/view/charlotteknows/home-page" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="3.6" y1="9" x2="20.4" y2="9"/><line x1="3.6" y1="15" x2="20.4" y2="15"/></svg>
           <span>Website</span>
         </a>
-        <a class="social-card-link" href="https://tiktok.com" target="_blank" rel="noopener">
+        <a class="social-card-link" href="https://www.tiktok.com/@charlotteknows9?_r=1&_t=ZS-9CX60WBhOcL" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
           <span>TikTok</span>
         </a>
@@ -1971,14 +1735,24 @@
     } catch (e) {}
   }
 
-  /* Multi-Profile Soft Web Audio Engine + Launch Melody */
+  /* Boosted & Clean Multi-Profile Web Audio Engine + Launch Melody */
   var audioCtx = null;
+  var masterCompressor = null;
   var startupMelodyPlayed = false;
 
   function ensureAudioCtx() {
     var AudioContext = window.AudioContext || window.webkitAudioContext;
     if (!AudioContext) return null;
-    if (!audioCtx) audioCtx = new AudioContext();
+    if (!audioCtx) {
+      audioCtx = new AudioContext();
+      masterCompressor = audioCtx.createDynamicsCompressor();
+      masterCompressor.threshold.setValueAtTime(-14, audioCtx.currentTime);
+      masterCompressor.knee.setValueAtTime(18, audioCtx.currentTime);
+      masterCompressor.ratio.setValueAtTime(6, audioCtx.currentTime);
+      masterCompressor.attack.setValueAtTime(0.005, audioCtx.currentTime);
+      masterCompressor.release.setValueAtTime(0.15, audioCtx.currentTime);
+      masterCompressor.connect(audioCtx.destination);
+    }
     if (audioCtx.state === 'suspended') audioCtx.resume().catch(function() {});
     return audioCtx;
   }
@@ -1993,16 +1767,16 @@
     notes.forEach(function(freq, idx) {
       var osc = ctx.createOscillator();
       var gain = ctx.createGain();
-      osc.type = 'sine';
-      var t0 = now + idx * 0.085;
+      osc.type = 'triangle';
+      var t0 = now + idx * 0.09;
       osc.frequency.setValueAtTime(freq, t0);
       gain.gain.setValueAtTime(0.0001, t0);
-      gain.gain.linearRampToValueAtTime(0.042, t0 + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.34);
+      gain.gain.linearRampToValueAtTime(0.16, t0 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.38);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(masterCompressor || ctx.destination);
       osc.start(t0);
-      osc.stop(t0 + 0.36);
+      osc.stop(t0 + 0.4);
     });
   }
 
@@ -2014,75 +1788,74 @@
       var t = ctx.currentTime;
       var osc = ctx.createOscillator();
       var gain = ctx.createGain();
+      var out = masterCompressor || ctx.destination;
 
       if (kind === 'switch') {
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(440, t);
-        osc.frequency.exponentialRampToValueAtTime(760, t + 0.045);
-        gain.gain.setValueAtTime(0.045, t);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+        osc.frequency.setValueAtTime(460, t);
+        osc.frequency.exponentialRampToValueAtTime(780, t + 0.05);
+        gain.gain.setValueAtTime(0.15, t);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.058);
         osc.connect(gain);
-        gain.connect(ctx.destination);
+        gain.connect(out);
         osc.start(t);
-        osc.stop(t + 0.055);
+        osc.stop(t + 0.062);
       } else if (kind === 'accordion') {
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(340, t);
-        osc.frequency.exponentialRampToValueAtTime(510, t + 0.065);
-        gain.gain.setValueAtTime(0.042, t);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(360, t);
+        osc.frequency.exponentialRampToValueAtTime(540, t + 0.07);
+        gain.gain.setValueAtTime(0.14, t);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.078);
         osc.connect(gain);
-        gain.connect(ctx.destination);
+        gain.connect(out);
         osc.start(t);
-        osc.stop(t + 0.075);
+        osc.stop(t + 0.082);
       } else if (kind === 'tab') {
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(560, t);
-        osc.frequency.exponentialRampToValueAtTime(690, t + 0.04);
-        gain.gain.setValueAtTime(0.04, t);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(580, t);
+        osc.frequency.exponentialRampToValueAtTime(720, t + 0.045);
+        gain.gain.setValueAtTime(0.14, t);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.052);
         osc.connect(gain);
-        gain.connect(ctx.destination);
+        gain.connect(out);
         osc.start(t);
-        osc.stop(t + 0.05);
+        osc.stop(t + 0.056);
       } else if (kind === 'action') {
-        osc.type = 'sine';
+        osc.type = 'triangle';
         osc.frequency.setValueAtTime(640, t);
-        osc.frequency.exponentialRampToValueAtTime(920, t + 0.055);
-        gain.gain.setValueAtTime(0.05, t);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+        osc.frequency.exponentialRampToValueAtTime(940, t + 0.06);
+        gain.gain.setValueAtTime(0.17, t);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.068);
         osc.connect(gain);
-        gain.connect(ctx.destination);
+        gain.connect(out);
         osc.start(t);
-        osc.stop(t + 0.065);
+        osc.stop(t + 0.072);
       } else if (kind === 'undo') {
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(540, t);
-        osc.frequency.exponentialRampToValueAtTime(320, t + 0.055);
-        gain.gain.setValueAtTime(0.045, t);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(560, t);
+        osc.frequency.exponentialRampToValueAtTime(330, t + 0.06);
+        gain.gain.setValueAtTime(0.15, t);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.068);
         osc.connect(gain);
-        gain.connect(ctx.destination);
+        gain.connect(out);
         osc.start(t);
-        osc.stop(t + 0.065);
+        osc.stop(t + 0.072);
       } else {
-        var f = typeof kind === 'number' ? kind : 600;
-        osc.type = 'sine';
+        var f = typeof kind === 'number' ? kind : 620;
+        osc.type = 'triangle';
         osc.frequency.setValueAtTime(f, t);
-        osc.frequency.exponentialRampToValueAtTime(f * 0.48, t + 0.028);
-        gain.gain.setValueAtTime(0.048, t);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.032);
+        osc.frequency.exponentialRampToValueAtTime(f * 0.5, t + 0.035);
+        gain.gain.setValueAtTime(0.15, t);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.042);
         osc.connect(gain);
-        gain.connect(ctx.destination);
+        gain.connect(out);
         osc.start(t);
-        osc.stop(t + 0.035);
+        osc.stop(t + 0.045);
       }
     } catch (e) {}
   }
 
-  function playUiClick(arg) {
-    playUiSound(arg);
-  }
+  function playUiClick(arg) { playUiSound(arg); }
 
   var lastHapticTime = 0;
   function triggerHaptic(type) {
@@ -2147,317 +1920,99 @@
     hair: '<path d="M4 15c2-6 6-9 8-9s6 3 8 9"/><path d="M7 15c1.5-4 3.5-6 5-6s3.5 2 5 6"/>',
     chevron: '<polyline points="6 9 12 15 18 9"/>'
   };
+
   var i18n = {
     en: {
-      appBadge: "FULL APP",
-      subtitle: "full app • rating, macros, hydro & AI",
-      navRating: "Rating",
-      navMacros: "Macros",
-      navWater: "Hydro",
-      navSteps: "Steps",
-      navGuides: "Guides",
-      navAi: "AI",
-      backPlain: "Back",
-      step1: "step 01 • projection upload",
-      photoTitle: "Front & side profile",
-      photoDesc: "Upload two photos with a neutral expression. Any lighting or camera setup works — a retake is only requested if no face is detected.",
-      frontLabel: "Front 0°",
-      frontHint: "Straight gaze",
-      sideLabel: "Profile 90°",
-      sideHint: "Side turn",
-      step2: "step 02 • soft tissue",
-      softTitle: "Current baseline",
-      softDesc: "Select your current soft-tissue state to calculate realistic improvement potential.",
-      skinLbl: "Skin clarity",
-      skinLow: "Poor",
-      skinMid: "Average",
-      skinHigh: "Better",
-      leanLbl: "Facial leanness & puffiness",
-      leanLow: "Poor",
-      leanMid: "Average",
-      leanHigh: "Better",
-      hairLbl: "Brows & hair framing",
-      hairLow: "Poor",
-      hairMid: "Average",
-      hairHigh: "Better",
-      loading: "Loading anthropometric landmark engine...",
-      analyzeBtn: "Calculate score & potential",
-      potLabel: "Realistic potential ceiling",
-      flowBadge: "interactive graph",
-      flowCardTitle: "Tier & priority schema",
-      flowCardDesc: "Tap + ZOOM, pinch with 2 fingers, and drag frosted glass priority nodes up or down to shift your tier.",
-      flowHint: "Pinch with 2 fingers to zoom • Drag glass blocks ↑↓",
-      overlayTitle: "Facial overlay & measurements",
-      overlaySub: "Lines, ratios & angles mapped on photo",
-      metricsBadge: "facial telemetry",
-      metricsTitle: "Key ratios & angles",
-      schemaBadge: "tier scale",
-      sch3Name: "charlotteknows tier reference table",
-      tblTier: "Tier",
-      tblScore: "Score",
-      tblShare: "Rarity",
-      tblDesc: "Structural profile",
-      zonesBadge: "zone breakdown",
-      zonesTitle: "Detailed structural audit",
-      tapHint: "Tap any section to expand measurements and personalized notes.",
-      protoBadge: "charlotteknows protocol",
-      protoTitle: "Personal improvement plan",
-      protoSub: "Tailored advice on adjustments, products, nutrition, supplements, and habits.",
-      saveBtn: "Save report (.txt)",
-      savedMsg: "Report saved / copied",
-      resetBtn: "Upload new photos",
-      footerNote: "charlotteknows full app • curated and maintained by the charlotteknows team",
-      mapped: "FACE MAPPED",
-      noFaceShort: "NO FACE",
+      appBadge: "FULL APP", subtitle: "full app • rating, macros, hydro & AI", navRating: "Rating", navMacros: "Macros", navWater: "Hydro", navSteps: "Steps", navGuides: "Guides", navAi: "AI", backPlain: "Back",
+      step1: "step 01 • projection upload", photoTitle: "Front & side profile", photoDesc: "Upload two photos with a neutral expression. Any lighting or camera setup works — a retake is only requested if no face is detected.",
+      frontLabel: "Front 0°", frontHint: "Straight gaze", sideLabel: "Profile 90°", sideHint: "Side turn", step2: "step 02 • soft tissue", softTitle: "Current baseline",
+      softDesc: "Select your current soft-tissue state to calculate realistic improvement potential.", skinLbl: "Skin clarity", skinLow: "Poor", skinMid: "Average", skinHigh: "Better",
+      leanLbl: "Facial leanness & puffiness", leanLow: "Poor", leanMid: "Average", leanHigh: "Better", hairLbl: "Brows & hair framing", hairLow: "Poor", hairMid: "Average", hairHigh: "Better",
+      loading: "Loading anthropometric landmark engine...", analyzeBtn: "Calculate score & potential", potLabel: "Realistic potential ceiling", flowBadge: "interactive graph",
+      flowCardTitle: "Tier & priority schema", flowCardDesc: "Tap + ZOOM, pinch with 2 fingers, and drag frosted glass priority nodes up or down to shift your tier.",
+      flowHint: "Pinch with 2 fingers to zoom • Drag glass blocks ↑↓", overlayTitle: "Facial overlay & measurements", overlaySub: "Lines, ratios & angles mapped on photo",
+      metricsBadge: "facial telemetry", metricsTitle: "Key ratios & angles", schemaBadge: "tier scale", sch3Name: "charlotteknows tier reference table",
+      tblTier: "Tier", tblScore: "Score", tblShare: "Rarity", tblDesc: "Structural profile", zonesBadge: "zone breakdown", zonesTitle: "Detailed structural audit",
+      tapHint: "Tap any section to expand measurements and personalized notes.", protoBadge: "charlotteknows protocol", protoTitle: "Personal improvement plan",
+      protoSub: "Tailored advice on adjustments, products, nutrition, supplements, and habits.", saveBtn: "Save report (.txt)", savedMsg: "Report saved / copied",
+      resetBtn: "Upload new photos", footerNote: "charlotteknows full app • curated and maintained by the charlotteknows team", mapped: "FACE MAPPED", noFaceShort: "NO FACE",
       noFaceFront: "No face was detected in the front photo. Please upload a clearer image where your face is visible.",
       noFaceSide: "No face was detected in the side profile photo. Please upload a clearer image showing your side profile.",
-      macrosSheetTitle: "Macros, Cut & Nutrition",
-      macrosEye: "facial leanness • 10–13% bf",
-      calLbl: "Calories",
-      protLbl: "Protein",
-      fatLbl: "Fats",
-      carbLbl: "Carbs",
-      quickMealLbl: "Quick log meal:",
-      addMealBtn: "Log meal",
-      resetDayBtn: "Reset day",
-      foodScanBadge: "optical plate scanner",
-      foodScanTitle: "Calorie estimator by food photo",
+      macrosSheetTitle: "Macros, Cut & Nutrition", macrosEye: "facial leanness • 10–13% bf", calLbl: "Calories", protLbl: "Protein", fatLbl: "Fats", carbLbl: "Carbs",
+      quickMealLbl: "Quick log meal:", addMealBtn: "Log meal", resetDayBtn: "Reset day", foodScanBadge: "optical plate scanner", foodScanTitle: "Calorie estimator by food photo",
       foodScanDesc: "Take a photo of your plate or upload an image — the engine estimates calories or lets you specify the dish and grams.",
-      foodScanPrompt: "Take photo or choose dish",
-      foodScanHint: "Detects proteins, grains, greens, fast food & desserts",
-      manualFoodHint: "Specify what is in the photo and its weight in grams:",
-      foodNameLbl: "Dish / product",
-      foodGramsLbl: "Weight (g)",
-      calcManualFoodBtn: "Calculate & add to macros",
-      applyScannedBtn: "+ Add to daily macros",
-      macroParamsBadge: "calculation base & bmi",
-      macroParamsTitle: "Body metrics & strategy",
-      goalModeLbl: "Weight strategy",
-      goalCut: "Deficit (Cut)",
-      goalKeep: "Maintain",
-      goalBulk: "Lean Bulk",
-      plateBadge: "meal builder",
-      plateTitle: "Healthy Plate Rule",
-      plateDesc: "Optimal visual ratio for fullness without insulin spikes or facial bloating:",
-      plateVeg: "Veggies & greens",
-      plateProt: "Lean protein",
-      plateCarb: "Complex carbs",
-      nutriBaseBadge: "charlotteknows nutrition base",
-      nutriBaseTitle: "Products, limits, risks & obesity",
-      nutriBaseSub: "Tap any card for daily food limits, weight-loss rules, deficiency risks, and obesity stage guidance.",
-      waterSheetTitle: "Hydro & De-bloat",
-      waterEyebrow: "hydro balance & de-bloat",
-      waterDailyProgress: "Consumed today",
-      sipLbl: "Sip",
-      glassLbl: "Glass",
-      bottleLbl: "Bottle",
-      waterUndoLbl: "Remove last entry (−250 ml)",
-      waterChartBadge: "intake dynamics",
-      waterChartTitle: "Hourly hydration bars",
-      waterCalcBadge: "custom calculation",
-      waterCalcTitle: "Body metrics & puffiness",
-      waterCalcDesc: "Daily water target and gastric absorption speed are calculated from weight, height, age, and facial water retention.",
-      weightLbl: "Weight (kg)",
-      heightLbl: "Height (cm)",
-      ageLbl: "Age",
-      bloatLevelLbl: "Morning facial puffiness level",
-      bloatLow: "None",
-      bloatMid: "Moderate",
-      bloatHigh: "High",
-      waterRemTitle: "Hydration reminders",
-      waterRemSub: "Every 90 min (stops 2.5h before sleep)",
-      stepsSheetTitle: "Pedometer & Activity",
-      stepsWidgetBadge: "daily steps • lymph drainage",
-      stepsDistLbl: "Distance",
-      stepsBurnLbl: "Burned",
-      stepsTimeLbl: "Walking",
-      guideGraphBadge: "interactive map",
-      guideGraphTitle: "Looksmaxxing connections schema",
+      foodScanPrompt: "Take photo or choose dish", foodScanHint: "Detects proteins, grains, greens, fast food & desserts",
+      manualFoodHint: "Specify what is in the photo and its weight in grams:", foodNameLbl: "Dish / product", foodGramsLbl: "Weight (g)",
+      calcManualFoodBtn: "Calculate & add to macros", applyScannedBtn: "+ Add to daily macros", macroParamsBadge: "calculation base & bmi",
+      macroParamsTitle: "Body metrics & strategy", goalModeLbl: "Weight strategy", goalCut: "Deficit (Cut)", goalKeep: "Maintain", goalBulk: "Lean Bulk",
+      plateBadge: "meal builder", plateTitle: "Healthy Plate Rule", plateDesc: "Optimal visual ratio for fullness without insulin spikes or facial bloating:",
+      plateVeg: "Veggies & greens", plateProt: "Lean protein", plateCarb: "Complex carbs", nutriBaseBadge: "charlotteknows nutrition base",
+      nutriBaseTitle: "Products, limits, risks & obesity", nutriBaseSub: "Tap any card for daily food limits, weight-loss rules, deficiency risks, and obesity stage guidance.",
+      waterSheetTitle: "Hydro & De-bloat", waterEyebrow: "hydro balance & de-bloat", waterDailyProgress: "Consumed today", sipLbl: "Sip", glassLbl: "Glass", bottleLbl: "Bottle",
+      waterUndoLbl: "Remove last entry (−250 ml)", waterChartBadge: "intake dynamics", waterChartTitle: "Hourly hydration bars", waterCalcBadge: "custom calculation",
+      waterCalcTitle: "Body metrics & puffiness", waterCalcDesc: "Daily water target and gastric absorption speed are calculated from weight, height, age, and facial water retention.",
+      weightLbl: "Weight (kg)", heightLbl: "Height (cm)", ageLbl: "Age", bloatLevelLbl: "Morning facial puffiness level", bloatLow: "None", bloatMid: "Moderate", bloatHigh: "High",
+      waterRemTitle: "Hydration reminders", waterRemSub: "Every 90 min (stops 2.5h before sleep)", stepsSheetTitle: "Pedometer & Activity",
+      stepsWidgetBadge: "daily steps • lymph drainage", stepsDistLbl: "Distance", stepsBurnLbl: "Burned", stepsTimeLbl: "Walking",
+      guideGraphBadge: "interactive map", guideGraphTitle: "Looksmaxxing connections schema",
       guideGraphDesc: "Open the graph, pinch with 2 fingers to zoom, and drag frosted glass priority nodes up or down to shift your focus.",
-      baseGuideBadge: "charlotteknows archive • 5 pages / guide",
-      baseGuideTitle: "Protocols library",
-      baseGuideSub: "Tap any protocol to open a fullscreen 5-page PDF document with anatomy, tables, and routines.",
-      searchPlaceholder: "Search guides & topics...",
-      aiLockBadge: "personal analyst",
-      aiLockTitle: "AI Chat unlocks after face scan",
+      baseGuideBadge: "charlotteknows archive • 5 pages / guide", baseGuideTitle: "Protocols library",
+      baseGuideSub: "Tap any protocol to open a fullscreen 5-page PDF document with anatomy, tables, and routines.", searchPlaceholder: "Search guides & topics...",
+      aiLockBadge: "personal analyst", aiLockTitle: "AI Chat unlocks after face scan",
       aiLockDesc: "Instead of generic advice, the local AI analyst reads your real measurements (canthal tilt, fWHR, gonial angle, symmetry, macros, and soft tissue).",
-      aiStep1: "1. Upload Front 0° and Profile 90° in Rating",
-      aiStep2: "2. Tap «Calculate score & potential»",
-      aiStep3: "3. AI Chat unlocks automatically with your telemetry",
-      aiGoRatingBtn: "Go to Rating tab →",
-      aiSub: "Powered by your telemetry • clears on exit",
-      aiClearBtn: "Clear chat",
-      aiInputPlaceholder: "Ask AI about your scan...",
-      chip1: "Full audit of my scan",
-      chip2: "How to fix puffiness & salt?",
-      chip3: "Skin & acne protocol",
-      chip4: "My calorie deficit & macros",
-      setBadge: "system preferences",
-      setTitle: "Settings",
-      setDesc: "Customize interface language, tactile feedback, and system click sounds.",
-      setLangLbl: "Interface language",
-      setSoundTitle: "UI sounds & launch chime",
-      setSoundSub: "Distinct soft acoustic feedback for buttons, switches, and cards",
-      setVibroTitle: "Soft haptics",
-      setVibroSub: "Delicate tactile pulse on interactions",
-      setBackBtn: "Back to main screen"
+      aiStep1: "1. Upload Front 0° and Profile 90° in Rating", aiStep2: "2. Tap «Calculate score & potential»", aiStep3: "3. AI Chat unlocks automatically with your telemetry",
+      aiGoRatingBtn: "Go to Rating tab →", aiSub: "Powered by your telemetry • clears on exit", aiClearBtn: "Clear chat", aiInputPlaceholder: "Ask AI about your scan...",
+      chip1: "Full audit of my scan", chip2: "How to fix puffiness & salt?", chip3: "Skin & acne protocol", chip4: "My calorie deficit & macros",
+      setBadge: "system preferences", setTitle: "Settings", setDesc: "Customize interface language, tactile feedback, and system click sounds.",
+      setLangLbl: "Interface language", setSoundTitle: "UI sounds & launch chime", setSoundSub: "Distinct soft acoustic feedback for buttons, switches, and cards",
+      setVibroTitle: "Soft haptics", setVibroSub: "Delicate tactile pulse on interactions", setBackBtn: "Back to main screen"
     },
     ru: {
-      appBadge: "FULL APP",
-      subtitle: "полноценное приложение • оценка, кбжу и гайды",
-      navRating: "Рейтинг",
-      navMacros: "КБЖУ",
-      navWater: "Вода",
-      navSteps: "Шаги",
-      navGuides: "Гайды",
-      navAi: "ИИ",
-      backPlain: "Назад",
-      step1: "шаг 01 • загрузка проекций",
-      photoTitle: "Анфас и боковой профиль",
-      photoDesc: "Загрузи два фото с нейтральным выражением лица. Снимки принимаются в любых условиях — главное, чтобы в кадре было видно лицо.",
-      frontLabel: "Анфас 0°",
-      frontHint: "Прямой взгляд",
-      sideLabel: "Профиль 90°",
-      sideHint: "Поворот вбок",
-      step2: "шаг 02 • состояние тканей",
-      softTitle: "Текущая база внешности",
-      softDesc: "Уточни параметры мягких тканей для точного расчёта потенциала улучшений.",
-      skinLbl: "Состояние кожи",
-      skinLow: "Плохо",
-      skinMid: "Среднее",
-      skinHigh: "Лучше",
-      leanLbl: "Рельеф и отёчность",
-      leanLow: "Плохо",
-      leanMid: "Среднее",
-      leanHigh: "Лучше",
-      hairLbl: "Брови и обрамление",
-      hairLow: "Плохо",
-      hairMid: "Среднее",
-      hairHigh: "Лучше",
-      loading: "Калибровка антропометрической модели...",
-      analyzeBtn: "Рассчитать рейтинг и потенциал",
-      potLabel: "Потенциал при проработке",
-      flowBadge: "интерактивный граф",
-      flowCardTitle: "Схема тиров и приоритетов",
-      flowCardDesc: "Нажми + ZOOM, приближай 2 пальцами и перетаскивай стеклянные узлы приоритетов вверх/вниз для смены тира.",
-      flowHint: "Приближай 2 пальцами • Двигай стеклянные блоки ↑↓",
-      overlayTitle: "Разметка и замеры на фото",
-      overlaySub: "Оси, пропорции и углы поверх лица",
-      metricsBadge: "телеметрия лица",
-      metricsTitle: "Ключевые индексы и углы",
-      schemaBadge: "шкала уровней",
-      sch3Name: "Таблица тиров charlotteknows",
-      tblTier: "Тир",
-      tblScore: "Балл",
-      tblShare: "Доля",
-      tblDesc: "Характеристика",
-      zonesBadge: "разбор по зонам",
-      zonesTitle: "Детальная оценка структуры",
-      tapHint: "Нажми на раздел, чтобы раскрыть замеры и индивидуальный вывод.",
-      protoBadge: "протокол charlotteknows",
-      protoTitle: "План улучшения внешности",
-      protoSub: "Индивидуальные рекомендации по уходу, рациону, добавкам и привычкам.",
-      saveBtn: "Сохранить отчёт (.txt)",
-      savedMsg: "Отчёт сохранён / скопирован",
-      resetBtn: "Загрузить другие фото",
-      footerNote: "charlotteknows full app • методология и база знаний курируются администрацией проекта charlotteknows",
-      mapped: "ЛИЦО НАЙДЕНО",
-      noFaceShort: "НЕТ ЛИЦА",
+      appBadge: "FULL APP", subtitle: "полноценное приложение • оценка, кбжу и гайды", navRating: "Рейтинг", navMacros: "КБЖУ", navWater: "Вода", navSteps: "Шаги", navGuides: "Гайды", navAi: "ИИ", backPlain: "Назад",
+      step1: "шаг 01 • загрузка проекций", photoTitle: "Анфас и боковой профиль", photoDesc: "Загрузи два фото с нейтральным выражением лица. Снимки принимаются в любых условиях — главное, чтобы в кадре было видно лицо.",
+      frontLabel: "Анфас 0°", frontHint: "Прямой взгляд", sideLabel: "Профиль 90°", sideHint: "Поворот вбок", step2: "шаг 02 • состояние тканей", softTitle: "Текущая база внешности",
+      softDesc: "Уточни параметры мягких тканей для точного расчёта потенциала улучшений.", skinLbl: "Состояние кожи", skinLow: "Плохо", skinMid: "Среднее", skinHigh: "Лучше",
+      leanLbl: "Рельеф и отёчность", leanLow: "Плохо", leanMid: "Среднее", leanHigh: "Лучше", hairLbl: "Брови и обрамление", hairLow: "Плохо", hairMid: "Среднее", hairHigh: "Лучше",
+      loading: "Калибровка антропометрической модели...", analyzeBtn: "Рассчитать рейтинг и потенциал", potLabel: "Потенциал при проработке", flowBadge: "интерактивный граф",
+      flowCardTitle: "Схема тиров и приоритетов", flowCardDesc: "Нажми + ZOOM, приближай 2 пальцами и перетаскивай стеклянные узлы приоритетов вверх/вниз для смены тира.",
+      flowHint: "Приближай 2 пальцами • Двигай стеклянные блоки ↑↓", overlayTitle: "Разметка и замеры на фото", overlaySub: "Оси, пропорции и углы поверх лица",
+      metricsBadge: "телеметрия лица", metricsTitle: "Ключевые индексы и углы", schemaBadge: "шкала уровней", sch3Name: "Таблица тиров charlotteknows",
+      tblTier: "Тир", tblScore: "Балл", tblShare: "Доля", tblDesc: "Характеристика", zonesBadge: "разбор по зонам", zonesTitle: "Детальная оценка структуры",
+      tapHint: "Нажми на раздел, чтобы раскрыть замеры и индивидуальный вывод.", protoBadge: "протокол charlotteknows", protoTitle: "План улучшения внешности",
+      protoSub: "Индивидуальные рекомендации по уходу, рациону, добавкам и привычкам.", saveBtn: "Сохранить отчёт (.txt)", savedMsg: "Отчёт сохранён / скопирован",
+      resetBtn: "Загрузить другие фото", footerNote: "charlotteknows full app • методология и база знаний курируются администрацией проекта charlotteknows", mapped: "ЛИЦО НАЙДЕНО", noFaceShort: "НЕТ ЛИЦА",
       noFaceFront: "На фото анфас не удалось распознать лицо. Пожалуйста, загрузи другое фото, где лицо хорошо видно.",
       noFaceSide: "На фото в профиль не удалось распознать лицо. Пожалуйста, загрузи другое фото с видом сбоку.",
-      macrosSheetTitle: "КБЖУ, сушка и питание",
-      macrosEye: "сушка лица • 10–13% жира",
-      calLbl: "Калории",
-      protLbl: "Белки",
-      fatLbl: "Жиры",
-      carbLbl: "Углеводы",
-      quickMealLbl: "Быстро добавить приём пищи:",
-      addMealBtn: "Записать приём",
-      resetDayBtn: "Сброс дня",
-      foodScanBadge: "оптический сканер тарелки",
-      foodScanTitle: "Подсчёт калорий по фото еды",
+      macrosSheetTitle: "КБЖУ, сушка и питание", macrosEye: "сушка лица • 10–13% жира", calLbl: "Калории", protLbl: "Белки", fatLbl: "Жиры", carbLbl: "Углеводы",
+      quickMealLbl: "Быстро добавить приём пищи:", addMealBtn: "Записать приём", resetDayBtn: "Сброс дня", foodScanBadge: "оптический сканер тарелки", foodScanTitle: "Подсчёт калорий по фото еды",
       foodScanDesc: "Сфотографируй блюдо или загрузи снимок тарелки — система оценит состав и калорийность, либо позволит указать название и граммовку вручную.",
-      foodScanPrompt: "Сделать фото или выбрать блюдо",
-      foodScanHint: "Распознаёт гарниры, белок, овощи, фастфуд и десерты",
-      manualFoodHint: "Уточни, что на фото, и укажи вес в граммах для точного расчёта:",
-      foodNameLbl: "Блюдо / продукт",
-      foodGramsLbl: "Вес (г)",
-      calcManualFoodBtn: "Рассчитать и добавить в КБЖУ",
-      applyScannedBtn: "+ Добавить в дневник КБЖУ",
-      macroParamsBadge: "база расчёта и индекс массы",
-      macroParamsTitle: "Параметры тела и стратегия",
-      goalModeLbl: "Стратегия веса",
-      goalCut: "Дефицит (Сушка)",
-      goalKeep: "Баланс",
-      goalBulk: "Набор",
-      plateBadge: "конструктор приёма пищи",
-      plateTitle: "Правило здоровой тарелки",
-      plateDesc: "Идеальная пропорция для сытости без скачков инсулина и отёков лица:",
-      plateVeg: "Овощи и зелень",
-      plateProt: "Постный белок",
-      plateCarb: "Сложные угли",
-      nutriBaseBadge: "база нутрициологии charlotteknows",
-      nutriBaseTitle: "Продукты, нормы, риски и ожирение",
-      nutriBaseSub: "Нажми на раздел, чтобы изучить нормы продуктов, правила сушки, риски дефицита и протокол по степеням ожирения.",
-      waterSheetTitle: "Гидробаланс и отёки",
-      waterEyebrow: "гидробаланс и снятие отёков",
-      waterDailyProgress: "Выпито за сегодня",
-      sipLbl: "Глоток",
-      glassLbl: "Стакан",
-      bottleLbl: "Бутылка",
-      waterUndoLbl: "Убрать последнюю порцию (−250 мл)",
-      waterChartBadge: "динамика приёма",
-      waterChartTitle: "Столбики гидратации по часам",
-      waterCalcBadge: "индивидуальный расчёт",
-      waterCalcTitle: "Параметры тела и отёчность",
-      waterCalcDesc: "Норма воды и скорость усвоения рассчитываются по весу, росту, возрасту и задержке жидкости в мягких тканях.",
-      weightLbl: "Вес (кг)",
-      heightLbl: "Рост (см)",
-      ageLbl: "Возраст",
-      bloatLevelLbl: "Степень утренней отёчности лица",
-      bloatLow: "Нет",
-      bloatMid: "Умеренная",
-      bloatHigh: "Сильная",
-      waterRemTitle: "Напоминания о воде",
-      waterRemSub: "Каждые 90 мин (стоп за 2.5 ч до сна)",
-      stepsSheetTitle: "Шагомер и активность",
-      stepsWidgetBadge: "активность дня • лимфодренаж",
-      stepsDistLbl: "Дистанция",
-      stepsBurnLbl: "Сожжено",
-      stepsTimeLbl: "Ходьба",
-      guideGraphBadge: "интерактивная карта",
-      guideGraphTitle: "Схема связей луксмаксинга",
+      foodScanPrompt: "Сделать фото или выбрать блюдо", foodScanHint: "Распознаёт гарниры, белок, овощи, фастфуд и десерты",
+      manualFoodHint: "Уточни, что на фото, и укажи вес в граммах для точного расчёта:", foodNameLbl: "Блюдо / продукт", foodGramsLbl: "Вес (г)",
+      calcManualFoodBtn: "Рассчитать и добавить в КБЖУ", applyScannedBtn: "+ Добавить в дневник КБЖУ", macroParamsBadge: "база расчёта и индекс массы",
+      macroParamsTitle: "Параметры тела и стратегия", goalModeLbl: "Стратегия веса", goalCut: "Дефицит (Сушка)", goalKeep: "Баланс", goalBulk: "Набор",
+      plateBadge: "конструктор приёма пищи", plateTitle: "Правило здоровой тарелки", plateDesc: "Идеальная пропорция для сытости без скачков инсулина и отёков лица:",
+      plateVeg: "Овощи и зелень", plateProt: "Постный белок", plateCarb: "Сложные угли", nutriBaseBadge: "база нутрициологии charlotteknows",
+      nutriBaseTitle: "Продукты, нормы, риски и ожирение", nutriBaseSub: "Нажми на раздел, чтобы изучить нормы продуктов, правила сушки, риски дефицита и протокол по степеням ожирения.",
+      waterSheetTitle: "Гидробаланс и отёки", waterEyebrow: "гидробаланс и снятие отёков", waterDailyProgress: "Выпито за сегодня", sipLbl: "Глоток", glassLbl: "Стакан", bottleLbl: "Бутылка",
+      waterUndoLbl: "Убрать последнюю порцию (−250 мл)", waterChartBadge: "динамика приёма", waterChartTitle: "Столбики гидратации по часам", waterCalcBadge: "индивидуальный расчёт",
+      waterCalcTitle: "Параметры тела и отёчность", waterCalcDesc: "Норма воды и скорость усвоения рассчитываются по весу, росту, возрасту и задержке жидкости в мягких тканях.",
+      weightLbl: "Вес (кг)", heightLbl: "Рост (см)", ageLbl: "Возраст", bloatLevelLbl: "Степень утренней отёчности лица", bloatLow: "Нет", bloatMid: "Умеренная", bloatHigh: "Сильная",
+      waterRemTitle: "Напоминания о воде", waterRemSub: "Каждые 90 мин (стоп за 2.5 ч до сна)", stepsSheetTitle: "Шагомер и активность",
+      stepsWidgetBadge: "активность дня • лимфодренаж", stepsDistLbl: "Дистанция", stepsBurnLbl: "Сожжено", stepsTimeLbl: "Ходьба",
+      guideGraphBadge: "интерактивная карта", guideGraphTitle: "Схема связей луксмаксинга",
       guideGraphDesc: "Открой граф, приближай 2 пальцами и перетаскивай стеклянные узлы приоритетов вверх/вниз для смены главного фокуса.",
-      baseGuideBadge: "архив charlotteknows • 5 стр / гайд",
-      baseGuideTitle: "Библиотека протоколов",
-      baseGuideSub: "Нажми на любой протокол, чтобы открыть полноэкранный 5-страничный PDF-документ с анатомией, схемами и таблицами.",
-      searchPlaceholder: "Поиск по гайдам и темам...",
-      aiLockBadge: "персональный разбор",
-      aiLockTitle: "ИИ-чат работает после скана лица",
+      baseGuideBadge: "архив charlotteknows • 5 стр / гайд", baseGuideTitle: "Библиотека протоколов",
+      baseGuideSub: "Нажми на любой протокол, чтобы открыть полноэкранный 5-страничный PDF-документ с анатомией, схемами и таблицами.", searchPlaceholder: "Поиск по гайдам и темам...",
+      aiLockBadge: "персональный разбор", aiLockTitle: "ИИ-чат работает после скана лица",
       aiLockDesc: "Чтобы не давать шаблонных советов, локальный ИИ-аналитик считывает твои реальные замеры (наклон кантуса, fWHR, гониальный угол, симметрию, КБЖУ и состояние тканей).",
-      aiStep1: "1. Загрузи анфас 0° и профиль 90° во вкладке «Рейтинг»",
-      aiStep2: "2. Нажми «Рассчитать рейтинг и потенциал»",
-      aiStep3: "3. ИИ-чат откроется автоматически с твоей телеметрией",
-      aiGoRatingBtn: "Перейти во вкладку «Рейтинг» →",
-      aiSub: "Работает по твоим замерам • очищается при выходе",
-      aiClearBtn: "Очистить чат",
-      aiInputPlaceholder: "Спроси ИИ по твоим замерам...",
-      chip1: "Полный разбор моих замеров",
-      chip2: "Как убрать отеки и соль?",
-      chip3: "План по акне и коже",
-      chip4: "Мой дефицит КБЖУ для лица",
-      setBadge: "параметры системы",
-      setTitle: "Настройки",
-      setDesc: "Персонализация языка, тактильного отклика и системных звуков.",
-      setLangLbl: "Язык интерфейса",
-      setSoundTitle: "Звуки и мелодия запуска",
-      setSoundSub: "Индивидуальные мягкие звуки для кнопок, переключателей и блоков",
-      setVibroTitle: "Мягкая вибрация",
-      setVibroSub: "Деликатный тактильный импульс при действиях",
-      setBackBtn: "Вернуться на главную"
+      aiStep1: "1. Загрузи анфас 0° и профиль 90° во вкладке «Рейтинг»", aiStep2: "2. Нажми «Рассчитать рейтинг и потенциал»", aiStep3: "3. ИИ-чат откроется автоматически с твоей телеметрией",
+      aiGoRatingBtn: "Перейти во вкладку «Рейтинг» →", aiSub: "Работает по твоим замерам • очищается при выходе", aiClearBtn: "Очистить чат", aiInputPlaceholder: "Спроси ИИ по твоим замерам...",
+      chip1: "Полный разбор моих замеров", chip2: "Как убрать отеки и соль?", chip3: "План по акне и коже", chip4: "Мой дефицит КБЖУ для лица",
+      setBadge: "параметры системы", setTitle: "Настройки", setDesc: "Персонализация языка, тактильного отклика и системных звуков.",
+      setLangLbl: "Язык интерфейса", setSoundTitle: "Звуки и мелодия запуска", setSoundSub: "Индивидуальные мягкие звуки для кнопок, переключателей и блоков",
+      setVibroTitle: "Мягкая вибрация", setVibroSub: "Деликатный тактильный импульс при действиях", setBackBtn: "Вернуться на главную"
     }
   };
-
   function setLang(newLang) {
     lang = newLang;
     savePrefs();
@@ -2505,7 +2060,7 @@
     }
   }
 
-  /* Smooth Dock Bar & Sliding Active Circle (No Auto-Collapse on Tab Click, No Scroll Bounce) */
+  /* Smooth Dock Bar & Sliding Active Circle */
   var dockHideTimer = null;
   var sideThumbTimer = null;
 
@@ -2686,9 +2241,7 @@
     }
   }
 
-  window.addEventListener('popstate', function() {
-    handleSystemBackGesture();
-  });
+  window.addEventListener('popstate', function() { handleSystemBackGesture(); });
 
   function goToRatingForAi() {
     switchTab('rating');
@@ -2711,6 +2264,7 @@
     playUiSound('switch');
     if (val) triggerHaptic('medium');
   }
+
   /* KBJU, BMI, FOOD PHOTO SCANNER & MANUAL DISH/GRAMS CALCULATOR */
   var macroState = {
     goal: 'cut',
@@ -2820,9 +2374,7 @@
     var headEl = document.getElementById('macroGoalHeadline');
     var subEl = document.getElementById('macroDeficitSub');
 
-    if (headEl) {
-      headEl.textContent = (isEn ? 'Target: ' : 'Цель: ') + macroState.targetKcal + (isEn ? ' kcal / day' : ' ккал / день');
-    }
+    if (headEl) headEl.textContent = (isEn ? 'Target: ' : 'Цель: ') + macroState.targetKcal + (isEn ? ' kcal / day' : ' ккал / день');
     if (subEl) {
       var diffStr = delta < 0 ? (isEn ? 'Deficit ' + delta + ' kcal for sharp cheekbones' : 'Дефицит ' + delta + ' ккал для проявления скул и челюсти')
         : (delta > 0 ? (isEn ? 'Lean surplus +' + delta + ' kcal' : 'Чистый профицит +' + delta + ' ккал')
@@ -2862,9 +2414,7 @@
     var p = Number(document.getElementById('inProt').value) || 0;
     var f = Number(document.getElementById('inFat').value) || 0;
     var c = Number(document.getElementById('inCarb').value) || 0;
-    if (k === 0 && (p > 0 || f > 0 || c > 0)) {
-      k = p * 4 + f * 9 + c * 4;
-    }
+    if (k === 0 && (p > 0 || f > 0 || c > 0)) k = p * 4 + f * 9 + c * 4;
     if (k <= 0) return;
     addMacroPreset(k, p, f, c);
     ['inKcal', 'inProt', 'inFat', 'inCarb'].forEach(function(id) { document.getElementById(id).value = ''; });
@@ -2873,14 +2423,9 @@
   function resetDailyMacros() {
     playUiSound('undo');
     triggerHaptic('light');
-    macroState.eatenKcal = 0;
-    macroState.eatenP = 0;
-    macroState.eatenF = 0;
-    macroState.eatenC = 0;
+    macroState.eatenKcal = 0; macroState.eatenP = 0; macroState.eatenF = 0; macroState.eatenC = 0;
     recalcMacros();
   }
-
-  /* Optical Food Scanner + Manual Dish & Grams Dictionary */
   var scannedFoodItem = null;
   var FOOD_DB_100G = [
     { keys: ['куриц', 'грудк', 'филе', 'chicken'], nameRu: 'Куриная грудка', nameEn: 'Chicken Breast', k: 165, p: 31, f: 3.6, c: 0 },
@@ -2910,7 +2455,6 @@
     if (!file) return;
     playUiSound('action');
     triggerHaptic('medium');
-
     var reader = new FileReader();
     reader.onload = function(ev) {
       var img = new Image();
@@ -2921,7 +2465,6 @@
         if (box) box.classList.add('has-photo');
         if (prev) { prev.src = ev.target.result; prev.style.display = 'block'; }
         if (rem) rem.style.display = 'flex';
-
         analyzeFoodImagePixels(img);
       };
       img.src = ev.target.result;
@@ -2934,80 +2477,49 @@
     playUiSound('undo');
     triggerHaptic('light');
     scannedFoodItem = null;
-    var inp = document.getElementById('foodPhotoInput');
-    if (inp) inp.value = '';
-    var box = document.getElementById('foodScanBox');
-    if (box) box.classList.remove('has-photo');
-    var prev = document.getElementById('foodScanImg');
-    if (prev) prev.style.display = 'none';
-    var rem = document.getElementById('foodRemoveBtn');
-    if (rem) rem.style.display = 'none';
-    var res = document.getElementById('foodScanResult');
-    if (res) res.style.display = 'none';
+    var inp = document.getElementById('foodPhotoInput'); if (inp) inp.value = '';
+    var box = document.getElementById('foodScanBox'); if (box) box.classList.remove('has-photo');
+    var prev = document.getElementById('foodScanImg'); if (prev) prev.style.display = 'none';
+    var rem = document.getElementById('foodRemoveBtn'); if (rem) rem.style.display = 'none';
+    var res = document.getElementById('foodScanResult'); if (res) res.style.display = 'none';
   }
 
   function analyzeFoodImagePixels(img) {
     var c = document.createElement('canvas');
-    var size = 96;
-    c.width = size;
-    c.height = size;
-    var ctx = c.getContext('2d');
-    ctx.drawImage(img, 0, 0, size, size);
+    var size = 96; c.width = size; c.height = size;
+    var ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, size, size);
     var data = ctx.getImageData(0, 0, size, size).data;
-
     var greenPx = 0, warmPx = 0, palePx = 0, darkPx = 0, satSum = 0, edgeDiff = 0;
     var total = (size * 0.7) * (size * 0.7);
-    var start = Math.floor(size * 0.15);
-    var end = Math.floor(size * 0.85);
-
+    var start = Math.floor(size * 0.15), end = Math.floor(size * 0.85);
     for (var y = start; y < end; y++) {
       for (var x = start; x < end; x++) {
         var idx = (y * size + x) * 4;
         var r = data[idx], g = data[idx + 1], b = data[idx + 2];
-        var maxC = Math.max(r, g, b);
-        var minC = Math.min(r, g, b);
+        var maxC = Math.max(r, g, b), minC = Math.min(r, g, b);
         var sat = maxC === 0 ? 0 : (maxC - minC) / maxC;
         satSum += sat;
-
         if (x > start) {
           var prevIdx = (y * size + (x - 1)) * 4;
           edgeDiff += Math.abs(r - data[prevIdx]) + Math.abs(g - data[prevIdx + 1]) + Math.abs(b - data[prevIdx + 2]);
         }
-
         if (g > r * 1.07 && g > b * 1.12 && sat > 0.18) greenPx++;
         else if (r > 135 && g > 75 && b < 110 && sat > 0.24) warmPx++;
         else if (r > 175 && g > 165 && b > 135 && sat < 0.26) palePx++;
         else if (maxC < 55) darkPx++;
       }
     }
-
-    var avgSat = satSum / Math.max(1, total);
-    var avgEdge = edgeDiff / Math.max(1, total);
-    var greenShare = greenPx / total;
-    var warmShare = warmPx / total;
-    var paleShare = palePx / total;
-    var darkShare = darkPx / total;
-
+    var avgSat = satSum / Math.max(1, total), avgEdge = edgeDiff / Math.max(1, total);
+    var greenShare = greenPx / total, warmShare = warmPx / total, paleShare = palePx / total, darkShare = darkPx / total;
     var isEn = lang === 'en';
-    var resBox = document.getElementById('foodScanResult');
-    var nameEl = document.getElementById('foodScanName');
-    var chipEl = document.getElementById('foodScanKcalChip');
-    var detEl = document.getElementById('foodScanDetails');
-    var fallbackEl = document.getElementById('manualFoodFallback');
-    var applyBtn = document.getElementById('foodScanApplyBtn');
-
+    var resBox = document.getElementById('foodScanResult'), nameEl = document.getElementById('foodScanName'), chipEl = document.getElementById('foodScanKcalChip'), detEl = document.getElementById('foodScanDetails'), fallbackEl = document.getElementById('manualFoodFallback'), applyBtn = document.getElementById('foodScanApplyBtn');
     if (resBox) resBox.style.display = 'flex';
 
-    /* Reject blank, dark, monochrome, or non-food flat surfaces */
     if (avgEdge < 16 || darkShare > 0.72 || (avgSat < 0.08 && paleShare < 0.45)) {
       scannedFoodItem = null;
       if (nameEl) nameEl.textContent = isEn ? 'Food not recognized' : 'Еда не распознана';
       if (chipEl) chipEl.textContent = '—';
-      if (detEl) {
-        detEl.textContent = isEn
-          ? 'Could not reliably identify food on this photo. Enter the dish name and weight in grams below to calculate exact macros.'
-          : 'На этом снимке не удалось точно распознать еду. Введи название блюда и вес в граммах ниже — я рассчитаю точное КБЖУ.';
-      }
+      if (detEl) detEl.textContent = isEn ? 'Could not reliably identify food on this photo. Enter the dish name and weight in grams below to calculate exact macros.' : 'На этом снимке не удалось точно распознать еду. Введи название блюда и вес в граммах ниже — я рассчитаю точное КБЖУ.';
       if (fallbackEl) fallbackEl.style.display = 'block';
       if (applyBtn) applyBtn.style.display = 'none';
       triggerHaptic('warning');
@@ -3015,23 +2527,14 @@
     }
 
     var dish = { nameRu: 'Сбалансированная тарелка (~320 г)', nameEn: 'Balanced Plate (~320 g)', k: 440, p: 34, f: 14, c: 42 };
-    if (greenShare > 0.28 && warmShare < 0.22) {
-      dish = { nameRu: 'Овощной боул / салат с белком (~300 г)', nameEn: 'Veggie Bowl / Protein Salad (~300 g)', k: 270, p: 22, f: 11, c: 19 };
-    } else if (warmShare > 0.36 && greenShare < 0.12) {
-      dish = { nameRu: 'Мясо / птица с гарниром или выпечка (~340 г)', nameEn: 'Meat / Poultry & Carbs (~340 g)', k: 560, p: 36, f: 22, c: 52 };
-    } else if (paleShare > 0.42 && warmShare < 0.2) {
-      dish = { nameRu: 'Каша / творог / рис или яйца (~280 г)', nameEn: 'Porridge / Cottage Cheese / Rice (~280 g)', k: 340, p: 21, f: 9, c: 43 };
-    }
+    if (greenShare > 0.28 && warmShare < 0.22) dish = { nameRu: 'Овощной боул / салат с белком (~300 г)', nameEn: 'Veggie Bowl / Protein Salad (~300 g)', k: 270, p: 22, f: 11, c: 19 };
+    else if (warmShare > 0.36 && greenShare < 0.12) dish = { nameRu: 'Мясо / птица с гарниром или выпечка (~340 г)', nameEn: 'Meat / Poultry & Carbs (~340 g)', k: 560, p: 36, f: 22, c: 52 };
+    else if (paleShare > 0.42 && warmShare < 0.2) dish = { nameRu: 'Каша / творог / рис или яйца (~280 г)', nameEn: 'Porridge / Cottage Cheese / Rice (~280 g)', k: 340, p: 21, f: 9, c: 43 };
 
     scannedFoodItem = dish;
     if (nameEl) nameEl.textContent = isEn ? dish.nameEn : dish.nameRu;
     if (chipEl) chipEl.textContent = dish.k + (isEn ? ' kcal' : ' ккал');
-    if (detEl) {
-      detEl.textContent = (isEn ? 'Estimated macros: ' : 'Оценка состава: ') +
-        dish.p + (isEn ? 'g Protein • ' : ' г Белка • ') +
-        dish.f + (isEn ? 'g Fats • ' : ' г Жиров • ') +
-        dish.c + (isEn ? 'g Carbs. You can also adjust dish & grams below:' : ' г Углеводов. Если нужно точнее — укажи блюдо и граммы ниже:');
-    }
+    if (detEl) detEl.textContent = (isEn ? 'Estimated macros: ' : 'Оценка состава: ') + dish.p + (isEn ? 'g Protein • ' : ' г Белка • ') + dish.f + (isEn ? 'g Fats • ' : ' г Жиров • ') + dish.c + (isEn ? 'g Carbs. Adjust dish & grams below if needed:' : ' г Углеводов. Если нужно точнее — укажи блюдо и граммы ниже:');
     if (fallbackEl) fallbackEl.style.display = 'block';
     if (applyBtn) applyBtn.style.display = 'flex';
     triggerHaptic('success');
@@ -3041,52 +2544,22 @@
     var rawName = (document.getElementById('manualFoodName').value || '').trim();
     var grams = Math.max(10, Math.min(2500, Number(document.getElementById('manualFoodGrams').value) || 200));
     var isEn = lang === 'en';
-    if (!rawName) {
-      document.getElementById('manualFoodName').focus();
-      return;
-    }
-
+    if (!rawName) { document.getElementById('manualFoodName').focus(); return; }
     var norm = rawName.toLowerCase().replace(/ё/g, 'е');
     var matched = null;
     for (var i = 0; i < FOOD_DB_100G.length; i++) {
       var item = FOOD_DB_100G[i];
-      for (var j = 0; j < item.keys.length; j++) {
-        if (norm.indexOf(item.keys[j]) !== -1) {
-          matched = item;
-          break;
-        }
-      }
+      for (var j = 0; j < item.keys.length; j++) { if (norm.indexOf(item.keys[j]) !== -1) { matched = item; break; } }
       if (matched) break;
     }
-
     var base100 = matched || { k: 155, p: 11, f: 5.5, c: 15 };
     var mult = grams / 100;
-    var k = Math.round(base100.k * mult);
-    var p = Math.round(base100.p * mult);
-    var f = Math.round(base100.f * mult);
-    var c = Math.round(base100.c * mult);
-
-    scannedFoodItem = {
-      nameRu: rawName + ' (' + grams + ' г)',
-      nameEn: rawName + ' (' + grams + ' g)',
-      k: k, p: p, f: f, c: c
-    };
-
-    var nameEl = document.getElementById('foodScanName');
-    var chipEl = document.getElementById('foodScanKcalChip');
-    var detEl = document.getElementById('foodScanDetails');
-    var applyBtn = document.getElementById('foodScanApplyBtn');
-
-    if (nameEl) nameEl.textContent = isEn ? scannedFoodItem.nameEn : scannedFoodItem.nameRu;
-    if (chipEl) chipEl.textContent = k + (isEn ? ' kcal' : ' ккал');
-    if (detEl) {
-      detEl.textContent = (isEn ? 'Calculated for ' + grams + 'g: ' : 'Расчёт на ' + grams + ' г: ') +
-        p + (isEn ? 'g Protein • ' : ' г Белка • ') +
-        f + (isEn ? 'g Fats • ' : ' г Жиров • ') +
-        c + (isEn ? 'g Carbs.' : ' г Углеводов.');
-    }
-    if (applyBtn) applyBtn.style.display = 'flex';
-
+    var k = Math.round(base100.k * mult), p = Math.round(base100.p * mult), f = Math.round(base100.f * mult), c = Math.round(base100.c * mult);
+    scannedFoodItem = { nameRu: rawName + ' (' + grams + ' г)', nameEn: rawName + ' (' + grams + ' g)', k: k, p: p, f: f, c: c };
+    document.getElementById('foodScanName').textContent = isEn ? scannedFoodItem.nameEn : scannedFoodItem.nameRu;
+    document.getElementById('foodScanKcalChip').textContent = k + (isEn ? ' kcal' : ' ккал');
+    document.getElementById('foodScanDetails').textContent = (isEn ? 'Calculated for ' + grams + 'g: ' : 'Расчёт на ' + grams + ' г: ') + p + (isEn ? 'g Protein • ' : ' г Белка • ') + f + (isEn ? 'g Fats • ' : ' г Жиров • ') + c + (isEn ? 'g Carbs.' : ' г Углеводов.');
+    document.getElementById('foodScanApplyBtn').style.display = 'flex';
     addMacroPreset(k, p, f, c);
   }
 
@@ -3094,131 +2567,32 @@
     if (!scannedFoodItem) return;
     addMacroPreset(scannedFoodItem.k, scannedFoodItem.p, scannedFoodItem.f, scannedFoodItem.c);
     var btn = document.getElementById('foodScanApplyBtn');
-    if (btn) {
-      var old = btn.textContent;
-      btn.textContent = lang === 'en' ? 'Added to diary ✓' : 'Добавлено в дневник ✓';
-      setTimeout(function() { btn.textContent = old; }, 1600);
-    }
+    if (btn) { var old = btn.textContent; btn.textContent = lang === 'en' ? 'Added to diary ✓' : 'Добавлено в дневник ✓'; setTimeout(function() { btn.textContent = old; }, 1600); }
   }
 
   function renderNutritionKnowledge() {
     var isEn = lang === 'en';
     renderAccordions('nutritionKnowledgeContainer', [
       {
-        open: true,
-        icon: ICONS.food,
-        title: isEn ? 'What to Eat on a Cut (Facial Definition)' : 'Что есть на похудении для рельефа лица',
-        chip: isEn ? 'Base' : 'База',
-        chipCls: 'high',
-        text: isEn
-          ? 'To drop body fat to 10–13% without losing muscle or collagen density, build meals around high-volume, high-protein, potassium-rich foods:'
-          : 'Чтобы снизить процент жира до 10–13% без потери мышц и упругости кожи, строй рацион вокруг объёмных белковых и богатых калием продуктов:',
-        bullets: isEn ? [
-          'Lean proteins (2.0 g/kg): chicken/turkey breast, egg whites, white fish, 5% cottage cheese, Greek yogurt.',
-          'Slow carbs: buckwheat, oats, brown/basmati rice, baked potatoes (high satiety + high potassium).',
-          'Healthy fats (0.8–0.9 g/kg): whole egg yolks, avocado, olive oil, walnuts, wild fatty fish.',
-          'Fiber & drainage greens: cucumbers, spinach, broccoli, celery, zucchini — add volume for almost zero calories.'
-        ] : [
-          'Постный белок (2.0 г/кг): грудка курицы и индейки, яичные белки, белая рыба, творог 5%, греческий йогурт.',
-          'Медленные углеводы: гречка, овсянка, бурый/басмати рис, запечённый картофель (максимум сытости и калия).',
-          'Полезные жиры (0.8–0.9 г/кг): яичные желтки, авокадо, оливковое масло, грецкий орех, жирная рыба.',
-          'Клетчатка и дренаж: огурцы, шпинат, брокколи, сельдерей, кабачки — дают объём желудку почти без калорий.'
-        ]
+        open: true, icon: ICONS.food, title: isEn ? 'What to Eat on a Cut (Facial Definition)' : 'Что есть на похудении для рельефа лица', chip: isEn ? 'Base' : 'База', chipCls: 'high',
+        text: isEn ? 'Build meals around high-volume, high-protein, potassium-rich foods to drop body fat to 10–13%:' : 'Чтобы снизить процент жира до 10–13% без потери мышц и упругости кожи, строй рацион вокруг объёмных белковых и богатых калием продуктов:',
+        bullets: isEn ? ['Lean proteins (2.0 g/kg): chicken/turkey breast, egg whites, white fish, 5% cottage cheese.', 'Slow carbs: buckwheat, oats, basmati rice, baked potatoes.', 'Healthy fats (0.85 g/kg): egg yolks, avocado, olive oil, walnuts.', 'Drainage greens: cucumbers, spinach, broccoli, celery.'] : ['Постный белок (2.0 г/кг): грудка курицы и индейки, яичные белки, белая рыба, творог 5%, греческий йогурт.', 'Медленные углеводы: гречка, овсянка, бурый/басмати рис, запечённый картофель.', 'Полезные жиры (0.8–0.9 г/кг): яичные желтки, авокадо, оливковое масло, грецкий орех.', 'Клетчатка и дренаж: огурцы, шпинат, брокколи, сельдерей.']
       },
       {
-        open: false,
-        icon: ICONS.adjust,
-        title: isEn ? 'Daily Limits & Risks of Each Food Group' : 'Нормы употребления и риски продуктов',
-        chip: isEn ? 'Limits' : 'Нормы',
-        chipCls: '',
-        text: isEn
-          ? 'Even healthy foods can stall fat loss or trigger facial water retention if daily thresholds are exceeded:'
-          : 'Даже полезные продукты способны остановить сушку или вызвать утренний отёк лица при превышении дневных норм:',
-        bullets: isEn ? [
-          'Salt (Sodium): limit to 1.8–2.3 g sodium/day (~5 g table salt). Excess sodium traps water in cheeks and eyelids; balance with 4000 mg potassium.',
-          'Added sugar & liquid calories: keep under 25 g/day. Sweet drinks and pastries spike insulin and IGF-1, triggering acne and fat storage.',
-          'Nuts, oils & cheese: strictly 20–30 g nuts or 1–2 tbsp oil/day — easy to accidentally add +400 hidden kcal.',
-          'Fructose / sweet fruits: 200–300 g/day (berries, green apples, kiwi). Excess fructose loads liver glycogen.',
-          'Caffeine: max 200–300 mg before 14:00 — late coffee raises evening cortisol and ruins deep recovery sleep.'
-        ] : [
-          'Соль (натрий): не более 5 г поваренной соли (2 г натрия) в сутки. Избыток задерживает воду в щеках и веках; уравновешивай 4000 мг калия.',
-          'Сахар и жидкие калории: до 25 г/сутки. Сладкие напитки и выпечка дают скачок инсулина и ИФР-1 — прямой путь к акне и отёкам.',
-          'Орехи, масла и сыры: строго 20–30 г орехов или 1–2 ст. ложки масла в день — легко незаметно перебрать +400 ккал.',
-          'Фрукты: 200–300 г/день (ягоды, зелёное яблоко, киви). Избыток фруктозы тормозит жиросжигание.',
-          'Кофеин: до 200–300 мг строго до 14:00 — поздний кофе повышает вечерний кортизол и ухудшает глубокий сон.'
-        ]
+        open: false, icon: ICONS.adjust, title: isEn ? 'Daily Limits & Risks of Each Food Group' : 'Нормы употребления и риски продуктов', chip: isEn ? 'Limits' : 'Нормы', chipCls: '',
+        text: isEn ? 'Exceeding daily thresholds triggers facial water retention and insulin spikes:' : 'Превышение дневных норм вызывает утренний отёк лица и остановку сушки:',
+        bullets: isEn ? ['Salt (Sodium): max 5 g table salt/day; balance with 4000 mg potassium.', 'Added sugar: under 25 g/day to avoid IGF-1 acne spikes.', 'Nuts & oils: strictly 20–30 g nuts or 1–2 tbsp oil/day.', 'Caffeine: max 250 mg before 14:00 to protect deep sleep.'] : ['Соль (натрий): до 5 г поваренной соли в сутки; уравновешивай 4000 мг калия.', 'Сахар: до 25 г/сутки, чтобы не провоцировать скачки инсулина и акне.', 'Орехи и масла: строго 20–30 г орехов или 1–2 ст. ложки масла в день.', 'Кофеин: до 250 мг строго до 14:00, чтобы не повышать вечерний кортизол.']
       },
       {
-        open: false,
-        icon: ICONS.pill,
-        title: isEn ? 'Obesity Stages (Class I–III) & Safe Protocol' : 'Помощь при степенях ожирения (I–III ст.)',
-        chip: isEn ? 'Health' : 'Здоровье',
-        chipCls: 'focus',
-        text: isEn
-          ? 'Higher body mass requires protecting joints, cardiovascular load, and preventing loose skin during weight loss:'
-          : 'При повышенном ИМТ критически важно снижать вес плавно, защищая суставы, сердце и предотвращая обвисание кожи:',
-        bullets: isEn ? [
-          'Overweight (BMI 25–29.9): −450…500 kcal deficit, 8,000–10,000 daily steps, 3 full-body strength sessions/week.',
-          'Obesity Class I (BMI 30–34.9): −500…550 kcal deficit, replace running/jumping with brisk walking, swimming, or cycling to protect knees.',
-          'Obesity Class II (BMI 35–39.9): target loss of 0.5–0.8% body weight/week, high protein (1.8–2.0 g per kg of target weight) to preserve skin elasticity.',
-          'Obesity Class III (BMI 40+): consult an endocrinologist (check glucose, insulin, TSH, lipid panel) before starting strict deficits.'
-        ] : [
-          'Избыточный вес (ИМТ 25–29.9): дефицит −450…500 ккал, 8 000–10 000 шагов ежедневно и 3 силовые тренировки в неделю.',
-          'Ожирение I степени (ИМТ 30–34.9): дефицит −500…550 ккал; замени бег и прыжки на быструю ходьбу, плавание или велотренажёр для защиты коленей.',
-          'Ожирение II степени (ИМТ 35–39.9): темп снижения 0.5–0.8% веса в неделю, высокий белок (1.8–2.0 г на кг целевого веса) для сохранения тургора кожи.',
-          'Ожирение III степени (ИМТ 40+): обязательна консультация эндокринолога (анализы на глюкозу, инсулин, ТТГ и липидный профиль) перед началом диеты.'
-        ]
-      },
-      {
-        open: false,
-        icon: ICONS.habit,
-        title: isEn ? 'Core Rules & Facts of Fat Loss' : 'Базовые правила и научные факты похудения',
-        chip: isEn ? 'Facts' : 'Факты',
-        chipCls: '',
-        text: isEn
-          ? 'Evidence-based physiological principles that prevent plateaus and rebound weight gain:'
-          : 'Физиологические законы, которые избавляют от плато и срывов:',
-        bullets: isEn ? [
-          'Energy balance law: fat loss occurs only under a sustained calorie deficit; meal timing does not override total daily kcal.',
-          'No spot reduction: you cannot burn cheek fat with face exercises alone — facial fat leaves uniformly as total body fat drops.',
-          'NEAT power: daily non-exercise walking burns more cumulative calories per week than 3 short gym workouts.',
-          'Sleep & leptin: sleeping under 6 hours drops leptin (satiety) and spikes ghrelin (hunger) by up to 25% the next day.'
-        ] : [
-          'Закон энергетического баланса: жир уходит только при устойчивом дефиците калорий; время приёма пищи вторично относительно суточной суммы ккал.',
-          'Локального жиросжигания не существует: упражнения для лица не сжигают жир на щеках — лицо худеет вместе с общим процентом жира в теле.',
-          'Сила бытовой активности (NEAT): ежедневные 10 000 шагов сжигают за неделю больше калорий, чем 3 тренировки в зале.',
-          'Сон и гормоны голода: сон менее 6 часов снижает лептин (сытость) и повышает грелин (голод) на 25% на следующий день.'
-        ]
+        open: false, icon: ICONS.pill, title: isEn ? 'Obesity Stages (Class I–III) & Safe Protocol' : 'Помощь при степенях ожирения (I–III ст.)', chip: isEn ? 'Health' : 'Здоровье', chipCls: 'focus',
+        text: isEn ? 'Higher BMI requires joint protection and steady weight loss:' : 'При повышенном ИМТ важно снижать вес плавно, защищая суставы и тургор кожи:',
+        bullets: isEn ? ['Overweight (BMI 25–29.9): −500 kcal deficit + 8,000–10,000 daily steps.', 'Obesity Class I (BMI 30–34.9): replace running with brisk walking, swimming, or cycling.', 'Obesity Class II (BMI 35–39.9): 0.5–0.8% weight loss/week + 1.8 g protein per kg target weight.', 'Obesity Class III (BMI 40+): endocrinologist checkup (glucose, insulin, TSH, lipids).'] : ['Избыточный вес (ИМТ 25–29.9): дефицит −500 ккал + 8 000–10 000 шагов ежедневно.', 'Ожирение I ст. (ИМТ 30–34.9): замени бег и прыжки на быструю ходьбу, плавание или велосипед.', 'Ожирение II ст. (ИМТ 35–39.9): темп 0.5–0.8% веса в неделю + 1.8 г белка на кг целевого веса.', 'Ожирение III ст. (ИМТ 40+): консультация эндокринолога (глюкоза, инсулин, ТТГ, липидограмма).']
       }
     ]);
   }
-  /* WATER, HOURLY BARS, UNDO & ANATOMICAL STOMACH */
-  var waterState = {
-    weight: 72,
-    height: 178,
-    age: 21,
-    bloat: 'mid',
-    dailyTarget: 2650,
-    dailyConsumed: 1250,
-    historyLog: [250],
-    hourlyBuckets: [350, 300, 350, 250, 0, 0, 0],
-    stomachVolume: 350,
-    visualVolume: 350,
-    stomachCapacity: 1000,
-    absorbRatePerHour: 620,
-    lastTickTime: Date.now(),
-    tiltX: 0,
-    targetTiltX: 0,
-    sloshVel: 0,
-    wavePhase: 0,
-    pourAlpha: 0,
-    pourProgress: 0,
-    sensorAttached: false,
-    remindersEnabled: false,
-    reminderTimer: null,
-    waveLoopId: null
-  };
 
+  /* WATER, HOURLY BARS, UNDO & ANATOMICAL STOMACH */
+  var waterState = { weight: 72, height: 178, age: 21, bloat: 'mid', dailyTarget: 2650, dailyConsumed: 1250, historyLog: [250], hourlyBuckets: [350, 300, 350, 250, 0, 0, 0], stomachVolume: 350, visualVolume: 350, stomachCapacity: 1000, absorbRatePerHour: 620, lastTickTime: Date.now(), tiltX: 0, targetTiltX: 0, sloshVel: 0, wavePhase: 0, pourAlpha: 0, pourProgress: 0, sensorAttached: false, remindersEnabled: false, reminderTimer: null, waveLoopId: null };
   try {
     var savedWater = JSON.parse(localStorage.getItem('ck_water_v4') || '{}');
     if (savedWater.weight) waterState.weight = savedWater.weight;
@@ -3227,44 +2601,19 @@
     if (savedWater.bloat) waterState.bloat = savedWater.bloat;
     if (typeof savedWater.dailyConsumed === 'number') waterState.dailyConsumed = savedWater.dailyConsumed;
     if (Array.isArray(savedWater.historyLog)) waterState.historyLog = savedWater.historyLog;
-    if (Array.isArray(savedWater.hourlyBuckets) && savedWater.hourlyBuckets.length === 7) {
-      waterState.hourlyBuckets = savedWater.hourlyBuckets;
-    }
+    if (Array.isArray(savedWater.hourlyBuckets) && savedWater.hourlyBuckets.length === 7) waterState.hourlyBuckets = savedWater.hourlyBuckets;
     if (typeof savedWater.stomachVolume === 'number') {
       var elapsedHours = Math.max(0, (Date.now() - (savedWater.lastTickTime || Date.now())) / 3600000);
-      var absorbed = elapsedHours * (savedWater.absorbRatePerHour || 620);
-      waterState.stomachVolume = Math.max(0, savedWater.stomachVolume - absorbed);
+      waterState.stomachVolume = Math.max(0, savedWater.stomachVolume - elapsedHours * (savedWater.absorbRatePerHour || 620));
       waterState.visualVolume = waterState.stomachVolume;
     }
   } catch (e) {}
 
   function saveWaterState() {
-    try {
-      localStorage.setItem('ck_water_v4', JSON.stringify({
-        weight: waterState.weight,
-        height: waterState.height,
-        age: waterState.age,
-        bloat: waterState.bloat,
-        dailyConsumed: waterState.dailyConsumed,
-        historyLog: waterState.historyLog,
-        hourlyBuckets: waterState.hourlyBuckets,
-        stomachVolume: waterState.stomachVolume,
-        absorbRatePerHour: waterState.absorbRatePerHour,
-        lastTickTime: Date.now()
-      }));
-    } catch (e) {}
+    try { localStorage.setItem('ck_water_v4', JSON.stringify({ weight: waterState.weight, height: waterState.height, age: waterState.age, bloat: waterState.bloat, dailyConsumed: waterState.dailyConsumed, historyLog: waterState.historyLog, hourlyBuckets: waterState.hourlyBuckets, stomachVolume: waterState.stomachVolume, absorbRatePerHour: waterState.absorbRatePerHour, lastTickTime: Date.now() })); } catch (e) {}
   }
 
-  function getActiveWaterBucketIdx() {
-    var hr = new Date().getHours();
-    if (hr < 10) return 0;
-    if (hr < 12) return 1;
-    if (hr < 14) return 2;
-    if (hr < 16) return 3;
-    if (hr < 18) return 4;
-    if (hr < 20) return 5;
-    return 6;
-  }
+  function getActiveWaterBucketIdx() { var hr = new Date().getHours(); if (hr < 10) return 0; if (hr < 12) return 1; if (hr < 14) return 2; if (hr < 16) return 3; if (hr < 18) return 4; if (hr < 20) return 5; return 6; }
 
   function renderWaterBarsChart() {
     var chart = document.getElementById('waterBarsChart');
@@ -3272,148 +2621,78 @@
     var labels = ['09:00', '11:00', '13:00', '15:00', '17:00', '19:00', '21:00'];
     var maxBucket = Math.max(500, Math.round(waterState.dailyTarget / 4.5));
     chart.innerHTML = '';
-
     waterState.hourlyBuckets.forEach(function(val, idx) {
       var pct = Math.min(100, Math.round((val / maxBucket) * 100));
-      var col = document.createElement('div');
-      col.className = 'w-bar-col';
-      col.innerHTML =
-        '<div class="w-bar-track">' +
-          '<div class="w-bar-fill" style="height:' + pct + '%;"></div>' +
-        '</div>' +
-        '<div class="w-bar-lbl">' + labels[idx] + '</div>';
+      var col = document.createElement('div'); col.className = 'w-bar-col';
+      col.innerHTML = '<div class="w-bar-track"><div class="w-bar-fill" style="height:' + pct + '%;"></div></div><div class="w-bar-lbl">' + labels[idx] + '</div>';
       chart.appendChild(col);
     });
   }
 
-  function setBloatMode(btn, mode) {
-    waterState.bloat = mode;
-    playUiSound('switch');
-    triggerHaptic('light');
-    btn.parentElement.querySelectorAll('.seg-btn').forEach(function(b) { b.classList.remove('active'); });
-    btn.classList.add('active');
-    recalcWaterTarget();
-  }
+  function setBloatMode(btn, mode) { waterState.bloat = mode; playUiSound('switch'); triggerHaptic('light'); btn.parentElement.querySelectorAll('.seg-btn').forEach(function(b) { b.classList.remove('active'); }); btn.classList.add('active'); recalcWaterTarget(); }
 
   function recalcWaterTarget() {
     var base = waterState.weight * 33 + (waterState.height - 170) * 4 - Math.max(0, waterState.age - 30) * 5;
     var bloatBonus = waterState.bloat === 'high' ? 350 : (waterState.bloat === 'mid' ? 180 : 0);
     waterState.dailyTarget = Math.round(Math.max(1600, Math.min(4500, base + bloatBonus)) / 50) * 50;
     waterState.absorbRatePerHour = Math.round(540 + (waterState.weight - 60) * 4.5 + (waterState.bloat === 'high' ? 80 : 0));
-
-    updateWaterUiLabels();
-    renderWaterBarsChart();
-    saveWaterState();
+    updateWaterUiLabels(); renderWaterBarsChart(); saveWaterState();
   }
 
   function updateWaterUiLabels() {
-    var isEn = lang === 'en';
-    var mlUnit = isEn ? ' ml' : ' мл';
-    var rateUnit = isEn ? 'Absorption: ~' : 'Всасывание: ~';
-    var perH = isEn ? ' ml/h' : ' мл/ч';
-
-    var curEl = document.getElementById('stomachCurrentMl');
-    var absEl = document.getElementById('stomachAbsorbRate');
-    var dayEl = document.getElementById('waterDailyStat');
-    var pctEl = document.getElementById('waterPctHeaderBadge');
-    var remEl = document.getElementById('waterRemainingLbl');
-    var undoLbl = document.getElementById('waterUndoLabel');
-
+    var isEn = lang === 'en', mlUnit = isEn ? ' ml' : ' мл', rateUnit = isEn ? 'Absorption: ~' : 'Всасывание: ~', perH = isEn ? ' ml/h' : ' мл/ч';
     var pct = Math.min(100, Math.round((waterState.dailyConsumed / Math.max(1, waterState.dailyTarget)) * 100));
     var rem = Math.max(0, waterState.dailyTarget - waterState.dailyConsumed);
     var lastAmt = waterState.historyLog.length > 0 ? waterState.historyLog[waterState.historyLog.length - 1] : 250;
-
+    var curEl = document.getElementById('stomachCurrentMl'), absEl = document.getElementById('stomachAbsorbRate'), dayEl = document.getElementById('waterDailyStat'), pctEl = document.getElementById('waterPctHeaderBadge'), remEl = document.getElementById('waterRemainingLbl'), undoLbl = document.getElementById('waterUndoLabel');
     if (curEl) curEl.textContent = Math.round(waterState.stomachVolume) + mlUnit;
     if (absEl) absEl.textContent = rateUnit + waterState.absorbRatePerHour + perH;
     if (dayEl) dayEl.textContent = Math.round(waterState.dailyConsumed) + ' / ' + waterState.dailyTarget + mlUnit;
     if (pctEl) pctEl.textContent = pct + '%';
     if (remEl) remEl.textContent = (isEn ? 'Remaining: ' : 'Осталось: ') + rem + mlUnit;
-    if (undoLbl) {
-      undoLbl.textContent = isEn
-        ? 'Remove last entry (−' + lastAmt + ' ml)'
-        : 'Убрать последнюю порцию (−' + lastAmt + ' мл)';
-    }
+    if (undoLbl) undoLbl.textContent = isEn ? 'Remove last entry (−' + lastAmt + ' ml)' : 'Убрать последнюю порцию (−' + lastAmt + ' мл)';
   }
 
   function drinkWater(ml) {
-    playUiSound('action');
-    triggerHaptic('medium');
+    playUiSound('action'); triggerHaptic('medium');
     waterState.dailyConsumed += ml;
     waterState.historyLog.push(ml);
     if (waterState.historyLog.length > 30) waterState.historyLog.shift();
-
     var bIdx = getActiveWaterBucketIdx();
     waterState.hourlyBuckets[bIdx] = (waterState.hourlyBuckets[bIdx] || 0) + ml;
-
     waterState.stomachVolume = Math.min(waterState.stomachCapacity, waterState.stomachVolume + ml);
-    waterState.pourAlpha = 1.0;
-    waterState.pourProgress = 0;
+    waterState.pourAlpha = 1.0; waterState.pourProgress = 0;
     waterState.sloshVel += (Math.random() > 0.5 ? 1 : -1) * 0.22;
-    updateWaterUiLabels();
-    renderWaterBarsChart();
-    saveWaterState();
-    startStomachWaveLoop();
+    updateWaterUiLabels(); renderWaterBarsChart(); saveWaterState(); startStomachWaveLoop();
   }
 
   function undoLastWater() {
     var removeMl = waterState.historyLog.length > 0 ? waterState.historyLog.pop() : 250;
     if (waterState.dailyConsumed <= 0 && waterState.stomachVolume <= 0) return;
-
-    playUiSound('undo');
-    triggerHaptic('light');
-
+    playUiSound('undo'); triggerHaptic('light');
     waterState.dailyConsumed = Math.max(0, waterState.dailyConsumed - removeMl);
     waterState.stomachVolume = Math.max(0, waterState.stomachVolume - removeMl);
-
     var bIdx = getActiveWaterBucketIdx();
-    if (waterState.hourlyBuckets[bIdx] >= removeMl) {
-      waterState.hourlyBuckets[bIdx] -= removeMl;
-    } else {
-      for (var i = 6; i >= 0; i--) {
-        if (waterState.hourlyBuckets[i] > 0) {
-          waterState.hourlyBuckets[i] = Math.max(0, waterState.hourlyBuckets[i] - removeMl);
-          break;
-        }
-      }
-    }
-
-    updateWaterUiLabels();
-    renderWaterBarsChart();
-    saveWaterState();
-    startStomachWaveLoop();
+    if (waterState.hourlyBuckets[bIdx] >= removeMl) waterState.hourlyBuckets[bIdx] -= removeMl;
+    else { for (var i = 6; i >= 0; i--) { if (waterState.hourlyBuckets[i] > 0) { waterState.hourlyBuckets[i] = Math.max(0, waterState.hourlyBuckets[i] - removeMl); break; } } }
+    updateWaterUiLabels(); renderWaterBarsChart(); saveWaterState(); startStomachWaveLoop();
   }
 
   function enableTiltSensorAuto() {
     if (waterState.sensorAttached) return;
     if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
       var unlockIosMotion = function() {
-        DeviceOrientationEvent.requestPermission().then(function(state) {
-          if (state === 'granted') {
-            window.addEventListener('deviceorientation', handleDeviceTilt, true);
-            waterState.sensorAttached = true;
-          }
-        }).catch(function() {});
+        DeviceOrientationEvent.requestPermission().then(function(state) { if (state === 'granted') { window.addEventListener('deviceorientation', handleDeviceTilt, true); waterState.sensorAttached = true; } }).catch(function() {});
         window.removeEventListener('touchstart', unlockIosMotion);
       };
       window.addEventListener('touchstart', unlockIosMotion, { once: true });
-    } else {
-      window.addEventListener('deviceorientation', handleDeviceTilt, true);
-      waterState.sensorAttached = true;
-    }
+    } else { window.addEventListener('deviceorientation', handleDeviceTilt, true); waterState.sensorAttached = true; }
   }
-
-  function handleDeviceTilt(e) {
-    if (typeof e.gamma === 'number') {
-      var clamped = Math.max(-45, Math.min(45, e.gamma));
-      waterState.targetTiltX = (clamped / 45) * 0.65;
-    }
-  }
+  function handleDeviceTilt(e) { if (typeof e.gamma === 'number') waterState.targetTiltX = (Math.max(-45, Math.min(45, e.gamma)) / 45) * 0.65; }
 
   function traceAnatomicalStomach(ctx, w, h, inset) {
-    var s = inset || 0;
-    ctx.beginPath();
-    ctx.moveTo(w * 0.30 + s * 0.7, h * 0.09 + s);
-    ctx.lineTo(w * 0.38 - s * 0.5, h * 0.09 + s);
+    var s = inset || 0; ctx.beginPath();
+    ctx.moveTo(w * 0.30 + s * 0.7, h * 0.09 + s); ctx.lineTo(w * 0.38 - s * 0.5, h * 0.09 + s);
     ctx.bezierCurveTo(w * 0.38 - s * 0.5, h * 0.19, w * 0.43 - s * 0.5, h * 0.23, w * 0.49 - s * 0.4, h * 0.23 + s * 0.5);
     ctx.bezierCurveTo(w * 0.56, h * 0.10 + s, w * 0.90 - s, h * 0.11 + s, w * 0.92 - s, h * 0.46);
     ctx.bezierCurveTo(w * 0.94 - s, h * 0.78 - s, w * 0.64, h * 0.89 - s, w * 0.40, h * 0.83 - s);
@@ -3431,167 +2710,59 @@
   function startStomachWaveLoop() {
     if (waterState.waveLoopId) return;
     var lastFrame = performance.now();
-
     function drawFrame(now) {
-      if (currentTab !== 'water') {
-        waterState.waveLoopId = null;
-        return;
-      }
-
-      var dt = Math.min(0.1, (now - lastFrame) / 1000);
-      lastFrame = now;
-
+      if (currentTab !== 'water') { waterState.waveLoopId = null; return; }
+      var dt = Math.min(0.1, (now - lastFrame) / 1000); lastFrame = now;
       if (waterState.stomachVolume > 0) {
-        var absorbedNow = (waterState.absorbRatePerHour / 3600) * dt;
-        waterState.stomachVolume = Math.max(0, waterState.stomachVolume - absorbedNow);
-        if (Math.floor(now / 1000) !== Math.floor((now - dt * 1000) / 1000)) {
-          updateWaterUiLabels();
-        }
+        waterState.stomachVolume = Math.max(0, waterState.stomachVolume - (waterState.absorbRatePerHour / 3600) * dt);
+        if (Math.floor(now / 1000) !== Math.floor((now - dt * 1000) / 1000)) updateWaterUiLabels();
       }
-
       waterState.visualVolume += (waterState.stomachVolume - waterState.visualVolume) * Math.min(1, dt * 6.5);
-
-      if (waterState.pourAlpha > 0) {
-        waterState.pourProgress = Math.min(1, waterState.pourProgress + dt * 3.2);
-        waterState.pourAlpha = Math.max(0, waterState.pourAlpha - dt * 1.15);
-      }
-
-      var tiltDiff = waterState.targetTiltX - waterState.tiltX;
-      waterState.sloshVel += tiltDiff * 7.8 * dt;
-      waterState.sloshVel *= 0.91;
+      if (waterState.pourAlpha > 0) { waterState.pourProgress = Math.min(1, waterState.pourProgress + dt * 3.2); waterState.pourAlpha = Math.max(0, waterState.pourAlpha - dt * 1.15); }
+      waterState.sloshVel = (waterState.sloshVel + (waterState.targetTiltX - waterState.tiltX) * 7.8 * dt) * 0.91;
       waterState.tiltX += waterState.sloshVel * dt * 8.2;
       waterState.wavePhase += dt * (2.6 + Math.abs(waterState.sloshVel) * 15);
-
       var canvas = document.getElementById('stomachCanvas');
       if (canvas) {
-        var ctx = canvas.getContext('2d');
-        var w = canvas.width;
-        var h = canvas.height;
+        var ctx = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
         ctx.clearRect(0, 0, w, h);
-
-        traceAnatomicalStomach(ctx, w, h, 0);
-        ctx.fillStyle = '#0e0e10';
-        ctx.fill();
-
-        ctx.save();
-        traceAnatomicalStomach(ctx, w, h, 12);
-        ctx.clip();
-
+        traceAnatomicalStomach(ctx, w, h, 0); ctx.fillStyle = '#0e0e10'; ctx.fill();
+        ctx.save(); traceAnatomicalStomach(ctx, w, h, 12); ctx.clip();
         var fillRatio = Math.max(0, Math.min(1, waterState.visualVolume / waterState.stomachCapacity));
         var baseLevelY = h * 0.84 - fillRatio * (h * 0.68);
-
-        if (waterState.pourAlpha > 0.01) {
-          var streamEndY = Math.max(h * 0.24, baseLevelY + 12);
-          var curStreamY = h * 0.09 + (streamEndY - h * 0.09) * waterState.pourProgress;
-          ctx.save();
-          ctx.strokeStyle = 'rgba(255, 255, 255, ' + (waterState.pourAlpha * 0.78).toFixed(2) + ')';
-          ctx.lineWidth = 8 * waterState.pourAlpha + 2;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(w * 0.34, h * 0.09);
-          ctx.quadraticCurveTo(w * 0.37, h * 0.23, w * 0.56, curStreamY);
-          ctx.stroke();
-          ctx.restore();
-        }
-
         if (fillRatio > 0.005) {
-          ctx.beginPath();
-          ctx.moveTo(0, h);
-          for (var x = 0; x <= w; x += 8) {
-            var normX = (x - w / 2) / (w / 2);
-            var tiltOffset = -normX * waterState.tiltX * 115;
-            var waveY = Math.sin(x * 0.022 - waterState.wavePhase * 0.85) * (7 + Math.abs(waterState.sloshVel) * 28);
-            ctx.lineTo(x, baseLevelY + tiltOffset + waveY);
-          }
-          ctx.lineTo(w, h);
-          ctx.closePath();
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.24)';
-          ctx.fill();
-
           var liqGrad = ctx.createLinearGradient(0, baseLevelY - 20, 0, h);
-          liqGrad.addColorStop(0, 'rgba(255, 255, 255, 0.84)');
-          liqGrad.addColorStop(1, 'rgba(255, 255, 255, 0.40)');
-
-          ctx.beginPath();
-          ctx.moveTo(0, h);
+          liqGrad.addColorStop(0, 'rgba(255, 255, 255, 0.84)'); liqGrad.addColorStop(1, 'rgba(255, 255, 255, 0.40)');
+          ctx.beginPath(); ctx.moveTo(0, h);
           for (var x2 = 0; x2 <= w; x2 += 8) {
             var normX2 = (x2 - w / 2) / (w / 2);
-            var tiltOffset2 = -normX2 * waterState.tiltX * 130;
-            var waveY2 = Math.sin(x2 * 0.026 + waterState.wavePhase) * (9 + Math.abs(waterState.sloshVel) * 36);
-            ctx.lineTo(x2, baseLevelY + tiltOffset2 + waveY2);
+            ctx.lineTo(x2, baseLevelY - normX2 * waterState.tiltX * 130 + Math.sin(x2 * 0.026 + waterState.wavePhase) * (9 + Math.abs(waterState.sloshVel) * 36));
           }
-          ctx.lineTo(w, h);
-          ctx.closePath();
-          ctx.fillStyle = liqGrad;
-          ctx.fill();
+          ctx.lineTo(w, h); ctx.closePath(); ctx.fillStyle = liqGrad; ctx.fill();
         }
         ctx.restore();
-
-        traceAnatomicalStomach(ctx, w, h, 0);
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 6.5;
-        ctx.lineJoin = 'round';
-        ctx.lineCap = 'round';
-        ctx.stroke();
-
-        traceAnatomicalStomach(ctx, w, h, 9);
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
+        traceAnatomicalStomach(ctx, w, h, 0); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 6.5; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
       }
-
       waterState.waveLoopId = requestAnimationFrame(drawFrame);
     }
     waterState.waveLoopId = requestAnimationFrame(drawFrame);
   }
 
   function toggleWaterReminders(enabled) {
-    waterState.remindersEnabled = enabled;
-    playUiSound('switch');
-    triggerHaptic('light');
-    if (waterState.reminderTimer) {
-      clearInterval(waterState.reminderTimer);
-      waterState.reminderTimer = null;
-    }
-    if (enabled && 'Notification' in window && Notification.permission === 'default') {
-      Notification.requestPermission().catch(function() {});
-    }
+    waterState.remindersEnabled = enabled; playUiSound('switch'); triggerHaptic('light');
+    if (enabled && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(function() {});
   }
 
-  /* PEDOMETER WIDGET & ACCELEROMETER STEP DETECTOR */
-  var stepState = {
-    steps: 0,
-    goal: 10000,
-    active: false,
-    lastStepTs: 0,
-    lastMag: 9.8
-  };
-
-  try {
-    var savedSteps = JSON.parse(localStorage.getItem('ck_steps_v1') || '{}');
-    if (typeof savedSteps.steps === 'number') stepState.steps = savedSteps.steps;
-  } catch (e) {}
-
-  function saveStepsState() {
-    try { localStorage.setItem('ck_steps_v1', JSON.stringify({ steps: stepState.steps })); } catch (e) {}
-  }
-
+  /* PEDOMETER WIDGET */
+  var stepState = { steps: 0, goal: 10000, active: false, lastStepTs: 0, lastMag: 9.8 };
+  try { var savedSteps = JSON.parse(localStorage.getItem('ck_steps_v1') || '{}'); if (typeof savedSteps.steps === 'number') stepState.steps = savedSteps.steps; } catch (e) {}
+  function saveStepsState() { try { localStorage.setItem('ck_steps_v1', JSON.stringify({ steps: stepState.steps })); } catch (e) {} }
   function updateStepsUi() {
-    var isEn = lang === 'en';
-    var pct = Math.min(100, Math.round((stepState.steps / stepState.goal) * 100));
+    var isEn = lang === 'en', pct = Math.min(100, Math.round((stepState.steps / stepState.goal) * 100));
     var km = ((stepState.steps * (waterState.height * 0.415 / 100)) / 1000).toFixed(2);
     var kcal = Math.round(stepState.steps * 0.042 * (waterState.weight / 70));
     var mins = Math.round(stepState.steps / 100);
-
-    var cntEl = document.getElementById('stepsCountVal');
-    var metaEl = document.getElementById('stepsGoalMeta');
-    var fillEl = document.getElementById('stepsProgressFill');
-    var kmEl = document.getElementById('stepsKmVal');
-    var kcEl = document.getElementById('stepsKcalVal');
-    var mnEl = document.getElementById('stepsMinVal');
-    var btnTxt = document.getElementById('stepsBtnText');
-    var chipEl = document.getElementById('stepsSensorChip');
-
+    var cntEl = document.getElementById('stepsCountVal'), metaEl = document.getElementById('stepsGoalMeta'), fillEl = document.getElementById('stepsProgressFill'), kmEl = document.getElementById('stepsKmVal'), kcEl = document.getElementById('stepsKcalVal'), mnEl = document.getElementById('stepsMinVal'), btnTxt = document.getElementById('stepsBtnText'), chipEl = document.getElementById('stepsSensorChip');
     if (cntEl) cntEl.textContent = stepState.steps.toLocaleString('ru-RU');
     if (metaEl) metaEl.textContent = (isEn ? 'Goal: 10,000 steps • ' : 'Цель: 10 000 шагов • ') + pct + '%';
     if (fillEl) fillEl.style.width = pct + '%';
@@ -3599,521 +2770,168 @@
     if (kcEl) kcEl.textContent = kcal + (isEn ? ' kcal' : ' ккал');
     if (mnEl) mnEl.textContent = mins + (isEn ? ' min' : ' мин');
     if (btnTxt) btnTxt.textContent = stepState.active ? (isEn ? 'Sensor Active' : 'Активен') : (isEn ? 'Enable Sensor' : 'Включить датчик');
-    if (chipEl) {
-      chipEl.textContent = stepState.active ? (isEn ? 'Tracking' : 'Считает шаги') : (isEn ? 'Standby' : 'Ожидание');
-      chipEl.classList.toggle('high', stepState.active);
-    }
+    if (chipEl) { chipEl.textContent = stepState.active ? (isEn ? 'Tracking' : 'Считает шаги') : (isEn ? 'Standby' : 'Ожидание'); chipEl.classList.toggle('high', stepState.active); }
   }
-
   function onDeviceMotionStep(e) {
     if (!stepState.active) return;
     var acc = e.accelerationIncludingGravity || e.acceleration;
     if (!acc || typeof acc.x !== 'number') return;
-    var mag = Math.hypot(acc.x, acc.y, acc.z);
-    var delta = Math.abs(mag - stepState.lastMag);
-    stepState.lastMag = mag;
+    var mag = Math.hypot(acc.x, acc.y, acc.z), delta = Math.abs(mag - stepState.lastMag); stepState.lastMag = mag;
     var now = Date.now();
-    if (delta > 2.3 && now - stepState.lastStepTs > 320) {
-      stepState.lastStepTs = now;
-      stepState.steps += 1;
-      saveStepsState();
-      updateStepsUi();
-    }
+    if (delta > 2.3 && now - stepState.lastStepTs > 320) { stepState.lastStepTs = now; stepState.steps += 1; saveStepsState(); updateStepsUi(); }
   }
-
   function togglePedometerSensor() {
-    playUiSound('switch');
-    triggerHaptic('medium');
-    if (stepState.active) {
-      stepState.active = false;
-      window.removeEventListener('devicemotion', onDeviceMotionStep);
-      updateStepsUi();
-      return;
-    }
-
-    var activate = function() {
-      stepState.active = true;
-      window.addEventListener('devicemotion', onDeviceMotionStep);
-      updateStepsUi();
-    };
-
-    if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
-      DeviceMotionEvent.requestPermission().then(function(state) {
-        if (state === 'granted') activate();
-      }).catch(function() { activate(); });
-    } else {
-      activate();
-    }
+    playUiSound('switch'); triggerHaptic('medium');
+    if (stepState.active) { stepState.active = false; window.removeEventListener('devicemotion', onDeviceMotionStep); updateStepsUi(); return; }
+    var activate = function() { stepState.active = true; window.addEventListener('devicemotion', onDeviceMotionStep); updateStepsUi(); };
+    if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') DeviceMotionEvent.requestPermission().then(function(st) { if (st === 'granted') activate(); }).catch(function() { activate(); });
+    else activate();
   }
-
-  function addManualSteps(n) {
-    playUiSound('action');
-    triggerHaptic('light');
-    stepState.steps += n;
-    saveStepsState();
-    updateStepsUi();
-  }
-
-  function resetDailySteps() {
-    playUiSound('undo');
-    triggerHaptic('light');
-    stepState.steps = 0;
-    saveStepsState();
-    updateStepsUi();
-  }
+  function addManualSteps(n) { playUiSound('action'); triggerHaptic('light'); stepState.steps += n; saveStepsState(); updateStepsUi(); }
+  function resetDailySteps() { playUiSound('undo'); triggerHaptic('light'); stepState.steps = 0; saveStepsState(); updateStepsUi(); }
   /* 5-PAGE PDF GUIDES LIBRARY */
   var activeGuideCategory = 'all';
   var PDF_PROTOCOLS = [
-    {
-      id: 'hydro_sodium',
-      cat: 'water',
-      code: 'CK-01',
-      titleRu: 'Биохимия водно-электролитного баланса и дренаж лица',
-      titleEn: 'Water-Electrolyte Biochemistry & Facial Drainage',
-      subRu: 'Протокол контроля натрия, калия, осмотического давления и утренней пастозности мягких тканей',
-      subEn: 'Protocol for sodium-potassium control, osmotic balance, and morning facial de-bloating',
-      pages: [
-        {
-          h1: '1. ФИЗИОЛОГИЯ ЗАДЕРЖКИ ЖИДКОСТИ В МЯГКИХ ТКАНЯХ ЛИЦА',
-          lead: 'Одутловатость щёк, сглаживание скуловой дуги и отёк орбитальной зоны в 85% случаев вызваны нарушением работы натрий-калиевого насоса и антидиуретического гормона.',
-          bullets: [
-            'Осмотический градиент: каждый грамм избыточного натрия удерживает до 200–250 мл воды в рыхлой клетчатке век и нижней трети.',
-            'Компенсаторный спазм: при хроническом недопивании воды повышается уровень альдостерона и вазопрессина, заставляя почки задерживать жидкость.',
-            'Ночной венозный стаз: горизонтальное положение тела и поздний ужин замедляют лимфоотток по шейным коллекторам.'
-          ]
-        },
-        {
-          h1: '2. ТИПОЛОГИЯ ОТЁЧНОСТИ И МАРКЕРЫ ДИАГНОСТИКИ',
-          lead: 'Разные механизмы задержки воды требуют точечной коррекции без агрессивных диуретиков.',
-          table: {
-            headers: ['Тип задержки', 'Причина', 'Визуальный маркер', 'Вектор коррекции'],
-            rows: [
-              ['Солевой', 'Избыток NaCl при дефиците калия', 'Мягкость щёк, потеря угла челюсти', 'Калий:Натрий 2.5:1 + 35 мл/кг воды'],
-              ['Орбитальный стаз', 'Сон лицом в подушку + поздний ужин', 'Мешки под глазами до обеда', 'Сон на спине + стоп еды за 3 ч'],
-              ['Кортизоловый', 'Недосып (<6.5 ч) и стресс', 'Одутловатость на фоне усталости', 'Магний глицинат 400 мг + режим сна'],
-              ['Углеводный', 'Резкий рефид после сушки', 'Сглаживание рельефа на 24–48 ч', 'Ровное распределение углей днём']
-            ]
-          }
-        },
-        {
-          h1: '3. ПОШАГОВЫЙ ПРОТОКОЛ ДНЕВНОЙ ГИДРАТАЦИИ',
-          lead: 'Стабильный водный режим вымывает избыточный натрий естественным путём за 48–72 часа.',
-          bullets: [
-            'Базовая формула: 33–38 мл чистой воды на 1 кг массы тела, распределённые равномерно до 19:30.',
-            'Калиевая загрузка: 3500–4500 мг калия из запечённого картофеля, шпината, авокадо и бананов.',
-            'Вечернее окно: исключение солёных соусов и обильного питья за 2.5 часа до сна.'
-          ]
-        },
-        {
-          h1: '4. МИОФАСЦИАЛЬНЫЙ И ЛИМФОДРЕНАЖНЫЙ КОНТРОЛЬ',
-          lead: 'Механический отток лимфы зависит от тонуса мышц шеи и положения языка.',
-          bullets: [
-            'Декомпрессия шеи: мягкая растяжка боковой поверхности шеи освобождает яремные вены.',
-            'Положение языка на нёбе: активирует глубокие мышцы дна полости рта, подтягивая линию под подбородком.'
-          ]
-        },
-        {
-          h1: '5. КРИТИЧЕСКИЕ ОШИБКИ',
-          lead: 'Чего категорически нельзя делать при попытке быстро просушить лицо.',
-          bullets: [
-            'Полный отказ от воды запускает аварийную задержку жидкости.',
-            'Мочегонные чаи вымывают калий и магний, вызывая сильный рикошетный отёк через сутки.'
-          ]
-        }
-      ]
-    },
-    {
-      id: 'derma_acne',
-      cat: 'skin',
-      code: 'CK-02',
-      titleRu: 'Дерматология чистой кожи: акне, себум и барьер',
-      titleEn: 'Clear Skin Dermatology: Acne, Sebum & Barrier',
-      subRu: 'Научный протокол лечения комедонов, воспалений и постакне без разрушения липидного слоя',
-      subEn: 'Evidence-based protocol for comedones, breakouts, and PIH without barrier damage',
-      pages: [
-        {
-          h1: '1. ПАТОГЕНЕЗ АКНЕ И ЭПИДЕРМАЛЬНЫЙ БАРЬЕР',
-          lead: 'Ровное светоотражение кожи повышает визуальную привлекательность сильнее любых ухищрений.',
-          bullets: [
-            'Кислотная мантия (pH 4.7–5.5): щелочное мыло и спирт разрушают её за 1 умывание.',
-            'Обезвоженная кожа вырабатывает ещё больше себума для защиты, закупоривая поры.'
-          ]
-        },
-        {
-          h1: '2. КЛАССИФИКАЦИЯ ВЫСЫПАНИЙ И ВЫБОР АКТИВА',
-          lead: 'Подбор действующего вещества строго под морфологию элементов.',
-          table: {
-            headers: ['Проблема', 'Механизм', 'Рабочий актив', 'Режим'],
-            rows: [
-              ['Чёрные точки', 'Окисление себума в поре', 'Салициловая кислота (BHA) 2%', '2–3 раза/нед вечером'],
-              ['Закрытые комедоны', 'Гиперкератоз', 'Адапален 0.1% или ретиналь', 'Через день на ночь'],
-              ['Красные пятна', 'Сосудистый ответ', 'Азелаиновая кислота 15–20%', 'Ежедневно'],
-              ['Шелушение', 'Дефицит церамидов', 'Крем с церамидами + пантенол', 'Утром и вечером']
-            ]
-          }
-        },
-        {
-          h1: '3. БАЗОВАЯ РУТИНА УТРА И ВЕЧЕРА',
-          lead: 'Минималистичная система из 3 шагов превосходит сложные 10-ступенчатые схемы.',
-          bullets: [
-            'Утро: мягкий гель без SLS → ниацинамид 5% или витамин C → некомедогенный SPF 50.',
-            'Вечер: деликатное умывание → целевой актив → барьерный крем с церамидами.'
-          ]
-        },
-        {
-          h1: '4. НУТРИТИВНЫЕ И БЫТОВЫЕ ТРИГГЕРЫ',
-          lead: 'Контроль внешних факторов снижает частоту высыпаний на 50–60%.',
-          bullets: [
-            'Снижение сахара и цельного молока уменьшает стимуляцию сальных желёз через ИФР-1.',
-            'Замена наволочки каждые 3 дня и одноразовые бумажные полотенца для лица.'
-          ]
-        },
-        {
-          h1: '5. ОШИБКИ В УХОДЕ ЗА КОЖЕЙ',
-          lead: 'Действия, которые закрепляют акне и рубцы.',
-          bullets: [
-            'Не совмещай кислоты и ретиноиды в один вечер.',
-            'Не выдавливай элементы — это разрывает фолликул и формирует рубец.'
-          ]
-        }
-      ]
-    },
-    {
-      id: 'jaw_orthotropics',
-      cat: 'jaw',
-      code: 'CK-05',
-      titleRu: 'Биомеханика нижней трети: челюсть, язык и осанка',
-      titleEn: 'Lower Third Biomechanics: Jawline, Tongue & Posture',
-      subRu: 'Положение языка на нёбе, выравнивание шейного отдела и снижение жировой прослойки',
-      subEn: 'Palatal tongue posture, cervical alignment, and submental definition',
-      pages: [
-        {
-          h1: '1. КРАНИОФАЦИАЛЬНАЯ ОПОРА И ГОНИАЛЬНЫЙ УГОЛ',
-          lead: 'Чёткость нижней трети складывается из угла челюсти (115–122°), положения подъязычной кости и 10–13% жира.',
-          bullets: [
-            'Постоянное прилегание языка к нёбу подтягивает дно полости рта вверх.',
-            'Выдвижение головы вперёд («компьютерная шея») сглаживает угол челюсти даже у худощавых.'
-          ]
-        },
-        {
-          h1: '2. ФАКТОРЫ КОНТУРА ЧЕЛЮСТИ',
-          lead: 'Влияние осанки, дыхания и композиции тела на профиль.',
-          table: {
-            headers: ['Фактор', 'Норма', 'Последствие', 'Коррекция'],
-            rows: [
-              ['Положение языка', 'Прижат к твёрдому нёбу', 'Двойной подбородок', 'Фиксация языка 24/7'],
-              ['Тип дыхания', '100% носовое дыхание', 'Удлинение лица', 'Контроль смыкания губ'],
-              ['Шейный отдел', 'Ухо на линии плеча', 'Сглаженный профиль', 'Chin tucks 3×15 в день'],
-              ['Процент жира', '10–13% (муж.)', 'Маскировка скул и углов', 'Дефицит −400 ккал']
-            ]
-          }
-        },
-        {
-          h1: '3. ТЕХНИКА CHIN TUCKS И ФИКСАЦИИ ЯЗЫКА',
-          lead: 'Ежедневная биомеханическая практика без перегрузки суставов.',
-          bullets: [
-            'Кончик языка касается нёба сразу за верхними резцами без давления на зубы.',
-            'Chin Tucks: стоя у стены, плавно задвигай подбородок горизонтально назад (3×15 повторений).'
-          ]
-        },
-        {
-          h1: '4. ЖЕВАТЕЛЬНАЯ НАГРУЗКА',
-          lead: 'Симметричная работа жевательных мышц.',
-          bullets: [
-            'Пережёвывай пищу равномерно на левую и правую стороны (50/50).'
-          ]
-        },
-        {
-          h1: '5. ПРОТИВОПОКАЗАНИЯ',
-          lead: 'Когда нужно остановиться и обратиться к гнатологу.',
-          bullets: [
-            'Щелчки или боль в височно-нижнечелюстном суставе при открывании рта.'
-          ]
-        }
-      ]
-    }
+    { id: 'hydro_sodium', cat: 'water', code: 'CK-01', titleRu: 'Биохимия водно-электролитного баланса и дренаж лица', titleEn: 'Water-Electrolyte Biochemistry & Facial Drainage', subRu: 'Протокол контроля натрия, калия и утренней пастозности', subEn: 'Protocol for sodium-potassium control and de-bloating', pages: [
+      { h1: '1. ФИЗИОЛОГИЯ ЗАДЕРЖКИ ЖИДКОСТИ', lead: 'Одутловатость щёк и век в 85% случаев вызвана дисбалансом натрия и калия.', bullets: ['Каждый грамм избыточного натрия удерживает 200–250 мл воды в рыхлой клетчатке.', 'Недопивание воды повышает альдостерон и вызывает компенсаторный отёк.'] },
+      { h1: '2. ТИПОЛОГИЯ ОТЁЧНОСТИ', lead: 'Точечная коррекция без диуретиков.', table: { headers: ['Тип', 'Причина', 'Коррекция'], rows: [['Солевой', 'Избыток NaCl', 'Калий:Натрий 2.5:1'], ['Орбитальный', 'Поздний ужин', 'Стоп еды и воды за 2.5 ч до сна']] } },
+      { h1: '3. ПРОТОКОЛ ГИДРАТАЦИИ', lead: '33–38 мл воды на 1 кг веса равномерно в течение дня.', bullets: ['3500–4500 мг калия из запечённого картофеля, шпината и авокадо.'] },
+      { h1: '4. ЛИМФОДРЕНАЖ ШЕИ', lead: 'Свободный венозный отток определяет контур нижней трети.', bullets: ['Мягкая растяжка боковых мышц шеи и положение языка на нёбе.'] },
+      { h1: '5. ОШИБКИ', lead: 'Чего нельзя делать на дренаже.', bullets: ['Полный отказ от воды и мочегонные чаи дают сильный рикошетный отёк.'] }
+    ]},
+    { id: 'derma_acne', cat: 'skin', code: 'CK-02', titleRu: 'Дерматология чистой кожи: акне, себум и барьер', titleEn: 'Clear Skin Dermatology: Acne, Sebum & Barrier', subRu: 'Протокол лечения комедонов, воспалений и постакне', subEn: 'Protocol for comedones, breakouts, and PIH', pages: [
+      { h1: '1. ЭПИДЕРМАЛЬНЫЙ БАРЬЕР', lead: 'Ровное светоотражение кожи повышает привлекательность сильнее любых ухищрений.', bullets: ['Кислотная мантия pH 4.7–5.5 разрушается щелочным мылом и спиртом.'] },
+      { h1: '2. ВЫБОР АКТИВА', lead: 'Подбор компонента под тип высыпаний.', table: { headers: ['Проблема', 'Актив', 'Режим'], rows: [['Чёрные точки', 'BHA 2%', '2–3 раза/нед'], ['Комедоны', 'Адапален 0.1%', 'Через день на ночь'], ['Постакне', 'Азелаиновая к-та 15%', 'Ежедневно']] } },
+      { h1: '3. БАЗОВАЯ РУТИНА', lead: '3 рабочих шага вместо перегрузки кожи.', bullets: ['Утро: мягкий гель → антиоксидант → SPF 50. Вечер: гель → актив → церамиды.'] },
+      { h1: '4. ТРИГГЕРЫ', lead: 'Контроль сахара и гигиены.', bullets: ['Снижение сахара и замена наволочки каждые 3 дня.'] },
+      { h1: '5. ОШИБКИ', lead: 'Что закрепит воспаления.', bullets: ['Не совмещай кислоты и ретиноиды в один вечер.'] }
+    ]},
+    { id: 'jaw_orthotropics', cat: 'jaw', code: 'CK-05', titleRu: 'Биомеханика нижней трети: челюсть, язык и осанка', titleEn: 'Lower Third Biomechanics: Jawline, Tongue & Posture', subRu: 'Положение языка на нёбе, шея и 10–13% жира', subEn: 'Palatal tongue posture, cervical alignment, and 10–13% BF', pages: [
+      { h1: '1. ГОНИАЛЬНЫЙ УГОЛ', lead: 'Чёткость челюсти зависит от угла 115–122° и низкого процента жира.', bullets: ['Прилегание языка к нёбу подтягивает дно полости рта вверх.'] },
+      { h1: '2. ФАКТОРЫ КОНТУРА', lead: 'Осанка и дыхание.', table: { headers: ['Фактор', 'Норма', 'Коррекция'], rows: [['Язык', 'На твёрдом нёбе', 'Фиксация 24/7'], ['Шея', 'Ухо над плечом', 'Chin tucks 3×15']] } },
+      { h1: '3. CHIN TUCKS', lead: 'Выравнивание шейного лордоза у стены.', bullets: ['Задвигай подбородок горизонтально назад 3 подхода по 15 повторений.'] },
+      { h1: '4. ЖЕВАТЕЛЬНАЯ СИММЕТРИЯ', lead: 'Равномерная работа массетеров.', bullets: ['Пережёвывай пищу равномерно обеими сторонами (50/50).'] },
+      { h1: '5. ПРОТИВОПОКАЗАНИЯ', lead: 'Безопасность ВНЧС.', bullets: ['При щелчках или боли в суставе прекрати нагрузку и обратись к гнатологу.'] }
+    ]}
   ];
 
   function renderGuidesLibrary() {
     var isEn = lang === 'en';
-    var cats = [
-      { id: 'all', label: isEn ? 'All PDFs' : 'Все PDF' },
-      { id: 'water', label: isEn ? 'Water & Salt' : 'Вода и соль' },
-      { id: 'skin', label: isEn ? 'Skin & Acne' : 'Кожа и акне' },
-      { id: 'jaw', label: isEn ? 'Jaw & Posture' : 'Челюсть и осанка' }
-    ];
-
+    var cats = [{ id: 'all', label: isEn ? 'All PDFs' : 'Все PDF' }, { id: 'water', label: isEn ? 'Water & Salt' : 'Вода и соль' }, { id: 'skin', label: isEn ? 'Skin & Acne' : 'Кожа и акне' }, { id: 'jaw', label: isEn ? 'Jaw & Posture' : 'Челюсть и осанка' }];
     var catRow = document.getElementById('guideCategoryRow');
     if (catRow) {
       catRow.innerHTML = '';
       cats.forEach(function(c) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'guide-cat-pill' + (activeGuideCategory === c.id ? ' active' : '');
-        btn.textContent = c.label;
-        btn.onclick = function() {
-          activeGuideCategory = c.id;
-          playUiSound('switch');
-          triggerHaptic('light');
-          renderGuidesLibrary();
-        };
+        var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'guide-cat-pill' + (activeGuideCategory === c.id ? ' active' : ''); btn.textContent = c.label;
+        btn.onclick = function() { activeGuideCategory = c.id; playUiSound('switch'); triggerHaptic('light'); renderGuidesLibrary(); };
         catRow.appendChild(btn);
       });
     }
-
-    var searchEl = document.getElementById('guideSearchInput');
-    var clearBtn = document.getElementById('guideSearchClear');
+    var searchEl = document.getElementById('guideSearchInput'), clearBtn = document.getElementById('guideSearchClear');
     var query = searchEl ? searchEl.value.trim().toLowerCase() : '';
     if (clearBtn) clearBtn.style.display = query.length > 0 ? 'block' : 'none';
-
     var filtered = PDF_PROTOCOLS.filter(function(g) {
-      var catMatch = activeGuideCategory === 'all' || g.cat === activeGuideCategory;
-      if (!catMatch) return false;
+      if (activeGuideCategory !== 'all' && g.cat !== activeGuideCategory) return false;
       if (!query) return true;
-      var fullStr = [
-        g.code, g.titleRu, g.titleEn, g.subRu, g.subEn,
-        g.pages.map(function(p) { return p.h1 + ' ' + p.lead + ' ' + (p.bullets || []).join(' '); }).join(' ')
-      ].join(' ').toLowerCase();
-      return fullStr.indexOf(query) !== -1;
+      return [g.code, g.titleRu, g.titleEn, g.subRu, g.subEn, g.pages.map(function(p) { return p.h1 + ' ' + p.lead; }).join(' ')].join(' ').toLowerCase().indexOf(query) !== -1;
     });
-
-    var listEl = document.getElementById('libraryGuidesList');
-    if (!listEl) return;
-    listEl.innerHTML = '';
-
-    if (filtered.length === 0) {
-      listEl.innerHTML = '<div style="text-align:center; padding:18px 10px; font-size:12.5px; color:#98989d;">' +
-        (isEn ? 'No PDF protocols matched your search.' : 'По этому запросу протоколов не найдено.') + '</div>';
-      return;
-    }
-
+    var listEl = document.getElementById('libraryGuidesList'); if (!listEl) return; listEl.innerHTML = '';
+    if (filtered.length === 0) { listEl.innerHTML = '<div style="text-align:center; padding:18px 10px; font-size:12.5px; color:#98989d;">' + (isEn ? 'No PDF protocols matched your search.' : 'По этому запросу протоколов не найдено.') + '</div>'; return; }
     filtered.forEach(function(doc) {
-      var item = document.createElement('div');
-      item.className = 'pdf-doc-item';
-      item.onclick = function() { openPdfReader(doc); };
-
-      var title = isEn ? doc.titleEn : doc.titleRu;
-      var sub = isEn ? doc.subEn : doc.subRu;
-
-      item.innerHTML =
-        '<div class="pdf-doc-left">' +
-          '<div class="pdf-doc-badge">' +
-            '<svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:#ffffff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;">' +
-              '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>' +
-              '<polyline points="14 2 14 8 20 8"/>' +
-            '</svg>' +
-          '</div>' +
-          '<div style="min-width:0;">' +
-            '<div class="pdf-doc-title">' + title + '</div>' +
-            '<div class="pdf-doc-meta">' + sub + '</div>' +
-          '</div>' +
-        '</div>' +
-        '<svg style="width:16px;height:16px;stroke:#98989f;fill:none;stroke-width:2;flex-shrink:0;" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>';
-
+      var item = document.createElement('div'); item.className = 'pdf-doc-item'; item.onclick = function() { openPdfReader(doc); };
+      item.innerHTML = '<div class="pdf-doc-left"><div class="pdf-doc-badge"><svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:#ffffff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div style="min-width:0;"><div class="pdf-doc-title">' + (isEn ? doc.titleEn : doc.titleRu) + '</div><div class="pdf-doc-meta">' + (isEn ? doc.subEn : doc.subRu) + '</div></div></div><svg style="width:16px;height:16px;stroke:#98989f;fill:none;stroke-width:2;flex-shrink:0;" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>';
       listEl.appendChild(item);
     });
   }
-
   function filterGuides() { renderGuidesLibrary(); }
-  function clearGuideSearch() {
-    playUiSound('undo');
-    var searchEl = document.getElementById('guideSearchInput');
-    if (searchEl) searchEl.value = '';
-    renderGuidesLibrary();
-  }
+  function clearGuideSearch() { playUiSound('undo'); var s = document.getElementById('guideSearchInput'); if (s) s.value = ''; renderGuidesLibrary(); }
 
   function openPdfReader(doc) {
-    playUiSound('action');
-    triggerHaptic('medium');
-    var modal = document.getElementById('pdfReaderModal');
-    var area = document.getElementById('pdfScrollArea');
-    var ind = document.getElementById('pdfPageIndicator');
+    playUiSound('action'); triggerHaptic('medium');
+    var modal = document.getElementById('pdfReaderModal'), area = document.getElementById('pdfScrollArea'), ind = document.getElementById('pdfPageIndicator');
     if (!modal || !area) return;
-
-    var isEn = lang === 'en';
-    var docTitle = isEn ? doc.titleEn : doc.titleRu;
-    var docSub = isEn ? doc.subEn : doc.subRu;
-    var totalPages = doc.pages.length;
-
+    var isEn = lang === 'en', totalPages = doc.pages.length;
     if (ind) ind.textContent = '1 / ' + totalPages;
     area.innerHTML = '';
-
     doc.pages.forEach(function(pg, idx) {
-      var pageDiv = document.createElement('article');
-      pageDiv.className = 'pdf-sheet-page';
-
-      var html = '';
-      if (idx === 0) {
-        html +=
-          '<div style="font-size:10px;color:#98989f;letter-spacing:0.06em;text-transform:uppercase;">CHARLOTTEKNOWS PROTOCOL • ' + doc.code + '</div>' +
-          '<h1 class="pdf-h1">' + docTitle + '</h1>' +
-          '<p class="pdf-lead">' + docSub + '</p>' +
-          '<div class="pdf-disclaimer">' +
-            (isEn
-              ? 'DISCLAIMER: This protocol is for educational purposes only and does not constitute medical advice.'
-              : 'ДИСКЛЕЙМЕР: Настоящий протокол носит исключительно информационно-образовательный характер.') +
-          '</div>';
+      var pageDiv = document.createElement('article'); pageDiv.className = 'pdf-sheet-page';
+      var html = idx === 0
+        ? '<div style="font-size:10px;color:#98989f;letter-spacing:0.06em;text-transform:uppercase;">CHARLOTTEKNOWS PROTOCOL • ' + doc.code + '</div><h1 class="pdf-h1">' + (isEn ? doc.titleEn : doc.titleRu) + '</h1><p class="pdf-lead">' + (isEn ? doc.subEn : doc.subRu) + '</p>'
+        : '';
+      html += '<h2 class="pdf-sec-title">' + pg.h1 + '</h2><p class="pdf-p">' + pg.lead + '</p>';
+      if (pg.bullets) {
+        html += '<div class="pdf-list">' + pg.bullets.map(function(b) { return '<div class="pdf-list-item">' + b + '</div>'; }).join('') + '</div>';
       }
-
-      html += '<h2 class="pdf-sec-title">' + pg.h1 + '</h2>';
-      html += '<p class="pdf-p">' + pg.lead + '</p>';
-
-      if (pg.bullets && pg.bullets.length > 0) {
-        html += '<div class="pdf-list">';
-        pg.bullets.forEach(function(b) { html += '<div class="pdf-list-item">' + b + '</div>'; });
-        html += '</div>';
-      }
-
       if (pg.table) {
-        html += '<div class="bw-table-wrap"><table class="bw-table"><thead><tr>';
-        pg.table.headers.forEach(function(h) { html += '<th>' + h + '</th>'; });
-        html += '</tr></thead><tbody>';
-        pg.table.rows.forEach(function(r) {
-          html += '<tr>' + r.map(function(c) { return '<td>' + c + '</td>'; }).join('') + '</tr>';
-        });
-        html += '</tbody></table></div>';
+        html += '<div class="bw-table-wrap"><table class="bw-table"><thead><tr>' + pg.table.headers.map(function(h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + pg.table.rows.map(function(r) { return '<tr>' + r.map(function(c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
       }
-
-      html +=
-        '<div class="pdf-footer-row">' +
-          '<span>© charlotteknows, 2026 • ' + doc.code + '</span>' +
-          '<span>' + (idx + 1) + ' / ' + totalPages + '</span>' +
-        '</div>';
-
+      html += '<div class="pdf-footer-row"><span>© charlotteknows, 2026 • ' + doc.code + '</span><span>' + (idx + 1) + ' / ' + totalPages + '</span></div>';
       pageDiv.innerHTML = html;
       area.appendChild(pageDiv);
     });
-
-    area.scrollTop = 0;
-    modal.style.display = 'flex';
+    area.scrollTop = 0; modal.style.display = 'flex';
   }
-
-  function closePdfReader() {
-    playUiSound('undo');
-    triggerHaptic('light');
-    var modal = document.getElementById('pdfReaderModal');
-    if (modal) modal.style.display = 'none';
-  }
-
+  function closePdfReader() { playUiSound('undo'); triggerHaptic('light'); var m = document.getElementById('pdfReaderModal'); if (m) m.style.display = 'none'; }
   function updatePdfScrollIndicator() {
-    var area = document.getElementById('pdfScrollArea');
-    var ind = document.getElementById('pdfPageIndicator');
+    var area = document.getElementById('pdfScrollArea'), ind = document.getElementById('pdfPageIndicator');
     if (!area || !ind) return;
-    var pages = area.querySelectorAll('.pdf-sheet-page');
-    if (!pages.length) return;
-    var scrollMid = area.scrollTop + area.clientHeight * 0.4;
-    var activeIdx = 0;
+    var pages = area.querySelectorAll('.pdf-sheet-page'); if (!pages.length) return;
+    var scrollMid = area.scrollTop + area.clientHeight * 0.4, activeIdx = 0;
     pages.forEach(function(p, i) { if (p.offsetTop <= scrollMid) activeIdx = i; });
     ind.textContent = (activeIdx + 1) + ' / ' + pages.length;
   }
 
   /* AI ANALYST CHAT */
   function updateAiAccessState() {
-    var lockEl = document.getElementById('aiLockScreen');
-    var chatEl = document.getElementById('aiChatShell');
+    var lockEl = document.getElementById('aiLockScreen'), chatEl = document.getElementById('aiChatShell');
     if (!lockEl || !chatEl) return;
-    if (!analysisCompleted || !lastAnalysisData) {
-      lockEl.style.display = 'flex';
-      chatEl.style.display = 'none';
-    } else {
-      lockEl.style.display = 'none';
-      chatEl.style.display = 'flex';
-      initAiWelcomeIfEmpty();
-    }
+    if (!analysisCompleted || !lastAnalysisData) { lockEl.style.display = 'flex'; chatEl.style.display = 'none'; }
+    else { lockEl.style.display = 'none'; chatEl.style.display = 'flex'; initAiWelcomeIfEmpty(); }
   }
-
   function appendAiBubble(role, text) {
-    var box = document.getElementById('aiMessages');
-    if (!box) return;
-    var div = document.createElement('div');
-    div.className = 'ai-msg ' + role;
-    div.textContent = text;
-    box.appendChild(div);
-    box.scrollTop = box.scrollHeight;
+    var box = document.getElementById('aiMessages'); if (!box) return;
+    var div = document.createElement('div'); div.className = 'ai-msg ' + role; div.textContent = text;
+    box.appendChild(div); box.scrollTop = box.scrollHeight;
   }
-
   function initAiWelcomeIfEmpty() {
-    var box = document.getElementById('aiMessages');
-    if (!box || box.children.length > 0 || !lastAnalysisData) return;
-    var d = lastAnalysisData;
-    var isEn = lang === 'en';
-    var msg = isEn
-      ? 'Telemetry synchronized: Tier ' + d.tier.toUpperCase() + ' (' + d.score.toFixed(1) + '/10, ceiling ' + d.potential.toFixed(1) + '/10).\nCanthal tilt: ' + d.tiltStr + ' • fWHR: ' + d.fwhrStr + ' • Gonial: ' + d.jawStr + ' • Macros target: ' + macroState.targetKcal + ' kcal.\nAsk me anything about your scan, de-bloating, skin, or deficit!'
-      : 'Телеметрия синхронизирована: тир ' + d.tier.toUpperCase() + ' (' + d.score.toFixed(1) + '/10, потенциал ' + d.potential.toFixed(1) + '/10).\nНаклон кантуса: ' + d.tiltStr + ' • fWHR: ' + d.fwhrStr + ' • Угол челюсти: ' + d.jawStr + ' • Цель КБЖУ: ' + macroState.targetKcal + ' ккал.\nЗадай любой вопрос по твоим замерам, отёкам, коже или дефициту!';
-    appendAiBubble('bot', msg);
+    var box = document.getElementById('aiMessages'); if (!box || box.children.length > 0 || !lastAnalysisData) return;
+    var d = lastAnalysisData, isEn = lang === 'en';
+    appendAiBubble('bot', isEn
+      ? 'Telemetry synchronized: Tier ' + d.tier.toUpperCase() + ' (' + d.score.toFixed(1) + '/10, ceiling ' + d.potential.toFixed(1) + '/10).\nCanthal tilt: ' + d.tiltStr + ' • fWHR: ' + d.fwhrStr + ' • Gonial: ' + d.jawStr + ' • Macros: ' + macroState.targetKcal + ' kcal.'
+      : 'Телеметрия синхронизирована: тир ' + d.tier.toUpperCase() + ' (' + d.score.toFixed(1) + '/10, потенциал ' + d.potential.toFixed(1) + '/10).\nНаклон кантуса: ' + d.tiltStr + ' • fWHR: ' + d.fwhrStr + ' • Угол челюсти: ' + d.jawStr + ' • Цель КБЖУ: ' + macroState.targetKcal + ' ккал.');
   }
-
-  function clearAiChat() {
-    playUiSound('undo');
-    var box = document.getElementById('aiMessages');
-    if (box) box.innerHTML = '';
-    initAiWelcomeIfEmpty();
-  }
-
+  function clearAiChat() { playUiSound('undo'); var box = document.getElementById('aiMessages'); if (box) box.innerHTML = ''; initAiWelcomeIfEmpty(); }
   function askAiChip(btn) { if (btn) processAiQuestion(btn.textContent.trim()); }
-  function handleAiSubmit(e) {
-    if (e) e.preventDefault();
-    var inp = document.getElementById('aiInput');
-    if (!inp) return;
-    var q = inp.value.trim();
-    if (!q) return;
-    inp.value = '';
-    processAiQuestion(q);
-  }
-
+  function handleAiSubmit(e) { if (e) e.preventDefault(); var inp = document.getElementById('aiInput'); if (!inp) return; var q = inp.value.trim(); if (!q) return; inp.value = ''; processAiQuestion(q); }
   function processAiQuestion(q) {
     if (!analysisCompleted || !lastAnalysisData) { updateAiAccessState(); return; }
-    playUiSound('action');
-    triggerHaptic('light');
-    appendAiBubble('user', q);
-    var norm = q.toLowerCase().replace(/ё/g, 'е');
-    var d = lastAnalysisData;
-    var isEn = lang === 'en';
-    var reply = '';
-
+    playUiSound('action'); triggerHaptic('light'); appendAiBubble('user', q);
+    var norm = q.toLowerCase().replace(/ё/g, 'е'), d = lastAnalysisData, isEn = lang === 'en', reply = '';
     if (norm.indexOf('отек') !== -1 || norm.indexOf('соль') !== -1 || norm.indexOf('вод') !== -1 || norm.indexOf('bloat') !== -1) {
-      reply = isEn
-        ? 'Keep Potassium:Sodium at 2.5:1 (4000 mg potassium/day), drink ' + waterState.dailyTarget + ' ml water steadily until 2.5h before sleep, and use a cold roller for 3 min each morning.'
-        : 'Держи соотношение Калий:Натрий 2.5:1 (4000 мг калия в день), выпивай ' + waterState.dailyTarget + ' мл воды до 19:30 и делай крио-роллер по 3 минуты утром.';
+      reply = isEn ? 'Keep Potassium:Sodium at 2.5:1 (4000 mg potassium/day), drink ' + waterState.dailyTarget + ' ml water steadily until 2.5h before sleep.' : 'Держи Калий:Натрий 2.5:1 (4000 мг калия в день), выпивай ' + waterState.dailyTarget + ' мл воды до 19:30.';
     } else if (norm.indexOf('кбжу') !== -1 || norm.indexOf('дефицит') !== -1 || norm.indexOf('сушк') !== -1 || norm.indexOf('macro') !== -1) {
-      reply = isEn
-        ? 'Your active target is ' + macroState.targetKcal + ' kcal (' + macroState.targetP + 'g P / ' + macroState.targetF + 'g F / ' + macroState.targetC + 'g C) to reach 10–13% body fat and sharpen your ' + d.jawStr + ' jawline.'
-        : 'Твой целевой коридор: ' + macroState.targetKcal + ' ккал (' + macroState.targetP + ' г Б / ' + macroState.targetF + ' г Ж / ' + macroState.targetC + ' г У) для снижения жира к 10–13% и проявления челюсти (' + d.jawStr + ').';
-    } else if (norm.indexOf('кож') !== -1 || norm.indexOf('акне') !== -1 || norm.indexOf('skin') !== -1) {
-      reply = isEn
-        ? 'Use a sulfate-free pH 5.5 cleanser, BHA 2% or Azelaic Acid 15% in the evening, ceramide barrier cream, and oil-free SPF 50 every morning.'
-        : 'Используй мягкий гель pH 5.5 без сульфатов, салициловую 2% или азелаиновую 15% кислоту вечером, барьерный крем с церамидами и SPF 50 утром.';
+      reply = isEn ? 'Target: ' + macroState.targetKcal + ' kcal (' + macroState.targetP + 'g P / ' + macroState.targetF + 'g F / ' + macroState.targetC + 'g C).' : 'Твой коридор: ' + macroState.targetKcal + ' ккал (' + macroState.targetP + ' г Б / ' + macroState.targetF + ' г Ж / ' + macroState.targetC + ' г У).';
     } else {
-      reply = isEn
-        ? 'Scan summary (' + d.tier.toUpperCase() + ' • ' + d.score.toFixed(1) + ' → ' + d.potential.toFixed(1) + '/10): Canthal tilt ' + d.tiltStr + ', fWHR ' + d.fwhrStr + ', gonial angle ' + d.jawStr + ', symmetry ' + d.symStr + '. Focus on ' + waterState.dailyTarget + ' ml hydration, ' + macroState.targetKcal + ' kcal nutrition, and 10,000 daily steps.'
-        : 'Сводка по твоему скану (' + d.tier.toUpperCase() + ' • ' + d.score.toFixed(1) + ' → ' + d.potential.toFixed(1) + '/10): наклон кантуса ' + d.tiltStr + ', fWHR ' + d.fwhrStr + ', гониальный угол ' + d.jawStr + ', симметрия ' + d.symStr + '. Главный фокус: ' + waterState.dailyTarget + ' мл воды, коридор ' + macroState.targetKcal + ' ккал и 10 000 шагов в день.';
+      reply = isEn ? 'Scan summary (' + d.tier.toUpperCase() + ' • ' + d.score.toFixed(1) + ' → ' + d.potential.toFixed(1) + '/10): CT ' + d.tiltStr + ', fWHR ' + d.fwhrStr + ', gonial ' + d.jawStr + ', symmetry ' + d.symStr + '.' : 'Сводка по твоему скану (' + d.tier.toUpperCase() + ' • ' + d.score.toFixed(1) + ' → ' + d.potential.toFixed(1) + '/10): наклон кантуса ' + d.tiltStr + ', fWHR ' + d.fwhrStr + ', гониальный угол ' + d.jawStr + ', симметрия ' + d.symStr + '.';
     }
     setTimeout(function() { appendAiBubble('bot', reply); }, 180);
   }
 
-  /* ZOOM FLOW GRAPH & MEDIAPIPE FACE SCANNER */
-  var flowState = { scale: 0.62, panX: 16, panY: 40, baseScore: 5.6, mode: 'rating', nodes: [], nodeEls: {}, activeNode: null, startX: 0, startY: 0, isPanning: false, pinchStartDist: 0, pinchStartScale: 0.62, rafPending: false };
-
-  function applyWorldTransform() {
-    var world = document.getElementById('nodeWorld');
-    if (world) world.style.transform = 'translate3d(' + flowState.panX + 'px, ' + flowState.panY + 'px, 0) scale(' + flowState.scale + ')';
-  }
+  /* ZOOM FLOW GRAPH */
+  var flowState = { scale: 0.62, panX: 16, panY: 40, baseScore: 5.6, nodes: [], nodeEls: {}, activeNode: null, startX: 0, startY: 0, isPanning: false, pinchStartDist: 0, pinchStartScale: 0.62 };
+  function applyWorldTransform() { var w = document.getElementById('nodeWorld'); if (w) w.style.transform = 'translate3d(' + flowState.panX + 'px, ' + flowState.panY + 'px, 0) scale(' + flowState.scale + ')'; }
   function changeZoom(delta) { playUiSound('switch'); flowState.scale = Math.max(0.32, Math.min(2.6, Number((flowState.scale + delta).toFixed(2)))); applyWorldTransform(); }
   function closeZoomModal() { playUiSound('undo'); document.getElementById('zoomModal').style.display = 'none'; }
 
   function openInteractiveFlow() {
     playUiSound('action');
-    flowState.mode = 'rating';
-    var modal = document.getElementById('zoomModal');
-    var vp = document.getElementById('zoomViewport');
-    var isEn = lang === 'en';
+    var modal = document.getElementById('zoomModal'), vp = document.getElementById('zoomViewport'), isEn = lang === 'en';
     document.getElementById('zoomModalTitle').textContent = isEn ? 'charlotteknows • tier graph' : 'charlotteknows • граф тиров';
     var rawScore = parseFloat(document.getElementById('overallScore').textContent) || 5.6;
     flowState.baseScore = rawScore;
     flowState.scale = Math.min(0.84, Math.max(0.48, (window.innerWidth - 36) / 720));
     flowState.panX = 14; flowState.panY = 48;
-    var fm = photoState.front.metrics || { avgDeg: 1.5, fwhr: 1.88, symPercent: 92 };
-    var sm = photoState.side.metrics || { gonialDeg: 121 };
+    var fm = photoState.front.metrics || { avgDeg: 1.5, fwhr: 1.88, symPercent: 92 }, sm = photoState.side.metrics || { gonialDeg: 121 };
     flowState.nodes = [
       { id: 'in_front', col: 'in', x: 14, y: 30, tag: 'INPUT 01', title: isEn ? 'Front 0°' : 'Анфас 0°', val: 'CT ' + fm.avgDeg.toFixed(1) + '° • fWHR ' + fm.fwhr.toFixed(2) },
       { id: 'in_side', col: 'in', x: 14, y: 158, tag: 'INPUT 02', title: isEn ? 'Profile 90°' : 'Профиль 90°', val: (isEn ? 'Gonial ' : 'Угол ') + sm.gonialDeg + '°' },
@@ -4125,131 +2943,78 @@
       { id: 'out_tier', col: 'out', x: 506, y: 364, tag: isEn ? 'RESULT' : 'ИТОГ', title: 'MTN → HTN', val: '', glass: true }
     ];
     vp.innerHTML = '<div style="font-size:11px;color:#98989d;text-align:center;margin-bottom:8px;">' + i18n[lang].flowHint + '</div><div class="node-canvas-wrap" id="nodeCanvasWrap"><div class="node-world" id="nodeWorld"><svg class="node-wires" id="nodeWires"></svg></div></div>';
-    modal.style.display = 'flex';
-    renderFlowNodes(); bindFlowGestures();
+    modal.style.display = 'flex'; renderFlowNodes(); bindFlowGestures();
   }
-
   function openGuidesZoomGraph() { openInteractiveFlow(); }
   function getTierFromScore(sc) { if (sc >= 8.2) return 'CHAD'; if (sc >= 7.2) return 'CHADLITE'; if (sc >= 6.2) return 'HTN'; if (sc >= 5.1) return 'MTN'; if (sc >= 4.2) return 'LTN'; if (sc >= 3.2) return 'SUB 5'; return 'SUB 3'; }
 
   function recalcSimulatedOutcome() {
-    var isEn = lang === 'en';
-    var mods = flowState.nodes.filter(function(n) { return n.col === 'mod'; }).sort(function(a, b) { return a.y - b.y; });
-    var weights = [1.0, 0.72, 0.45];
-    var totalBonus = 0;
+    var isEn = lang === 'en', mods = flowState.nodes.filter(function(n) { return n.col === 'mod'; }).sort(function(a, b) { return a.y - b.y; }), weights = [1.0, 0.72, 0.45], totalBonus = 0;
     mods.forEach(function(m, idx) {
-      var eff = Number((m.gain * (weights[idx] || 0.45)).toFixed(2));
-      totalBonus += eff;
+      var eff = Number((m.gain * (weights[idx] || 0.45)).toFixed(2)); totalBonus += eff;
       var el = flowState.nodeEls[m.id];
       if (el) { el.firstChild.firstChild.textContent = '#' + (idx + 1) + (isEn ? ' PRIORITY' : ' ПРИОРИТЕТ'); el.lastChild.textContent = '+' + eff.toFixed(2); }
     });
-    var outNode = flowState.nodes.find(function(n) { return n.id === 'out_tier'; });
-    var outEl = flowState.nodeEls['out_tier'];
+    var outNode = flowState.nodes.find(function(n) { return n.id === 'out_tier'; }), outEl = flowState.nodeEls['out_tier'];
     if (!outNode || !outEl) return;
     var simScore = Math.min(9.4, Number((flowState.baseScore + totalBonus).toFixed(1)));
-    outNode.title = getTierFromScore(simScore) + ' • ' + simScore.toFixed(1) + ' / 10';
-    outNode.val = '+' + totalBonus.toFixed(2);
-    outEl.children[1].textContent = outNode.title;
-    outEl.children[2].textContent = outNode.val;
+    outNode.title = getTierFromScore(simScore) + ' • ' + simScore.toFixed(1) + ' / 10'; outNode.val = '+' + totalBonus.toFixed(2);
+    outEl.children[1].textContent = outNode.title; outEl.children[2].textContent = outNode.val;
   }
 
   function renderFlowNodes() {
-    var world = document.getElementById('nodeWorld');
-    if (!world) return;
-    flowState.nodeEls = {};
-    world.querySelectorAll('.flow-node').forEach(function(el) { el.remove(); });
+    var world = document.getElementById('nodeWorld'); if (!world) return;
+    flowState.nodeEls = {}; world.querySelectorAll('.flow-node').forEach(function(el) { el.remove(); });
     flowState.nodes.forEach(function(n) {
-      var div = document.createElement('div');
-      div.className = 'flow-node' + (n.glass ? ' glass-node' : '');
-      div.id = 'node_' + n.id;
+      var div = document.createElement('div'); div.className = 'flow-node' + (n.glass ? ' glass-node' : ''); div.id = 'node_' + n.id;
       div.style.transform = 'translate3d(' + n.x + 'px, ' + n.y + 'px, 0)';
       div.innerHTML = '<div class="flow-node-top"><span>' + n.tag + '</span><span>⋮⋮</span></div><div class="flow-node-title">' + n.title + '</div><div class="flow-node-val">' + n.val + '</div>';
-      world.appendChild(div);
-      flowState.nodeEls[n.id] = div;
+      world.appendChild(div); flowState.nodeEls[n.id] = div;
     });
     recalcSimulatedOutcome(); updateFlowWires(); applyWorldTransform();
   }
 
   function updateFlowWires() {
-    var svg = document.getElementById('nodeWires');
-    if (!svg) return;
+    var svg = document.getElementById('nodeWires'); if (!svg) return;
     var map = {}; flowState.nodes.forEach(function(n) { map[n.id] = n; });
     var edges = [['in_front', 'core'], ['in_side', 'core'], ['in_soft', 'core'], ['core', 'mod_lean'], ['core', 'mod_skin'], ['core', 'mod_brow'], ['mod_lean', 'out_tier'], ['mod_skin', 'out_tier'], ['mod_brow', 'out_tier']];
-    var paths = [];
-    edges.forEach(function(pair) {
-      var a = map[pair[0]], b = map[pair[1]];
-      if (!a || !b) return;
+    svg.innerHTML = edges.map(function(pair) {
+      var a = map[pair[0]], b = map[pair[1]]; if (!a || !b) return '';
       var x1 = a.x + 172, y1 = a.y + 32, x2 = b.x, y2 = b.y + 32;
       if (pair[1] === 'out_tier') { x1 = a.x + 86; y1 = a.y + 64; x2 = b.x + 86; y2 = b.y; }
-      paths.push('<path d="M' + x1 + ',' + y1 + ' C' + (x1 + (x2 - x1) * 0.5) + ',' + y1 + ' ' + (x1 + (x2 - x1) * 0.5) + ',' + y2 + ' ' + x2 + ',' + y2 + '" fill="none" stroke="rgba(255,255,255,0.52)" stroke-width="1.65"/>');
-    });
-    svg.innerHTML = paths.join('');
+      return '<path d="M' + x1 + ',' + y1 + ' C' + (x1 + (x2 - x1) * 0.5) + ',' + y1 + ' ' + (x1 + (x2 - x1) * 0.5) + ',' + y2 + ' ' + x2 + ',' + y2 + '" fill="none" stroke="rgba(255,255,255,0.52)" stroke-width="1.65"/>';
+    }).join('');
   }
 
   function bindFlowGestures() {
-    var wrap = document.getElementById('nodeCanvasWrap');
-    if (!wrap) return;
+    var wrap = document.getElementById('nodeCanvasWrap'); if (!wrap) return;
     var pointers = new Map();
     wrap.addEventListener('pointerdown', function(e) {
       wrap.setPointerCapture(e.pointerId); pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (pointers.size === 2) {
-        flowState.activeNode = null; flowState.isPanning = false;
-        var pts = Array.from(pointers.values());
-        flowState.pinchStartDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-        flowState.pinchStartScale = flowState.scale; return;
-      }
+      if (pointers.size === 2) { flowState.activeNode = null; flowState.isPanning = false; var pts = Array.from(pointers.values()); flowState.pinchStartDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y); flowState.pinchStartScale = flowState.scale; return; }
       var nodeEl = e.target.closest('.flow-node');
-      if (nodeEl) {
-        var id = nodeEl.id.replace('node_', '');
-        flowState.activeNode = flowState.nodes.find(function(n) { return n.id === id; });
-        flowState.startX = e.clientX / flowState.scale - flowState.activeNode.x;
-        flowState.startY = e.clientY / flowState.scale - flowState.activeNode.y;
-        nodeEl.classList.add('dragging');
-      } else {
-        flowState.isPanning = true; flowState.startX = e.clientX - flowState.panX; flowState.startY = e.clientY - flowState.panY;
-      }
+      if (nodeEl) { var id = nodeEl.id.replace('node_', ''); flowState.activeNode = flowState.nodes.find(function(n) { return n.id === id; }); flowState.startX = e.clientX / flowState.scale - flowState.activeNode.x; flowState.startY = e.clientY / flowState.scale - flowState.activeNode.y; nodeEl.classList.add('dragging'); }
+      else { flowState.isPanning = true; flowState.startX = e.clientX - flowState.panX; flowState.startY = e.clientY - flowState.panY; }
     });
     wrap.addEventListener('pointermove', function(e) {
       if (!pointers.has(e.pointerId)) return;
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (pointers.size === 2 && flowState.pinchStartDist > 0) {
-        var pts = Array.from(pointers.values());
-        flowState.scale = Math.max(0.32, Math.min(2.6, flowState.pinchStartScale * (Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) / flowState.pinchStartDist)));
-        applyWorldTransform(); return;
-      }
-      if (flowState.activeNode) {
-        flowState.activeNode.x = Math.round(e.clientX / flowState.scale - flowState.startX);
-        flowState.activeNode.y = Math.round(e.clientY / flowState.scale - flowState.startY);
-        var el = flowState.nodeEls[flowState.activeNode.id];
-        if (el) el.style.transform = 'translate3d(' + flowState.activeNode.x + 'px, ' + flowState.activeNode.y + 'px, 0)';
-        updateFlowWires(); recalcSimulatedOutcome();
-      } else if (flowState.isPanning) {
-        flowState.panX = e.clientX - flowState.startX; flowState.panY = e.clientY - flowState.startY; applyWorldTransform();
-      }
+      if (pointers.size === 2 && flowState.pinchStartDist > 0) { var pts = Array.from(pointers.values()); flowState.scale = Math.max(0.32, Math.min(2.6, flowState.pinchStartScale * (Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) / flowState.pinchStartDist))); applyWorldTransform(); return; }
+      if (flowState.activeNode) { flowState.activeNode.x = Math.round(e.clientX / flowState.scale - flowState.startX); flowState.activeNode.y = Math.round(e.clientY / flowState.scale - flowState.startY); var el = flowState.nodeEls[flowState.activeNode.id]; if (el) el.style.transform = 'translate3d(' + flowState.activeNode.x + 'px, ' + flowState.activeNode.y + 'px, 0)'; updateFlowWires(); recalcSimulatedOutcome(); }
+      else if (flowState.isPanning) { flowState.panX = e.clientX - flowState.startX; flowState.panY = e.clientY - flowState.startY; applyWorldTransform(); }
     });
-    var endPtr = function(e) {
-      pointers.delete(e.pointerId);
-      if (flowState.activeNode) { var el = flowState.nodeEls[flowState.activeNode.id]; if (el) el.classList.remove('dragging'); flowState.activeNode = null; }
-      if (pointers.size === 0) { flowState.isPanning = false; flowState.pinchStartDist = 0; }
-    };
+    var endPtr = function(e) { pointers.delete(e.pointerId); if (flowState.activeNode) { var el = flowState.nodeEls[flowState.activeNode.id]; if (el) el.classList.remove('dragging'); flowState.activeNode = null; } if (pointers.size === 0) { flowState.isPanning = false; flowState.pinchStartDist = 0; } };
     wrap.addEventListener('pointerup', endPtr); wrap.addEventListener('pointercancel', endPtr);
   }
 
-  /* FACE LANDMARKER & RATING ENGINE */
+  /* FACE LANDMARKER & FULL 25-POINT OVERLAY ENGINE */
   function selectOpt(btn, group, val, level) {
-    softScores[group] = val;
-    playUiSound('switch');
-    triggerHaptic('light');
+    softScores[group] = val; playUiSound('switch'); triggerHaptic('light');
     btn.parentElement.querySelectorAll('.seg-btn').forEach(function(p) { p.classList.remove('active'); });
     btn.classList.add('active');
-    var svgEl = document.getElementById(group + 'StateSvg');
-    var badgeEl = document.getElementById(group + 'StateBadge');
-    if (svgEl && STATE_ICONS[group] && STATE_ICONS[group][level]) {
-      badgeEl.classList.toggle('good', level === 'high');
-      svgEl.innerHTML = STATE_ICONS[group][level];
-    }
+    var svgEl = document.getElementById(group + 'StateSvg'), badgeEl = document.getElementById(group + 'StateBadge');
+    if (svgEl && STATE_ICONS[group] && STATE_ICONS[group][level]) { badgeEl.classList.toggle('good', level === 'high'); svgEl.innerHTML = STATE_ICONS[group][level]; }
   }
-
   function removePhoto(event, type) {
     if (event) { event.preventDefault(); event.stopPropagation(); }
     playUiSound('undo');
@@ -4261,21 +3026,16 @@
     var remBtn = document.getElementById(type + 'Remove'); if (remBtn) remBtn.style.display = 'none';
     updateNoticeState();
   }
-
   function toggleOverlay(checked) {
-    showOverlay = checked;
-    playUiSound('switch');
+    showOverlay = checked; playUiSound('switch');
     ['front', 'side'].forEach(function(type) {
       var st = photoState[type];
       if (!st.img || !st.valid || !st.pts) return;
-      var canvas = document.getElementById(type + 'Canvas');
-      var ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(st.img, 0, 0);
+      var canvas = document.getElementById(type + 'Canvas'), ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(st.img, 0, 0);
       if (showOverlay) drawMonochromeOverlay(ctx, st.pts, st.img.width, st.img.height, type, st.metrics);
     });
   }
-
   async function loadLandmarkerFromBase(baseUrl, modelUrl) {
     var mp = await import(baseUrl + '/vision_bundle.mjs');
     var vision = await mp.FilesetResolver.forVisionTasks(baseUrl + '/wasm');
@@ -4285,46 +3045,119 @@
       minFaceDetectionConfidence: 0.35, minFacePresenceConfidence: 0.35
     });
   }
-
   async function initModel() {
     if (faceLandmarker) return faceLandmarker;
-    var loader = document.getElementById('loaderText');
-    if (loader) loader.style.display = 'block';
+    var loader = document.getElementById('loaderText'); if (loader) loader.style.display = 'block';
     try { faceLandmarker = await loadLandmarkerFromBase(LOCAL_CDN, LOCAL_CDN + '/face_landmarker.task'); }
     catch (e1) { try { faceLandmarker = await loadLandmarkerFromBase(REMOTE_CDN, REMOTE_MODEL); } catch (e2) {} }
     if (loader) loader.style.display = 'none';
     return faceLandmarker;
   }
-
   function updateNoticeState() {
-    var notice = document.getElementById('faceNotice');
-    var noticeText = document.getElementById('faceNoticeText');
+    var notice = document.getElementById('faceNotice'), noticeText = document.getElementById('faceNoticeText');
     if (!notice || !noticeText) return;
     var msgs = [];
     if (photoState.front.img && !photoState.front.valid) msgs.push(i18n[lang].noFaceFront);
     if (photoState.side.img && !photoState.side.valid) msgs.push(i18n[lang].noFaceSide);
-    notice.style.display = msgs.length > 0 ? 'flex' : 'none';
-    noticeText.textContent = msgs.join(' ');
-    var btn = document.getElementById('analyzeBtn');
-    if (btn) btn.disabled = !(photoState.front.valid && photoState.side.valid);
+    notice.style.display = msgs.length > 0 ? 'flex' : 'none'; noticeText.textContent = msgs.join(' ');
+    var btn = document.getElementById('analyzeBtn'); if (btn) btn.disabled = !(photoState.front.valid && photoState.side.valid);
   }
-
+  function createSvgIcon(pathMarkup, clsName) {
+    var svgNs = ['http://', 'www.w3.org', '/2000/svg'].join('');
+    var svg = document.createElementNS(svgNs, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    if (clsName) svg.setAttribute('class', clsName);
+    svg.innerHTML = pathMarkup;
+    return svg;
+  }
+  function drawHudLabel(ctx, text, x, y, scale) {
+    var fontSize = Math.max(11, Math.round(12 * scale));
+    ctx.font = '500 ' + fontSize + 'px "Google Sans", -apple-system, sans-serif';
+    var padX = Math.round(8 * scale), padY = Math.round(4 * scale);
+    var metrics = ctx.measureText(text);
+    var boxW = metrics.width + padX * 2, boxH = fontSize + padY * 2;
+    var drawX = Math.min(ctx.canvas.width - boxW - 6, Math.max(6, x - boxW / 2));
+    var drawY = Math.min(ctx.canvas.height - boxH - 6, Math.max(6, y - boxH / 2));
+    ctx.save();
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.88)'; ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)'; ctx.lineWidth = Math.max(1, 1.1 * scale);
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(drawX, drawY, boxW, boxH, boxH / 2); else ctx.rect(drawX, drawY, boxW, boxH);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ffffff'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, drawX + padX, drawY + boxH / 2 + 0.5);
+    ctx.restore();
+  }
+  function drawFrameCorners(ctx, w, h, scale) {
+    var m = Math.round(14 * scale), l = Math.round(20 * scale);
+    ctx.save(); ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)'; ctx.lineWidth = Math.max(1.8, 2 * scale); ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(m, m + l); ctx.lineTo(m, m); ctx.lineTo(m + l, m);
+    ctx.moveTo(w - m - l, m); ctx.lineTo(w - m, m); ctx.lineTo(w - m, m + l);
+    ctx.moveTo(m, h - m - l); ctx.lineTo(m, h - m); ctx.lineTo(m + l, h - m);
+    ctx.moveTo(w - m - l, h - m); ctx.lineTo(w - m, h - m); ctx.lineTo(w - m, h - m - l);
+    ctx.stroke(); ctx.restore();
+  }
+  function drawAngleArc(ctx, vertex, p1, p2, radius, labelText, scale) {
+    var a1 = Math.atan2(p1.y - vertex.y, p1.x - vertex.x), a2 = Math.atan2(p2.y - vertex.y, p2.x - vertex.x);
+    ctx.save(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1.4, 1.6 * scale);
+    ctx.beginPath(); ctx.arc(vertex.x, vertex.y, radius, a1, a2, false); ctx.stroke();
+    var midA = (a1 + a2) / 2;
+    drawHudLabel(ctx, labelText, vertex.x + Math.cos(midA) * (radius + 26 * scale), vertex.y + Math.sin(midA) * (radius + 26 * scale), scale);
+    ctx.restore();
+  }
   function drawMonochromeOverlay(ctx, pts, w, h, type, metrics) {
     var scale = Math.max(0.65, w / 420);
     ctx.save();
-    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1.4, 1.6 * scale);
+    var grad = ctx.createRadialGradient(w / 2, h / 2, w * 0.25, w / 2, h / 2, w * 0.78);
+    grad.addColorStop(0, 'rgba(0,0,0,0.03)'); grad.addColorStop(1, 'rgba(0,0,0,0.42)');
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+    drawFrameCorners(ctx, w, h, scale);
     var pt = function(idx) { return { x: pts[idx].x * w, y: pts[idx].y * h }; };
     if (type === 'front') {
-      var lZ = pt(234), rZ = pt(454), lG = pt(172), rG = pt(397), ch = pt(152);
-      ctx.beginPath(); ctx.moveTo(lZ.x, lZ.y); ctx.lineTo(rZ.x, rZ.y); ctx.lineTo(rG.x, rG.y); ctx.lineTo(ch.x, ch.y); ctx.lineTo(lG.x, lG.y); ctx.closePath(); ctx.stroke();
-    } else {
-      var isR = pts[1].x > pts[234].x;
-      var tr = isR ? pt(234) : pt(454), go = isR ? pt(172) : pt(397), chS = pt(152);
-      ctx.beginPath(); ctx.moveTo(tr.x, tr.y); ctx.lineTo(go.x, go.y); ctx.lineTo(chS.x, chS.y); ctx.stroke();
+      var top = pt(10), glabella = pt(168), noseTip = pt(1), subnasale = pt(2), upperLip = pt(13), lowerLip = pt(17), chin = pt(152);
+      var leftZyg = pt(234), rightZyg = pt(454), lOut = pt(33), lIn = pt(133), lEyeTop = pt(159), lEyeBot = pt(145);
+      var rIn = pt(362), rOut = pt(263), rEyeTop = pt(386), rEyeBot = pt(374);
+      var lBrowOut = pt(70), lBrowIn = pt(107), rBrowIn = pt(336), rBrowOut = pt(300);
+      var lGon = pt(172), rGon = pt(397), lMouth = pt(61), rMouth = pt(291);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.36)'; ctx.setLineDash([4 * scale, 4 * scale]); ctx.lineWidth = Math.max(1.0, 1.2 * scale);
+      ctx.beginPath(); ctx.moveTo(top.x, top.y - 10 * scale); ctx.lineTo(chin.x, chin.y + 10 * scale); ctx.stroke();
+      [top, glabella, subnasale, chin].forEach(function(p) { ctx.beginPath(); ctx.moveTo(leftZyg.x * 0.92, p.y); ctx.lineTo(rightZyg.x * 1.04, p.y); ctx.stroke(); });
+      ctx.setLineDash([]); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1.4, 1.6 * scale);
+      ctx.beginPath(); ctx.moveTo(leftZyg.x, leftZyg.y); ctx.lineTo(rightZyg.x, rightZyg.y); ctx.moveTo(lGon.x, lGon.y); ctx.lineTo(rGon.x, rGon.y);
+      ctx.moveTo(lOut.x, lOut.y); ctx.lineTo(lIn.x, lIn.y); ctx.moveTo(rIn.x, rIn.y); ctx.lineTo(rOut.x, rOut.y); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+      ctx.beginPath(); ctx.moveTo(lBrowOut.x, lBrowOut.y); ctx.lineTo(lBrowIn.x, lBrowIn.y); ctx.moveTo(rBrowIn.x, rBrowIn.y); ctx.lineTo(rBrowOut.x, rBrowOut.y); ctx.moveTo(lMouth.x, lMouth.y); ctx.lineTo(rMouth.x, rMouth.y); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.82)';
+      ctx.beginPath(); ctx.moveTo(leftZyg.x, leftZyg.y); ctx.lineTo(lGon.x, lGon.y); ctx.lineTo(chin.x, chin.y); ctx.lineTo(rGon.x, rGon.y); ctx.lineTo(rightZyg.x, rightZyg.y); ctx.stroke();
+      var frontNodes = [top, glabella, noseTip, subnasale, upperLip, lowerLip, chin, leftZyg, rightZyg, lOut, lIn, lEyeTop, lEyeBot, rIn, rOut, rEyeTop, rEyeBot, lBrowOut, lBrowIn, rBrowIn, rBrowOut, lGon, rGon, lMouth, rMouth];
+      frontNodes.forEach(function(p) {
+        ctx.fillStyle = '#000000'; ctx.beginPath(); ctx.arc(p.x, p.y, 3.3 * scale, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(p.x, p.y, 1.9 * scale, 0, Math.PI * 2); ctx.fill();
+      });
+      var tiltStr = (metrics.avgDeg >= 0 ? '+' : '') + metrics.avgDeg.toFixed(1) + '°';
+      drawHudLabel(ctx, 'CT ' + tiltStr, (lOut.x + rOut.x) / 2, Math.min(lBrowOut.y, rBrowOut.y) - 16 * scale, scale);
+      drawHudLabel(ctx, 'fWHR ' + metrics.fwhr.toFixed(2), (leftZyg.x + rightZyg.x) / 2, leftZyg.y + 15 * scale, scale);
+      drawHudLabel(ctx, 'JAW ' + Math.round(metrics.jawRatio * 100) + '%', chin.x, chin.y + 18 * scale, scale);
+    } else if (type === 'side') {
+      var isFacingRight = pts[1].x > pts[234].x;
+      var tragus = isFacingRight ? pt(234) : pt(454), gonion = isFacingRight ? pt(172) : pt(397);
+      var glabellaS = pt(168), noseTipS = pt(1), subnasaleS = pt(2), upperLipS = pt(13), chinS = pt(152), foreheadS = pt(10);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)'; ctx.setLineDash([4 * scale, 4 * scale]); ctx.lineWidth = Math.max(1.1, 1.3 * scale);
+      ctx.beginPath(); ctx.moveTo(glabellaS.x, foreheadS.y); ctx.lineTo(glabellaS.x, chinS.y + 12 * scale); ctx.stroke();
+      ctx.setLineDash([]); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1.6, 1.9 * scale);
+      ctx.beginPath(); ctx.moveTo(tragus.x, tragus.y); ctx.lineTo(gonion.x, gonion.y); ctx.lineTo(chinS.x, chinS.y); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)'; ctx.setLineDash([3 * scale, 3 * scale]);
+      ctx.beginPath(); ctx.moveTo(noseTipS.x, noseTipS.y); ctx.lineTo(chinS.x, chinS.y); ctx.lineTo(glabellaS.x, glabellaS.y); ctx.lineTo(subnasaleS.x, subnasaleS.y); ctx.stroke();
+      ctx.setLineDash([]);
+      [foreheadS, glabellaS, noseTipS, subnasaleS, upperLipS, chinS, gonion, tragus].forEach(function(p) {
+        ctx.fillStyle = '#000000'; ctx.beginPath(); ctx.arc(p.x, p.y, 3.8 * scale, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(p.x, p.y, 2.1 * scale, 0, Math.PI * 2); ctx.fill();
+      });
+      drawAngleArc(ctx, gonion, tragus, chinS, 22 * scale, metrics.gonialDeg + '°', scale);
+      drawHudLabel(ctx, 'E-LINE', (noseTipS.x + chinS.x) / 2 + (isFacingRight ? 24 : -24) * scale, (noseTipS.y + chinS.y) / 2, scale);
     }
     ctx.restore();
   }
-
   function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
   function computeFrontMetrics(p) {
     var headRollRad = Math.atan2(p[362].y - p[133].y, p[362].x - p[133].x);
@@ -4342,7 +3175,6 @@
     var chinPhiltrumRatio = dist(p[17], p[152]) / Math.max(0.001, dist(p[2], p[13]));
     return { avgDeg: avgDeg, eyeAspect: eyeAspect, symPercent: symPercent, jawRatio: jawRatio, fwhr: fwhr, thirdsBalance: thirdsBalance, chinPhiltrumRatio: chinPhiltrumRatio };
   }
-
   function computeSideMetrics(s) {
     var isR = s[1].x > s[234].x;
     var tr = isR ? s[234] : s[454], go = isR ? s[172] : s[397], ch = s[152];
@@ -4350,19 +3182,15 @@
     var cosA = Math.max(-1, Math.min(1, (v1x * v2x + v1y * v2y) / Math.max(0.0001, Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y))));
     return { gonialDeg: Math.round(Math.max(115, Math.min(137, Math.acos(cosA) * (180 / Math.PI) * 0.91))) };
   }
-
   async function handleImage(event, type) {
-    var file = event.target.files[0];
-    if (!file) return;
+    var file = event.target.files[0]; if (!file) return;
     playUiSound('action');
     var reader = new FileReader();
     reader.onload = function(ev) {
       var img = new Image();
       img.onload = async function() {
-        var canvas = document.getElementById(type + 'Canvas');
-        var ctx = canvas.getContext('2d');
-        canvas.width = img.width; canvas.height = img.height;
-        ctx.drawImage(img, 0, 0); canvas.style.display = 'block';
+        var canvas = document.getElementById(type + 'Canvas'), ctx = canvas.getContext('2d');
+        canvas.width = img.width; canvas.height = img.height; ctx.drawImage(img, 0, 0); canvas.style.display = 'block';
         document.getElementById(type + 'Remove').style.display = 'flex';
         var cellEl = document.getElementById(type + 'Cell'), badgeEl = document.getElementById(type + 'Badge');
         cellEl.classList.remove('has-face', 'no-face'); badgeEl.style.display = 'block'; badgeEl.textContent = 'SCANNING...';
@@ -4373,11 +3201,9 @@
           photoState[type].valid = true;
           photoState[type].metrics = type === 'front' ? computeFrontMetrics(pts) : computeSideMetrics(pts);
           if (showOverlay) drawMonochromeOverlay(ctx, pts, img.width, img.height, type, photoState[type].metrics);
-          cellEl.classList.add('has-face'); badgeEl.textContent = i18n[lang].mapped;
-          triggerHaptic('success');
+          cellEl.classList.add('has-face'); badgeEl.textContent = i18n[lang].mapped; triggerHaptic('success');
         } else {
-          photoState[type].valid = false; cellEl.classList.add('no-face'); badgeEl.textContent = i18n[lang].noFaceShort;
-          triggerHaptic('error');
+          photoState[type].valid = false; cellEl.classList.add('no-face'); badgeEl.textContent = i18n[lang].noFaceShort; triggerHaptic('error');
         }
         updateNoticeState();
       };
@@ -4385,25 +3211,12 @@
     };
     reader.readAsDataURL(file);
   }
-
   function clampScore(v) { return Math.max(2.5, Math.min(9.4, Number(v.toFixed(1)))); }
-  function createSvgIcon(pathMarkup, clsName) {
-    var svg = document.createElementNS('http://w3.org', 'svg');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    if (clsName) svg.setAttribute('class', clsName);
-    svg.innerHTML = pathMarkup;
-    return svg;
-  }
-
   function renderAccordions(containerId, items) {
-    var container = document.getElementById(containerId);
-    if (!container) return;
-    container.innerHTML = '';
+    var container = document.getElementById(containerId); if (!container) return; container.innerHTML = '';
     items.forEach(function(data) {
-      var card = document.createElement('div');
-      card.className = 'acc-card' + (data.open ? ' open' : '');
-      var trigger = document.createElement('button');
-      trigger.type = 'button'; trigger.className = 'acc-trigger';
+      var card = document.createElement('div'); card.className = 'acc-card' + (data.open ? ' open' : '');
+      var trigger = document.createElement('button'); trigger.type = 'button'; trigger.className = 'acc-trigger';
       trigger.onclick = function() { playUiSound('accordion'); triggerHaptic('light'); card.classList.toggle('open'); };
       var left = document.createElement('div'); left.className = 'acc-left';
       var sym = document.createElement('div'); sym.className = 'acc-symbol'; sym.appendChild(createSvgIcon(data.icon, ''));
@@ -4422,7 +3235,6 @@
       card.appendChild(trigger); card.appendChild(body); container.appendChild(card);
     });
   }
-
   function runAnalysis(isLangRefresh) {
     if (!photoState.front.valid || !photoState.side.valid) return;
     if (!isLangRefresh) { playUiSound('action'); triggerHaptic('heavy'); }
@@ -4451,10 +3263,10 @@
     if (mCont) {
       mCont.innerHTML = '';
       [
-        { icon: ICONS.eye, name: isEn ? 'Canthal Tilt' : 'Наклон кантуса', val: tiltStr + ' • ' + eyeScore.toFixed(1) + '/10', sc: eyeScore },
-        { icon: ICONS.jaw, name: isEn ? 'Gonial Angle' : 'Гониальный угол', val: jawStr + ' • ' + jawScore.toFixed(1) + '/10', sc: jawScore },
-        { icon: ICONS.midface, name: 'fWHR', val: fwhrStr + ' • ' + midfaceScore.toFixed(1) + '/10', sc: midfaceScore },
-        { icon: ICONS.sym, name: isEn ? 'Symmetry' : 'Симметрия', val: symStr + ' • ' + symScore.toFixed(1) + '/10', sc: symScore }
+        { name: isEn ? 'Canthal Tilt' : 'Наклон кантуса', val: tiltStr + ' • ' + eyeScore.toFixed(1) + '/10', sc: eyeScore },
+        { name: isEn ? 'Gonial Angle' : 'Гониальный угол', val: jawStr + ' • ' + jawScore.toFixed(1) + '/10', sc: jawScore },
+        { name: 'fWHR', val: fwhrStr + ' • ' + midfaceScore.toFixed(1) + '/10', sc: midfaceScore },
+        { name: isEn ? 'Symmetry' : 'Симметрия', val: symStr + ' • ' + symScore.toFixed(1) + '/10', sc: symScore }
       ].forEach(function(it) {
         var r = document.createElement('div'); r.className = 'telemetry-row';
         r.innerHTML = '<div class="telemetry-top"><div class="telemetry-name"><span>' + it.name + '</span></div><span class="telemetry-val">' + it.val + '</span></div><div class="progress-track"><div class="progress-fill" data-target="' + Math.round(it.sc * 10) + '"></div></div>';
@@ -4471,53 +3283,29 @@
       { open: true, icon: ICONS.adjust, title: isEn ? 'Priority Action Plan' : 'План улучшений', chip: 'charlotteknows', chipCls: 'high', text: isEn ? 'Follow your macro deficit and daily hydration target.' : 'Придерживайся дефицита КБЖУ, 10 000 шагов и дневной нормы воды.' }
     ]);
 
-    var resSec = document.getElementById('resultSection');
-    resSec.style.display = 'flex';
-    requestAnimationFrame(function() {
-      document.querySelectorAll('.progress-fill').forEach(function(b) { var t = b.getAttribute('data-target'); if (t) b.style.width = t + '%'; });
-    });
+    var resSec = document.getElementById('resultSection'); resSec.style.display = 'flex';
+    requestAnimationFrame(function() { document.querySelectorAll('.progress-fill').forEach(function(b) { var t = b.getAttribute('data-target'); if (t) b.style.width = t + '%'; }); });
   }
-
   function saveReport() { playUiSound('action'); triggerHaptic('success'); }
   function resetApp() { playUiSound('undo'); removePhoto(null, 'front'); removePhoto(null, 'side'); analysisCompleted = false; lastAnalysisData = null; document.getElementById('resultSection').style.display = 'none'; }
-
   function bootApp() {
-    var sndEl = document.getElementById('soundToggle');
-    var vibEl = document.getElementById('vibroToggle');
-    if (sndEl) sndEl.checked = appPrefs.sound;
-    if (vibEl) vibEl.checked = appPrefs.vibro;
-
+    var sndEl = document.getElementById('soundToggle'), vibEl = document.getElementById('vibroToggle');
+    if (sndEl) sndEl.checked = appPrefs.sound; if (vibEl) vibEl.checked = appPrefs.vibro;
     ['mWeight', 'wWeight'].forEach(function(id) { var el = document.getElementById(id); if (el) el.value = waterState.weight; });
     ['mHeight', 'wHeight'].forEach(function(id) { var el = document.getElementById(id); if (el) el.value = waterState.height; });
     ['mAge', 'wAge'].forEach(function(id) { var el = document.getElementById(id); if (el) el.value = waterState.age; });
-
     try { window.history.replaceState({ tab: 'rating' }, ''); } catch (e) {}
-
-    recalcWaterTarget();
-    recalcMacros();
-    renderNutritionKnowledge();
-    updateStepsUi();
-    setLang(lang);
-
-    /* Launch Splash Animation & Startup Chime */
+    recalcWaterTarget(); recalcMacros(); renderNutritionKnowledge(); updateStepsUi(); setLang(lang);
     playStartupMelody();
     var unlockAudioOnce = function() { playStartupMelody(); window.removeEventListener('pointerdown', unlockAudioOnce); };
-    window.addEventListener('pointerdown', unlockAudioOnce, { once: true });
-
-    setTimeout(function() {
-      var splash = document.getElementById('splashScreen');
-      if (splash) {
-        splash.classList.add('hide');
-        setTimeout(function() { splash.style.display = 'none'; }, 500);
-      }
-    }, 950);
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootApp);
-  } else {
-    bootApp();
-  }
-</script>
+    window.addEventListener('pointerdown', unlockAudioOnce,
+{ once: true });
+setTimeout(function() {
+var splash = document.getElementById('splashScreen');
+if (splash) { splash.classList.add('hide'); setTimeout(function() { splash.style.display = 'none'; }, 500); }
+}, 950);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootApp);
+else bootApp();</script>
 </body>
 </html>
