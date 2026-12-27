@@ -34,9 +34,10 @@ jobs:
 
           python3 -c '
           import os
-          mc1 = "https://" + "repo.maven.apache.org" + "/maven2"
+                  mc1 = "https://" + "repo.maven.apache.org" + "/maven2"
           mc2 = "https://" + "repo1.maven.org" + "/maven2"
-          mirror = "https://" + "googleapis.com" + "/maven2/"
+          mirror = "https://" + "maven-central.storage-download." + "googleapis.com" + "/maven2/"
+
           init_script = f"""
           allprojects {{
               buildscript {{
