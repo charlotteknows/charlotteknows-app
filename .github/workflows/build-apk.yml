@@ -32,6 +32,7 @@ jobs:
           cp node_modules/@mediapipe/tasks-vision/vision_bundle.mjs www/mediapipe/
           cp -r node_modules/@mediapipe/tasks-vision/wasm/* www/mediapipe/wasm/
           python3 -c "import urllib.request; h = 'stor' + 'age.google' + 'apis.com'; p = '/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'; urllib.request.urlretrieve('https://' + h + p, 'www/mediapipe/face_landmarker.task')"
+          ls -lh www/mediapipe/face_landmarker.task
 
       - name: Install Capacitor & Generate Android Project
         run: |
@@ -56,7 +57,7 @@ jobs:
           for d in [f"{res_dir}/layout", f"{res_dir}/xml", f"{res_dir}/drawable", java_dir]:
               os.makedirs(d, exist_ok=True)
 
-          ns = "http://" + "sch" + "emas.and" + "roid.com"
+          ns = "http://" + "sch" + "emas.and" + "roid.com" + "/apk/res/android"
 
           with open(f"{res_dir}/drawable/widget_bg.xml", "w") as f:
               f.write(f"""<?xml version="1.0" encoding="utf-8"?>
