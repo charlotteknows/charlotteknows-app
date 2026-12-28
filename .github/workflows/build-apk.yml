@@ -52,7 +52,16 @@ jobs:
             mkdir -p assets
             cp icon.png assets/icon-only.png
             cp icon.png assets/icon-foreground.png
-            npx capacitor-assets generate --android --iconBackgroundColor '#000000'
+            python3 -c '
+          import zlib, struct
+          w, h = 1024, 1024
+          raw = b"".join(b"\x00" + b"\x00\x00\x00\xff" * w for _ in range(h))
+          def chunk(t, d):
+              return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
+          png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
+          open("assets/icon-background.png", "wb").write(png)
+          '
+            npx capacitor-assets generate --android
           fi
 
       - name: Configure Android permissions
