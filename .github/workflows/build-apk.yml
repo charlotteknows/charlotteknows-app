@@ -24,6 +24,9 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
+      - name: Setup Gradle & cache
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Prepare web files & offline MediaPipe model
         run: |
           mkdir -p www/mediapipe/wasm
@@ -64,7 +67,7 @@ jobs:
             npx capacitor-assets generate --android
           fi
 
-      - name: Configure Android permissions
+      - name: Configure Android permissions & Google Maven Mirror
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           sed -i '/<uses-permission android:name="android.permission.INTERNET" \/>/a \
@@ -73,12 +76,30 @@ jobs:
           <uses-permission android:name="android.permission.VIBRATE" \/>\
           <uses-permission android:name="android.permission.POST_NOTIFICATIONS" \/>' "$MANIFEST"
 
+          mkdir -p ~/.gradle
+          cat << 'EOF' > ~/.gradle/init.gradle
+          allprojects {
+              buildscript {
+                  repositories {
+                      maven { url "https://googleapis.com" }
+                      google()
+                      mavenCentral()
+                  }
+              }
+              repositories {
+                  maven { url "https://googleapis.com" }
+                  google()
+                  mavenCentral()
+              }
+          }
+          EOF
+
       - name: Sync web assets & build Debug APK
         run: |
           npx cap sync android
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --max-workers=2
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
