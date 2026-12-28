@@ -346,35 +346,6 @@
   .lang-btn:active { transform: scale(0.92); }
   .lang-btn.active { background-color: #ffffff; color: #000000; }
 
-  .settings-gear-btn {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background-color 0.2s var(--ios-smooth), color 0.2s var(--ios-smooth), transform 0.2s var(--ios-spring);
-  }
-
-  .settings-gear-btn:active { transform: scale(0.9); }
-  .settings-gear-btn svg {
-    width: 14.5px;
-    height: 14.5px;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 1.85;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    transition: transform 0.3s var(--ios-spring);
-  }
-
-  .settings-gear-btn.active { background-color: #ffffff; color: #000000; }
-  .settings-gear-btn.active svg { transform: rotate(90deg); }
-
   .ios-dock-anchor {
     position: fixed;
     left: 50%;
@@ -688,7 +659,6 @@
   .pdf-sheet-page { width: 100%; max-width: 460px; background: linear-gradient(160deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 28px; padding: 22px 18px 16px 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.8); }
   .pdf-h1 { font-size: 18px; line-height: 1.28; letter-spacing: -0.02em; color: #ffffff; text-transform: uppercase; }
   .pdf-lead { font-size: 13px; line-height: 1.48; color: #e5e5ea; }
-  .pdf-disclaimer { background-color: rgba(255, 255, 255, 0.05); border-left: 2.5px solid #ffffff; padding: 10px 12px; border-radius: 14px; font-size: 11px; line-height: 1.48; color: #a1a1aa; }
   .pdf-sec-title { font-size: 13.5px; color: #ffffff; text-transform: uppercase; letter-spacing: 0.02em; border-bottom: 1px solid rgba(255, 255, 255, 0.12); padding-bottom: 6px; margin-top: 2px; }
   .pdf-p { font-size: 12.5px; line-height: 1.56; color: #d1d1d6; }
   .pdf-list { display: flex; flex-direction: column; gap: 8px; }
@@ -743,13 +713,22 @@
   .plate-leg-pct { font-size: 14px; color: #ffffff; }
   .plate-leg-name { font-size: 10.5px; color: var(--text-secondary); margin-top: 2px; }
 
-  .steps-ring-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 6px 0 12px 0; }
-  .steps-big-num { font-size: 32px; letter-spacing: -0.03em; color: #ffffff; line-height: 1.05; }
+  .steps-glass-widget {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.025) 100%);
+    backdrop-filter: blur(18px) saturate(165%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    border-radius: 34px;
+    padding: 18px;
+  }
+  .steps-ring-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 10px 0 12px 0; }
+  .steps-big-num { font-size: 34px; letter-spacing: -0.03em; color: #ffffff; line-height: 1.05; }
   .steps-sub-meta { font-size: 11.5px; color: var(--text-secondary); margin-top: 3px; }
   .steps-mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px; }
-  .step-stat-pill { background-color: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); border-radius: 18px; padding: 8px 10px; text-align: center; }
+  .step-stat-pill { background-color: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 18px; padding: 9px 10px; text-align: center; }
   .step-stat-val { font-size: 13px; color: #ffffff; }
-  .step-stat-lbl { font-size: 10px; color: var(--text-secondary); margin-top: 1px; }
+  .step-stat-lbl { font-size: 10px; color: var(--text-secondary); margin-top: 2px; }
 
   .ai-lock-card { background: linear-gradient(155deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.022) 100%); border: 1px solid var(--border-strong); border-radius: 34px; padding: 24px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .ai-lock-icon { width: 56px; height: 56px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
@@ -824,12 +803,6 @@
         <button type="button" class="lang-btn" id="btnEn" onclick="setLang('en')">EN</button>
         <button type="button" class="lang-btn active" id="btnRu" onclick="setLang('ru')">RU</button>
       </div>
-      <button type="button" class="settings-gear-btn" id="gearBtn" onclick="switchTab('settings')" aria-label="Settings">
-        <svg viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="3"/>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
-        </svg>
-      </button>
     </div>
   </header>
 
@@ -1072,7 +1045,7 @@
       <button type="button" class="btn-secondary" onclick="resetApp()" data-i18n="resetBtn">Загрузить другие фото</button>
     </div>
   </main>
-  <!-- TAB 2: KBJU, PHOTO FOOD SCANNER & NUTRITION ENCYCLOPEDIA -->
+  <!-- TAB 2: KBJU, PHOTO FOOD SCANNER, GLASS PEDOMETER WIDGET & NUTRITION ENCYCLOPEDIA -->
   <section class="tab-view" id="tab-macros">
     <div class="sheet-top-bar">
       <button type="button" class="sheet-back-plain" onclick="switchTab('rating')">
@@ -1132,6 +1105,52 @@
       <div style="display:grid; grid-template-columns: 2fr 1fr; gap:8px;">
         <button type="button" class="btn-primary" style="padding:12px 16px; font-size:13px;" onclick="addCustomMacros()" data-i18n="addMealBtn">Записать приём</button>
         <button type="button" class="btn-secondary" style="padding:12px 12px; font-size:12.5px;" onclick="resetDailyMacros()" data-i18n="resetDayBtn">Сброс дня</button>
+      </div>
+    </div>
+
+    <!-- Styled Liquid Glass Pedometer Widget -->
+    <div class="steps-glass-widget">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div class="section-eyebrow" style="margin-bottom:0;">
+          <span class="dot"></span>
+          <span data-i18n="stepsWidgetBadge">активность дня • лимфодренаж</span>
+        </div>
+        <span class="status-chip" id="stepsSensorChip">Датчик готов</span>
+      </div>
+
+      <div class="steps-ring-row">
+        <div>
+          <div class="steps-big-num" id="stepsCountVal">0</div>
+          <div class="steps-sub-meta" id="stepsGoalMeta">Цель: 10 000 шагов • 0%</div>
+        </div>
+        <button type="button" class="flow-pill-btn" id="stepsToggleBtn" onclick="togglePedometerSensor()">
+          <span id="stepsBtnText">Включить датчик</span>
+        </button>
+      </div>
+
+      <div class="progress-track" style="margin-bottom:12px;">
+        <div class="progress-fill" id="stepsProgressFill"></div>
+      </div>
+
+      <div class="steps-mini-stats">
+        <div class="step-stat-pill">
+          <div class="step-stat-val" id="stepsKmVal">0.0 км</div>
+          <div class="step-stat-lbl" data-i18n="stepsDistLbl">Дистанция</div>
+        </div>
+        <div class="step-stat-pill">
+          <div class="step-stat-val" id="stepsKcalVal">0 ккал</div>
+          <div class="step-stat-lbl" data-i18n="stepsBurnLbl">Сожжено</div>
+        </div>
+        <div class="step-stat-pill">
+          <div class="step-stat-val" id="stepsMinVal">0 мин</div>
+          <div class="step-stat-lbl" data-i18n="stepsTimeLbl">Ходьба</div>
+        </div>
+      </div>
+
+      <div class="water-quick-grid" style="margin-top:6px;">
+        <button type="button" class="water-add-btn" onclick="addManualSteps(500)">+500<span>~5 мин</span></button>
+        <button type="button" class="water-add-btn" onclick="addManualSteps(1500)">+1500<span>Прогулка</span></button>
+        <button type="button" class="water-add-btn" onclick="resetDailySteps()">Сброс<span>Новый день</span></button>
       </div>
     </div>
 
@@ -1269,7 +1288,7 @@
       <div class="acc-stack" id="nutritionKnowledgeContainer"></div>
     </div>
   </section>
-  <!-- TAB 3: WATER, HOURLY BARS & UNDO -->
+  <!-- TAB 3: WATER, ANATOMICAL STOMACH, HOURLY BARS & UNDO -->
   <section class="tab-view" id="tab-water">
     <div class="sheet-top-bar">
       <button type="button" class="sheet-back-plain" onclick="switchTab('rating')">
@@ -1378,7 +1397,7 @@
     </div>
   </section>
 
-  <!-- TAB 4: GUIDES LIBRARY (LARGE TOP-RIGHT SEARCH) -->
+  <!-- TAB 4: GUIDES LIBRARY (LARGE TOP-RIGHT SEARCH & ALL 6 PDFs) -->
   <section class="tab-view" id="tab-guides">
     <div class="sheet-top-bar">
       <button type="button" class="sheet-back-plain" onclick="switchTab('rating')">
@@ -1425,75 +1444,7 @@
       <div class="acc-stack" id="libraryGuidesList"></div>
     </div>
   </section>
-
-  <!-- TAB 5: PEDOMETER WIDGET -->
-  <section class="tab-view" id="tab-steps">
-    <div class="sheet-top-bar">
-      <button type="button" class="sheet-back-plain" onclick="switchTab('rating')">
-        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-        <span data-i18n="backPlain">Назад</span>
-      </button>
-      <div class="sheet-title-lbl" data-i18n="stepsSheetTitle">Шагомер и активность</div>
-      <div style="width:52px;"></div>
-    </div>
-
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div class="section-eyebrow" style="margin-bottom:0;">
-          <span class="dot"></span>
-          <span data-i18n="stepsWidgetBadge">активность дня • лимфодренаж</span>
-        </div>
-        <span class="status-chip" id="stepsSensorChip">Датчик готов</span>
-      </div>
-
-      <div class="steps-ring-row">
-        <div>
-          <div class="steps-big-num" id="stepsCountVal">0</div>
-          <div class="steps-sub-meta" id="stepsGoalMeta">Цель: 10 000 шагов • 0%</div>
-        </div>
-        <button type="button" class="flow-pill-btn" id="stepsToggleBtn" onclick="togglePedometerSensor()">
-          <span id="stepsBtnText">Включить датчик</span>
-        </button>
-      </div>
-
-      <div class="progress-track" style="margin-bottom:12px;">
-        <div class="progress-fill" id="stepsProgressFill"></div>
-      </div>
-
-      <div class="steps-mini-stats">
-        <div class="step-stat-pill">
-          <div class="step-stat-val" id="stepsKmVal">0.0 км</div>
-          <div class="step-stat-lbl" data-i18n="stepsDistLbl">Дистанция</div>
-        </div>
-        <div class="step-stat-pill">
-          <div class="step-stat-val" id="stepsKcalVal">0 ккал</div>
-          <div class="step-stat-lbl" data-i18n="stepsBurnLbl">Сожжено</div>
-        </div>
-        <div class="step-stat-pill">
-          <div class="step-stat-val" id="stepsMinVal">0 мин</div>
-          <div class="step-stat-lbl" data-i18n="stepsTimeLbl">Ходьба</div>
-        </div>
-      </div>
-
-      <div class="water-quick-grid" style="margin-top:6px;">
-        <button type="button" class="water-add-btn" onclick="addManualSteps(500)">+500<span>~5 мин</span></button>
-        <button type="button" class="water-add-btn" onclick="addManualSteps(1500)">+1500<span>Прогулка</span></button>
-        <button type="button" class="water-add-btn" onclick="resetDailySteps()">Сброс<span>Новый день</span></button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="section-eyebrow">
-        <span class="dot"></span>
-        <span>влияние шагов на рельеф лица</span>
-      </div>
-      <div class="card-heading">Почему 8 000–12 000 шагов убирают отёки</div>
-      <div class="card-sub" style="margin-bottom:0;">
-        Ритмичная ходьба работает как мышечный насос для лимфатической системы, ускоряет расход гликогена без скачков кортизола (в отличие от изнуряющего бега) и сжигает дополнительно 300–450 ккал в сутки для проявления скул.
-      </div>
-    </div>
-  </section>
-  <!-- TAB 6: AI CHAT -->
+  <!-- TAB 5: AI CHAT & SYSTEM LINKS -->
   <section class="tab-view" id="tab-ai">
     <div class="sheet-top-bar">
       <button type="button" class="sheet-back-plain" onclick="switchTab('rating')">
@@ -1556,42 +1507,19 @@
         </button>
       </form>
     </div>
-  </section>
-
-  <!-- TAB 7: SETTINGS -->
-  <section class="tab-view" id="tab-settings">
-    <div class="sheet-top-bar">
-      <button type="button" class="sheet-back-plain" onclick="switchTab('rating')">
-        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-        <span data-i18n="backPlain">Назад</span>
-      </button>
-      <div class="sheet-title-lbl" data-i18n="setTitle">Настройки</div>
-      <div style="width:52px;"></div>
-    </div>
 
     <div class="card">
       <div class="section-eyebrow">
         <span class="dot"></span>
-        <span data-i18n="setBadge">параметры системы</span>
+        <span data-i18n="setBadge">параметры системы и каналы</span>
       </div>
-      <div class="card-heading" data-i18n="setTitle">Настройки приложения</div>
-      <div class="card-sub" data-i18n="setDesc">Персонализация языка, тактильного отклика и системных звуков.</div>
-
-      <div class="control-group">
-        <div class="control-label">
-          <span data-i18n="setLangLbl">Язык интерфейса</span>
-        </div>
-        <div class="segmented-row" style="grid-template-columns: 1fr 1fr;">
-          <button type="button" class="seg-btn active" id="setLangRu" onclick="setLang('ru')">Русский (RU)</button>
-          <button type="button" class="seg-btn" id="setLangEn" onclick="setLang('en')">English (EN)</button>
-        </div>
-      </div>
+      <div class="card-heading" data-i18n="setTitle">Отклик и официальные ресурсы</div>
 
       <div class="overlay-toggle-card" style="margin-top:10px;">
         <div class="toggle-info">
           <div>
             <div class="toggle-title" data-i18n="setSoundTitle">Звуки и мелодия запуска</div>
-            <div class="toggle-sub" data-i18n="setSoundSub">Индивидуальные мягкие звуки для кнопок, переключателей и блоков</div>
+            <div class="toggle-sub" data-i18n="setSoundSub">Индивидуальные мягкие звуки для кнопок и переключателей</div>
           </div>
         </div>
         <label class="ios-switch">
@@ -1627,8 +1555,6 @@
           <span>TikTok</span>
         </a>
       </div>
-
-      <button type="button" class="btn-secondary" style="margin-top:14px;" onclick="switchTab('rating')" data-i18n="setBackBtn">Вернуться на главную</button>
     </div>
   </section>
 
@@ -1653,10 +1579,6 @@
       <button type="button" class="ios-dock-item" id="dock-water" onclick="switchTab('water')">
         <svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
         <span data-i18n="navWater">Вода</span>
-      </button>
-      <button type="button" class="ios-dock-item" id="dock-steps" onclick="switchTab('steps')">
-        <svg viewBox="0 0 24 24"><path d="M13 4v6l4 2"/><circle cx="12" cy="12" r="9"/></svg>
-        <span data-i18n="navSteps">Шаги</span>
       </button>
       <button type="button" class="ios-dock-item" id="dock-guides" onclick="switchTab('guides')">
         <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -1923,7 +1845,7 @@
 
   var i18n = {
     en: {
-      appBadge: "FULL APP", subtitle: "full app • rating, macros, hydro & AI", navRating: "Rating", navMacros: "Macros", navWater: "Hydro", navSteps: "Steps", navGuides: "Guides", navAi: "AI", backPlain: "Back",
+      appBadge: "FULL APP", subtitle: "full app • rating, macros, hydro & AI", navRating: "Rating", navMacros: "Macros", navWater: "Hydro", navGuides: "Guides", navAi: "AI", backPlain: "Back",
       step1: "step 01 • projection upload", photoTitle: "Front & side profile", photoDesc: "Upload two photos with a neutral expression. Any lighting or camera setup works — a retake is only requested if no face is detected.",
       frontLabel: "Front 0°", frontHint: "Straight gaze", sideLabel: "Profile 90°", sideHint: "Side turn", step2: "step 02 • soft tissue", softTitle: "Current baseline",
       softDesc: "Select your current soft-tissue state to calculate realistic improvement potential.", skinLbl: "Skin clarity", skinLow: "Poor", skinMid: "Average", skinHigh: "Better",
@@ -1952,7 +1874,7 @@
       waterUndoLbl: "Remove last entry (−250 ml)", waterChartBadge: "intake dynamics", waterChartTitle: "Hourly hydration bars", waterCalcBadge: "custom calculation",
       waterCalcTitle: "Body metrics & puffiness", waterCalcDesc: "Daily water target and gastric absorption speed are calculated from weight, height, age, and facial water retention.",
       weightLbl: "Weight (kg)", heightLbl: "Height (cm)", ageLbl: "Age", bloatLevelLbl: "Morning facial puffiness level", bloatLow: "None", bloatMid: "Moderate", bloatHigh: "High",
-      waterRemTitle: "Hydration reminders", waterRemSub: "Every 90 min (stops 2.5h before sleep)", stepsSheetTitle: "Pedometer & Activity",
+      waterRemTitle: "Hydration reminders", waterRemSub: "Every 90 min (stops 2.5h before sleep)",
       stepsWidgetBadge: "daily steps • lymph drainage", stepsDistLbl: "Distance", stepsBurnLbl: "Burned", stepsTimeLbl: "Walking",
       guideGraphBadge: "interactive map", guideGraphTitle: "Looksmaxxing connections schema",
       guideGraphDesc: "Open the graph, pinch with 2 fingers to zoom, and drag frosted glass priority nodes up or down to shift your focus.",
@@ -1963,12 +1885,12 @@
       aiStep1: "1. Upload Front 0° and Profile 90° in Rating", aiStep2: "2. Tap «Calculate score & potential»", aiStep3: "3. AI Chat unlocks automatically with your telemetry",
       aiGoRatingBtn: "Go to Rating tab →", aiSub: "Powered by your telemetry • clears on exit", aiClearBtn: "Clear chat", aiInputPlaceholder: "Ask AI about your scan...",
       chip1: "Full audit of my scan", chip2: "How to fix puffiness & salt?", chip3: "Skin & acne protocol", chip4: "My calorie deficit & macros",
-      setBadge: "system preferences", setTitle: "Settings", setDesc: "Customize interface language, tactile feedback, and system click sounds.",
-      setLangLbl: "Interface language", setSoundTitle: "UI sounds & launch chime", setSoundSub: "Distinct soft acoustic feedback for buttons, switches, and cards",
-      setVibroTitle: "Soft haptics", setVibroSub: "Delicate tactile pulse on interactions", setBackBtn: "Back to main screen"
+      setBadge: "system preferences & channels", setTitle: "Haptics & official channels",
+      setSoundTitle: "UI sounds & launch chime", setSoundSub: "Distinct soft acoustic feedback for buttons and switches",
+      setVibroTitle: "Soft haptics", setVibroSub: "Delicate tactile pulse on interactions"
     },
     ru: {
-      appBadge: "FULL APP", subtitle: "полноценное приложение • оценка, кбжу и гайды", navRating: "Рейтинг", navMacros: "КБЖУ", navWater: "Вода", navSteps: "Шаги", navGuides: "Гайды", navAi: "ИИ", backPlain: "Назад",
+      appBadge: "FULL APP", subtitle: "полноценное приложение • оценка, кбжу и гайды", navRating: "Рейтинг", navMacros: "КБЖУ", navWater: "Вода", navGuides: "Гайды", navAi: "ИИ", backPlain: "Назад",
       step1: "шаг 01 • загрузка проекций", photoTitle: "Анфас и боковой профиль", photoDesc: "Загрузи два фото с нейтральным выражением лица. Снимки принимаются в любых условиях — главное, чтобы в кадре было видно лицо.",
       frontLabel: "Анфас 0°", frontHint: "Прямой взгляд", sideLabel: "Профиль 90°", sideHint: "Поворот вбок", step2: "шаг 02 • состояние тканей", softTitle: "Текущая база внешности",
       softDesc: "Уточни параметры мягких тканей для точного расчёта потенциала улучшений.", skinLbl: "Состояние кожи", skinLow: "Плохо", skinMid: "Среднее", skinHigh: "Лучше",
@@ -1997,7 +1919,7 @@
       waterUndoLbl: "Убрать последнюю порцию (−250 мл)", waterChartBadge: "динамика приёма", waterChartTitle: "Столбики гидратации по часам", waterCalcBadge: "индивидуальный расчёт",
       waterCalcTitle: "Параметры тела и отёчность", waterCalcDesc: "Норма воды и скорость усвоения рассчитываются по весу, росту, возрасту и задержке жидкости в мягких тканях.",
       weightLbl: "Вес (кг)", heightLbl: "Рост (см)", ageLbl: "Возраст", bloatLevelLbl: "Степень утренней отёчности лица", bloatLow: "Нет", bloatMid: "Умеренная", bloatHigh: "Сильная",
-      waterRemTitle: "Напоминания о воде", waterRemSub: "Каждые 90 мин (стоп за 2.5 ч до сна)", stepsSheetTitle: "Шагомер и активность",
+      waterRemTitle: "Напоминания о воде", waterRemSub: "Каждые 90 мин (стоп за 2.5 ч до сна)",
       stepsWidgetBadge: "активность дня • лимфодренаж", stepsDistLbl: "Дистанция", stepsBurnLbl: "Сожжено", stepsTimeLbl: "Ходьба",
       guideGraphBadge: "интерактивная карта", guideGraphTitle: "Схема связей луксмаксинга",
       guideGraphDesc: "Открой граф, приближай 2 пальцами и перетаскивай стеклянные узлы приоритетов вверх/вниз для смены главного фокуса.",
@@ -2008,9 +1930,9 @@
       aiStep1: "1. Загрузи анфас 0° и профиль 90° во вкладке «Рейтинг»", aiStep2: "2. Нажми «Рассчитать рейтинг и потенциал»", aiStep3: "3. ИИ-чат откроется автоматически с твоей телеметрией",
       aiGoRatingBtn: "Перейти во вкладку «Рейтинг» →", aiSub: "Работает по твоим замерам • очищается при выходе", aiClearBtn: "Очистить чат", aiInputPlaceholder: "Спроси ИИ по твоим замерам...",
       chip1: "Полный разбор моих замеров", chip2: "Как убрать отеки и соль?", chip3: "План по акне и коже", chip4: "Мой дефицит КБЖУ для лица",
-      setBadge: "параметры системы", setTitle: "Настройки", setDesc: "Персонализация языка, тактильного отклика и системных звуков.",
-      setLangLbl: "Язык интерфейса", setSoundTitle: "Звуки и мелодия запуска", setSoundSub: "Индивидуальные мягкие звуки для кнопок, переключателей и блоков",
-      setVibroTitle: "Мягкая вибрация", setVibroSub: "Деликатный тактильный импульс при действиях", setBackBtn: "Вернуться на главную"
+      setBadge: "параметры системы и каналы", setTitle: "Отклик и официальные ресурсы",
+      setSoundTitle: "Звуки и мелодия запуска", setSoundSub: "Индивидуальные мягкие звуки для кнопок и переключателей",
+      setVibroTitle: "Мягкая вибрация", setVibroSub: "Деликатный тактильный импульс при действиях"
     }
   };
   function setLang(newLang) {
@@ -2022,12 +1944,8 @@
 
     var btnEn = document.getElementById('btnEn');
     var btnRu = document.getElementById('btnRu');
-    var setEn = document.getElementById('setLangEn');
-    var setRu = document.getElementById('setLangRu');
     if (btnEn) btnEn.classList.toggle('active', lang === 'en');
     if (btnRu) btnRu.classList.toggle('active', lang === 'ru');
-    if (setEn) setEn.classList.toggle('active', lang === 'en');
-    if (setRu) setRu.classList.toggle('active', lang === 'ru');
 
     document.querySelectorAll('[data-i18n]').forEach(function(el) {
       var key = el.getAttribute('data-i18n');
@@ -2175,9 +2093,6 @@
       }
     }
 
-    var gearBtn = document.getElementById('gearBtn');
-    if (gearBtn) gearBtn.classList.toggle('active', tabName === 'settings');
-
     if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.BackButton) {
       if (tabName !== 'rating' || tabHistory.length > 1) {
         window.Telegram.WebApp.BackButton.show();
@@ -2189,12 +2104,11 @@
     if (tabName === 'macros') {
       recalcMacros();
       renderNutritionKnowledge();
+      updateStepsUi();
     } else if (tabName === 'water') {
       enableTiltSensorAuto();
       startStomachWaveLoop();
       renderWaterBarsChart();
-    } else if (tabName === 'steps') {
-      updateStepsUi();
     } else if (tabName === 'guides') {
       renderGuidesLibrary();
     } else if (tabName === 'ai') {
@@ -2789,7 +2703,7 @@
   }
   function addManualSteps(n) { playUiSound('action'); triggerHaptic('light'); stepState.steps += n; saveStepsState(); updateStepsUi(); }
   function resetDailySteps() { playUiSound('undo'); triggerHaptic('light'); stepState.steps = 0; saveStepsState(); updateStepsUi(); }
-  /* 5-PAGE PDF GUIDES LIBRARY */
+  /* 5-PAGE PDF GUIDES LIBRARY (ALL 6 PROTOCOLS) */
   var activeGuideCategory = 'all';
   var PDF_PROTOCOLS = [
     { id: 'hydro_sodium', cat: 'water', code: 'CK-01', titleRu: 'Биохимия водно-электролитного баланса и дренаж лица', titleEn: 'Water-Electrolyte Biochemistry & Facial Drainage', subRu: 'Протокол контроля натрия, калия и утренней пастозности', subEn: 'Protocol for sodium-potassium control and de-bloating', pages: [
@@ -2806,18 +2720,47 @@
       { h1: '4. ТРИГГЕРЫ', lead: 'Контроль сахара и гигиены.', bullets: ['Снижение сахара и замена наволочки каждые 3 дня.'] },
       { h1: '5. ОШИБКИ', lead: 'Что закрепит воспаления.', bullets: ['Не совмещай кислоты и ретиноиды в один вечер.'] }
     ]},
-    { id: 'jaw_orthotropics', cat: 'jaw', code: 'CK-05', titleRu: 'Биомеханика нижней трети: челюсть, язык и осанка', titleEn: 'Lower Third Biomechanics: Jawline, Tongue & Posture', subRu: 'Положение языка на нёбе, шея и 10–13% жира', subEn: 'Palatal tongue posture, cervical alignment, and 10–13% BF', pages: [
+    { id: 'eye_area', cat: 'eyes', code: 'CK-03', titleRu: 'Периорбитальная зона: взгляд, веки и тёмные круги', titleEn: 'Periorbital Area: Gaze, Eyelids & Dark Circles', subRu: 'Устранение отёков под глазами, сосудистых теней и усталого взгляда', subEn: 'Fixing under-eye puffiness, vascular shadows, and tired gaze', pages: [
+      { h1: '1. АНАТОМИЯ ПЕРИОРБИТАЛЬНОЙ ЗОНЫ', lead: 'Толщина кожи вокруг глаз составляет всего 0.4–0.5 мм, поэтому любые сосудистые и лимфатические сбои сразу видны.', bullets: ['Светлая склера и спокойный фокус взгляда усиливают зрительный контакт.', 'Уменьшение экспозиции верхнего века достигается за счёт снижения отёка и правильного тонуса круговой мышцы глаза.'] },
+      { h1: '2. ДИАГНОСТИКА ТЁМНЫХ КРУГОВ', lead: 'Разные типы потемнений требуют разного подхода.', table: { headers: ['Тип кругов', 'Признак', 'Решение'], rows: [['Сосудистые', 'Синеватый оттенок', 'Кофеин 5% + сон 7.5–8.5 ч'], ['Пигментные', 'Коричневый тон', 'Витамин С + SPF 50'], ['Структурные', 'Слёзная борозда', 'Гидратация + ретинол для век']] } },
+      { h1: '3. УТРЕННИЙ ПРОТОКОЛ ДЛЯ ВЕК', lead: 'Снятие утреннего застоя за 5 минут после пробуждения.', bullets: ['Сыворотка с кофеином 5% + EGCG по орбитальной косточке (не на подвижное веко).', 'Прохладный компресс на 2 минуты для сужения поверхностных капилляров.'] },
+      { h1: '4. ЗАЩИТА ОТ ФОТОСТАРЕНИЯ', lead: 'Ультрафиолет быстрее всего разрушает коллаген вокруг глаз.', bullets: ['Наноси солнцезащитный крем SPF 50 вплоть до ресничного края каждое утро.', 'Избегай трения глаз руками при снятии усталости — это растягивает связки век.'] },
+      { h1: '5. РЕЖИМ СНА И ЭКРАНОВ', lead: 'Цифровое перенапряжение вызывает прищур и спазм круговой мышцы.', bullets: ['Правило 20-20-20 при работе за экраном и сон в полной темноте на спине.'] }
+    ]},
+    { id: 'facial_leanness', cat: 'fat', code: 'CK-04', titleRu: 'Липолиз и рельеф лица: выход на 10–13% жира', titleEn: 'Facial Lipolysis & Definition: Reaching 10–13% BF', subRu: 'Протокол дефицита калорий для проявления скул, подбородка и угла челюсти', subEn: 'Caloric deficit protocol to reveal cheekbones and jawline', pages: [
+      { h1: '1. ПОРОГ ПРОЯВЛЕНИЯ КОСТНОЙ СТРУКТУРЫ', lead: 'Даже выраженная скуловая дуга и угол челюсти скрываются под подкожно-жировой клетчаткой при проценте жира выше 16%.', bullets: ['Оптимальный диапазон рельефа для мужчин — 10–13% жира, для женщин — 18–21%.', 'Точечного жиросжигания только на лице не существует — уходит общий процент жира.'] },
+      { h1: '2. РАСЧЁТ ДЕФИЦИТА БЕЗ ПОТЕРИ МЫШЦ', lead: 'Слишком жёсткий дефицит разрушает коллаген и делает лицо измождённым.', table: { headers: ['Параметр', 'Норма на сушке', 'Зачем нужно'], rows: [['Дефицит', '−350…−500 ккал', 'Темп 0.5–0.7% веса в неделю'], ['Белок', '2.0 г на кг веса', 'Защита мышц и упругости кожи'], ['Жиры', '0.85 г на кг веса', 'Гормональный фон и липиды кожи']] } },
+      { h1: '3. ВЫСОКООБЪЁМНОЕ ПИТАНИЕ', lead: 'Контроль голода за счёт клетчатки и постного белка.', bullets: ['Заменяй жидкие калории и сладкие соусы на цельные продукты и овощи.', 'Держи 50% каждой тарелки за некрахмалистыми овощами и зеленью.'] },
+      { h1: '4. РОЛЬ АКТИВНОСТИ И ШАГОВ', lead: 'Низкоинтенсивное кардио сжигает жир без скачков кортизола.', bullets: ['8 000–12 000 шагов ежедневно дают дополнительный расход 350–450 ккал и усиливают лимфоток.'] },
+      { h1: '5. ВЫХОД С СУШКИ', lead: 'Закрепление результата без отката.', bullets: ['Постепенно поднимай калорийность на +150 ккал в неделю до уровня поддержания.'] }
+    ]},
+    { id: 'jaw_orthotropics', cat: 'jaw', code: 'CK-05', titleRu: 'Биомеханика нижней трети: челюсть, язык и осанка', titleEn: 'Lower Third Biomechanics: Jawline, Tongue & Posture', subRu: 'Положение языка на нёбе, шея и контур нижней челюсти', subEn: 'Palatal tongue posture, cervical alignment, and jawline contour', pages: [
       { h1: '1. ГОНИАЛЬНЫЙ УГОЛ', lead: 'Чёткость челюсти зависит от угла 115–122° и низкого процента жира.', bullets: ['Прилегание языка к нёбу подтягивает дно полости рта вверх.'] },
       { h1: '2. ФАКТОРЫ КОНТУРА', lead: 'Осанка и дыхание.', table: { headers: ['Фактор', 'Норма', 'Коррекция'], rows: [['Язык', 'На твёрдом нёбе', 'Фиксация 24/7'], ['Шея', 'Ухо над плечом', 'Chin tucks 3×15']] } },
       { h1: '3. CHIN TUCKS', lead: 'Выравнивание шейного лордоза у стены.', bullets: ['Задвигай подбородок горизонтально назад 3 подхода по 15 повторений.'] },
       { h1: '4. ЖЕВАТЕЛЬНАЯ СИММЕТРИЯ', lead: 'Равномерная работа массетеров.', bullets: ['Пережёвывай пищу равномерно обеими сторонами (50/50).'] },
       { h1: '5. ПРОТИВОПОКАЗАНИЯ', lead: 'Безопасность ВНЧС.', bullets: ['При щелчках или боли в суставе прекрати нагрузку и обратись к гнатологу.'] }
+    ]},
+    { id: 'brows_hair_framing', cat: 'framing', code: 'CK-06', titleRu: 'Обрамление лица: густота бровей, волосы и уход за губами', titleEn: 'Facial Framing: Brow Density, Hairline & Lip Care', subRu: 'Рост волосков бровей, объём причёски и защита красной каймы губ', subEn: 'Brow follicle growth, hair framing, and lip barrier protection', pages: [
+      { h1: '1. АРХИТЕКТУРА БРОВЕЙ', lead: 'Низко посаженные, густые и горизонтальные брови визуально усиливают верхнюю треть лица.', bullets: ['Не выщипывай нижнюю линию бровей — удаляй только отдельные волоски на переносице.', 'Длина хвостика брови должна доходить до диагонали от крыла носа через внешний угол глаза.'] },
+      { h1: '2. СТИМУЛЯЦИЯ РОСТА ВОЛОСКОВ', lead: 'Питание фолликулов и микроциркуляция.', table: { headers: ['Зона', 'Средство', 'Режим'], rows: [['Брови', 'Пептидная сыворотка / касторовое масло', 'Ежедневно на ночь'], ['Кожа головы', 'Мягкий шампунь + массаж 3 мин', 'При каждом мытье'], ['Губы', 'Бальзам с церамидами + SPF', 'Перед выходом и сном']] } },
+      { h1: '3. ПОДБОР СТРИЖКИ ПО ПРОПОРЦИЯМ', lead: 'Волосы корректируют высоту лба и ширину скул.', bullets: ['При высоком лбе выбирай текстурированную чёлку или объём спереди.', 'При широких скулах избегай излишнего объёма по бокам, оставляя акцент сверху.'] },
+      { h1: '4. УХОД ЗА ГУБАМИ', lead: 'Сухие и потрескавшиеся губы снижают опрятность нижней трети.', bullets: ['Используй бальзам с ланолином, пантенолом или маслом ши вместо облизывания губ на ветру.'] },
+      { h1: '5. ГИГИЕНА И ДЕТАЛИ', lead: 'Мелочи, формирующие ухоженный вид.', bullets: ['Регулярно подравнивай контур висков, затылка и убирай лишние волоски в носу и ушах.'] }
     ]}
   ];
 
   function renderGuidesLibrary() {
     var isEn = lang === 'en';
-    var cats = [{ id: 'all', label: isEn ? 'All PDFs' : 'Все PDF' }, { id: 'water', label: isEn ? 'Water & Salt' : 'Вода и соль' }, { id: 'skin', label: isEn ? 'Skin & Acne' : 'Кожа и акне' }, { id: 'jaw', label: isEn ? 'Jaw & Posture' : 'Челюсть и осанка' }];
+    var cats = [
+      { id: 'all', label: isEn ? 'All 6 PDFs' : 'Все 6 PDF' },
+      { id: 'water', label: isEn ? 'Water & Salt' : 'Вода и соль' },
+      { id: 'skin', label: isEn ? 'Skin & Acne' : 'Кожа и акне' },
+      { id: 'eyes', label: isEn ? 'Eye Area' : 'Зона глаз' },
+      { id: 'fat', label: isEn ? '10–13% Cut' : 'Сушка лица' },
+      { id: 'jaw', label: isEn ? 'Jaw & Posture' : 'Челюсть' },
+      { id: 'framing', label: isEn ? 'Brows & Hair' : 'Брови и волосы' }
+    ];
     var catRow = document.getElementById('guideCategoryRow');
     if (catRow) {
       catRow.innerHTML = '';
@@ -2911,6 +2854,8 @@
       reply = isEn ? 'Keep Potassium:Sodium at 2.5:1 (4000 mg potassium/day), drink ' + waterState.dailyTarget + ' ml water steadily until 2.5h before sleep.' : 'Держи Калий:Натрий 2.5:1 (4000 мг калия в день), выпивай ' + waterState.dailyTarget + ' мл воды до 19:30.';
     } else if (norm.indexOf('кбжу') !== -1 || norm.indexOf('дефицит') !== -1 || norm.indexOf('сушк') !== -1 || norm.indexOf('macro') !== -1) {
       reply = isEn ? 'Target: ' + macroState.targetKcal + ' kcal (' + macroState.targetP + 'g P / ' + macroState.targetF + 'g F / ' + macroState.targetC + 'g C).' : 'Твой коридор: ' + macroState.targetKcal + ' ккал (' + macroState.targetP + ' г Б / ' + macroState.targetF + ' г Ж / ' + macroState.targetC + ' г У).';
+    } else if (norm.indexOf('кож') !== -1 || norm.indexOf('акне') !== -1 || norm.indexOf('skin') !== -1 || norm.indexOf('acne') !== -1) {
+      reply = isEn ? 'Use pH 5.0 cleanser + SPF 50 AM, BHA 2% or Adapalene 0.1% PM, and cut added sugar below 25g/day.' : 'Утро: мягкий гель pH 5.0 + SPF 50. Вечер: BHA 2% или адапален 0.1% + крем с церамидами, сахар <25 г/день.';
     } else {
       reply = isEn ? 'Scan summary (' + d.tier.toUpperCase() + ' • ' + d.score.toFixed(1) + ' → ' + d.potential.toFixed(1) + '/10): CT ' + d.tiltStr + ', fWHR ' + d.fwhrStr + ', gonial ' + d.jawStr + ', symmetry ' + d.symStr + '.' : 'Сводка по твоему скану (' + d.tier.toUpperCase() + ' • ' + d.score.toFixed(1) + ' → ' + d.potential.toFixed(1) + '/10): наклон кантуса ' + d.tiltStr + ', fWHR ' + d.fwhrStr + ', гониальный угол ' + d.jawStr + ', симметрия ' + d.symStr + '.';
     }
@@ -3006,7 +2951,6 @@
     var endPtr = function(e) { pointers.delete(e.pointerId); if (flowState.activeNode) { var el = flowState.nodeEls[flowState.activeNode.id]; if (el) el.classList.remove('dragging'); flowState.activeNode = null; } if (pointers.size === 0) { flowState.isPanning = false; flowState.pinchStartDist = 0; } };
     wrap.addEventListener('pointerup', endPtr); wrap.addEventListener('pointercancel', endPtr);
   }
-
   /* FACE LANDMARKER & FULL 25-POINT OVERLAY ENGINE */
   function selectOpt(btn, group, val, level) {
     softScores[group] = val; playUiSound('switch'); triggerHaptic('light');
@@ -3235,6 +3179,24 @@
       card.appendChild(trigger); card.appendChild(body); container.appendChild(card);
     });
   }
+  function renderTierTable(activeTier) {
+    var isEn = lang === 'en';
+    var rows = [
+      { key: 'chad', tier: 'Chad', score: '8.2–9.4', share: 'Top 0.5%', desc: isEn ? 'Elite bone mass, positive tilt, sharp gonial angle' : 'Эталонная костная масса, позитивный кантус, чёткий угол челюсти' },
+      { key: 'chadlite', tier: 'Chadlite', score: '7.2–8.1', share: 'Top 2%', desc: isEn ? 'Strong angularity, compact midface, high symmetry' : 'Выраженная угловатость, компактная средняя треть, высокая симметрия' },
+      { key: 'htn', tier: 'HTN', score: '6.2–7.1', share: 'Top 10%', desc: isEn ? 'Above-average harmony, defined jawline, clean skin' : 'Гармония выше среднего, читаемая челюсть, чистая кожа' },
+      { key: 'mtn', tier: 'MTN', score: '5.1–6.1', share: 'Average', desc: isEn ? 'Balanced baseline with high soft-tissue upside' : 'Сбалансированная база с высоким потенциалом через рельеф и уход' },
+      { key: 'ltn', tier: 'LTN', score: '4.2–5.0', share: 'Below avg', desc: isEn ? 'Soft contours or minor asymmetry; strong gains from leanness' : 'Смягчённые контуры или лёгкая асимметрия; сильный буст от сушки' },
+      { key: 'sub5', tier: 'Sub 5', score: '2.5–4.1', share: 'Low', desc: isEn ? 'Recessed lower third or high puffiness; requires posture & cut' : 'Ретрузия нижней трети или отёчность; фокус на осанке и дефиците' }
+    ];
+    var tbody = document.getElementById('tierTableBody'); if (!tbody) return; tbody.innerHTML = '';
+    rows.forEach(function(r) {
+      var tr = document.createElement('tr');
+      if (r.key === activeTier) tr.className = 'active-row';
+      tr.innerHTML = '<td>' + r.tier + '</td><td>' + r.score + '</td><td>' + r.share + '</td><td>' + r.desc + '</td>';
+      tbody.appendChild(tr);
+    });
+  }
   function runAnalysis(isLangRefresh) {
     if (!photoState.front.valid || !photoState.side.valid) return;
     if (!isLangRefresh) { playUiSound('action'); triggerHaptic('heavy'); }
@@ -3244,20 +3206,23 @@
     var midfaceScore = clampScore(fm.fwhr >= 1.85 && fm.fwhr <= 2.12 ? 8.6 + (fm.fwhr - 1.85) * 2.2 : 8.4 - Math.abs(1.88 - fm.fwhr) * 14);
     var symScore = clampScore(4.8 + (fm.symPercent - 89) * 0.5);
     var thirdsScore = clampScore(3.8 + fm.thirdsBalance * 5.2);
-    var finalScore = clampScore(eyeScore * 0.30 + jawScore * 0.30 + midfaceScore * 0.20 + symScore * 0.10 + thirdsScore * 0.10);
-    var potentialScore = Math.min(9.4, Number((finalScore + 1.1).toFixed(1)));
+    var softAvg = (softScores.skin + softScores.lean + softScores.hair) / 3;
+    var finalScore = clampScore(eyeScore * 0.28 + jawScore * 0.28 + midfaceScore * 0.18 + symScore * 0.10 + thirdsScore * 0.08 + softAvg * 0.08);
+    var upside = (8.5 - softAvg) * 0.36;
+    var potentialScore = Math.min(9.4, Number(Math.max(finalScore + 0.4, finalScore + upside).toFixed(1)));
     var tierKey = finalScore >= 8.2 ? 'chad' : (finalScore >= 7.2 ? 'chadlite' : (finalScore >= 6.2 ? 'htn' : (finalScore >= 5.1 ? 'mtn' : (finalScore >= 4.2 ? 'ltn' : 'sub5'))));
     var isEn = lang === 'en';
     var tiltStr = (fm.avgDeg >= 0 ? '+' : '') + fm.avgDeg.toFixed(1) + '°';
-    var fwhrStr = fm.fwhr.toFixed(2), symStr = fm.symPercent + '%', jawStr = sm.gonialDeg + '°';
+    var fwhrStr = fm.fwhr.toFixed(2), symStr = fm.symPercent + '%', jawStr = sm.gonialDeg + '°', jawRatioStr = Math.round(fm.jawRatio * 100) + '%';
 
     analysisCompleted = true;
-    lastAnalysisData = { tier: tierKey, score: finalScore, potential: potentialScore, eyeScore: eyeScore, jawScore: jawScore, midfaceScore: midfaceScore, symScore: symScore, fwhr: fm.fwhr, tiltStr: tiltStr, fwhrStr: fwhrStr, symStr: symStr, jawStr: jawStr };
+    lastAnalysisData = { tier: tierKey, score: finalScore, potential: potentialScore, eyeScore: eyeScore, jawScore: jawScore, midfaceScore: midfaceScore, symScore: symScore, thirdsScore: thirdsScore, fwhr: fm.fwhr, tiltStr: tiltStr, fwhrStr: fwhrStr, symStr: symStr, jawStr: jawStr, jawRatioStr: jawRatioStr };
 
     document.getElementById('tierBadge').textContent = tierKey.toUpperCase() + (isEn ? ' • HARMONY TIER' : ' • УРОВЕНЬ ГАРМОНИИ');
     document.getElementById('overallScore').innerHTML = finalScore.toFixed(1) + '<span> / 10</span>';
     document.getElementById('potentialVal').textContent = potentialScore.toFixed(1) + ' / 10';
     document.querySelectorAll('#tierScale .tier-cell').forEach(function(c) { c.classList.toggle('current', c.getAttribute('data-tier') === tierKey); });
+    renderTierTable(tierKey);
 
     var mCont = document.getElementById('metricsContainer');
     if (mCont) {
@@ -3266,6 +3231,8 @@
         { name: isEn ? 'Canthal Tilt' : 'Наклон кантуса', val: tiltStr + ' • ' + eyeScore.toFixed(1) + '/10', sc: eyeScore },
         { name: isEn ? 'Gonial Angle' : 'Гониальный угол', val: jawStr + ' • ' + jawScore.toFixed(1) + '/10', sc: jawScore },
         { name: 'fWHR', val: fwhrStr + ' • ' + midfaceScore.toFixed(1) + '/10', sc: midfaceScore },
+        { name: isEn ? 'Jaw-to-Cheekbone' : 'Ширина челюсти к скулам', val: jawRatioStr + ' • ' + jawScore.toFixed(1) + '/10', sc: jawScore },
+        { name: isEn ? 'Facial Thirds' : 'Баланс третей лица', val: Math.round(fm.thirdsBalance * 100) + '% • ' + thirdsScore.toFixed(1) + '/10', sc: thirdsScore },
         { name: isEn ? 'Symmetry' : 'Симметрия', val: symStr + ' • ' + symScore.toFixed(1) + '/10', sc: symScore }
       ].forEach(function(it) {
         var r = document.createElement('div'); r.className = 'telemetry-row';
@@ -3275,18 +3242,52 @@
     }
 
     renderAccordions('zonesContainer', [
-      { open: true, icon: ICONS.eye, title: isEn ? 'Eye Area' : 'Зона глаз', chip: eyeScore.toFixed(1), chipCls: 'high', text: (isEn ? 'Canthal tilt: ' : 'Наклон кантуса: ') + tiltStr },
-      { open: false, icon: ICONS.jaw, title: isEn ? 'Jawline & Chin' : 'Челюсть и подбородок', chip: jawScore.toFixed(1), chipCls: '', text: (isEn ? 'Gonial angle: ' : 'Гониальный угол: ') + jawStr }
+      { open: true, icon: ICONS.eye, title: isEn ? 'Eye Area & Canthal Tilt' : 'Зона глаз и наклон кантуса', chip: eyeScore.toFixed(1), chipCls: eyeScore >= 6.8 ? 'high' : '', text: (isEn ? 'Measured canthal tilt: ' : 'Замер наклона кантуса: ') + tiltStr + (isEn ? '. Compact palpebral fissure and low upper-lid exposure sharpen gaze.' : '. Компактная глазная щель и минимальная открытость верхнего века усиливают фокус взгляда.') },
+      { open: false, icon: ICONS.jaw, title: isEn ? 'Jawline, Chin & Gonial Angle' : 'Челюсть, подбородок и гониальный угол', chip: jawScore.toFixed(1), chipCls: jawScore >= 6.8 ? 'high' : '', text: (isEn ? 'Gonial angle: ' : 'Гониальный угол: ') + jawStr + (isEn ? ', bigonial width: ' : ', ширина углов челюсти: ') + jawRatioStr + (isEn ? ' of bizygomatic.' : ' от скуловой дуги.') },
+      { open: false, icon: ICONS.midface, title: isEn ? 'Midface & fWHR Ratio' : 'Средняя треть и индекс fWHR', chip: midfaceScore.toFixed(1), chipCls: midfaceScore >= 6.8 ? 'high' : '', text: (isEn ? 'Facial width-to-height ratio: ' : 'Отношение ширины к высоте лица (fWHR): ') + fwhrStr + (isEn ? ' (ideal 1.85–2.05).' : ' (эталонный коридор 1.85–2.05).') },
+      { open: false, icon: ICONS.sym, title: isEn ? 'Bilateral Symmetry' : 'Билатеральная симметрия', chip: symScore.toFixed(1), chipCls: '', text: (isEn ? 'Horizontal axis alignment: ' : 'Соосность левой и правой половин: ') + symStr + (isEn ? '. Even chewing and back sleeping preserve balance.' : '. Равномерное жевание 50/50 и сон на спине сохраняют баланс.') },
+      { open: false, icon: ICONS.profile, title: isEn ? 'Profile Projection & E-Line' : 'Проекция профиля и линия Риккетса', chip: thirdsScore.toFixed(1), chipCls: '', text: isEn ? 'Cervical posture and palatal tongue resting position directly improve submental contour.' : 'Положение языка на твёрдом нёбе и выравнивание шеи подтягивают шейно-подбородочный угол.' },
+      { open: false, icon: ICONS.lean, title: isEn ? 'Soft Tissue & Leanness Reserve' : 'Мягкие ткани и резерв рельефа', chip: softAvg.toFixed(1), chipCls: 'focus', text: isEn ? 'Dropping body fat to 10–13% and balancing sodium/potassium unlocks +' + (potentialScore - finalScore).toFixed(1) + ' points.' : 'Снижение процента жира до 10–13% и контроль натрия/калия раскрывают резерв +' + (potentialScore - finalScore).toFixed(1) + ' балла.' }
     ]);
 
     renderAccordions('actionContainer', [
-      { open: true, icon: ICONS.adjust, title: isEn ? 'Priority Action Plan' : 'План улучшений', chip: 'charlotteknows', chipCls: 'high', text: isEn ? 'Follow your macro deficit and daily hydration target.' : 'Придерживайся дефицита КБЖУ, 10 000 шагов и дневной нормы воды.' }
+      { open: true, icon: ICONS.lean, title: isEn ? '1. Facial Definition & 10–13% Body Fat' : '1. Рельеф лица и выход на 10–13% жира', chip: '+0.6', chipCls: 'high', text: isEn ? 'Follow your daily target of ' + macroState.targetKcal + ' kcal and 10,000 steps to reveal cheekbones and gonial angle.' : 'Держи дневной коридор ' + macroState.targetKcal + ' ккал и 10 000 шагов для проявления скуловой дуги и угла челюсти.' },
+      { open: false, icon: ICONS.food, title: isEn ? '2. Hydro Balance & De-Bloating' : '2. Гидробаланс и снятие отёчности', chip: '+0.4', chipCls: '', text: isEn ? 'Drink ' + waterState.dailyTarget + ' ml water daily, keep Potassium:Sodium at 2.5:1, and stop fluids 2.5h before sleep.' : 'Выпивай ' + waterState.dailyTarget + ' мл воды равномерно, держи Калий:Натрий 2.5:1 и убирай жидкость за 2.5 ч до сна.' },
+      { open: false, icon: ICONS.bag, title: isEn ? '3. Dermatological Skin Protocol' : '3. Дерматологический уход за кожей', chip: '+0.4', chipCls: '', text: isEn ? 'Morning: pH 5.0 cleanser + SPF 50. Evening: BHA 2% or Adapalene 0.1% + ceramide moisturizer.' : 'Утро: мягкий гель pH 5.0 + SPF 50. Вечер: BHA 2% или адапален 0.1% + восстанавливающий крем с церамидами.' },
+      { open: false, icon: ICONS.hair, title: isEn ? '4. Brows, Hairline & Lip Framing' : '4. Брови, причёска и контур губ', chip: '+0.3', chipCls: '', text: isEn ? 'Brush brows horizontally, apply peptide oil at night, and choose a haircut balancing forehead height.' : 'Зачёсывай брови горизонтально, наноси пептидную сыворотку на ночь и подбери текстуру стрижки под пропорции лба.' },
+      { open: false, icon: ICONS.habit, title: isEn ? '5. Tongue Posture & Cervical Alignment' : '5. Осанка, шея и положение языка', chip: '+0.3', chipCls: '', text: isEn ? 'Keep tongue flat against the palate, breathe nasally 24/7, and do 3×15 chin tucks daily.' : 'Фиксируй язык на твёрдом нёбе, дыши строго носом 24/7 и выполняй 3×15 chin tucks у стены ежедневно.' },
+      { open: false, icon: ICONS.pill, title: isEn ? '6. Micronutrients & Deep Sleep' : '6. Нутриенты и восстановление сна', chip: 'Base', chipCls: 'focus', text: isEn ? '7.5–8.5 hours of dark sleep, Magnesium glycinate before bed, Zinc + Vitamin D3/K2 with meals.' : '7.5–8.5 часов сна в темноте, магний глицинат перед сном, цинк и витамин D3+K2 с приёмом пищи.' }
     ]);
 
     var resSec = document.getElementById('resultSection'); resSec.style.display = 'flex';
     requestAnimationFrame(function() { document.querySelectorAll('.progress-fill').forEach(function(b) { var t = b.getAttribute('data-target'); if (t) b.style.width = t + '%'; }); });
   }
-  function saveReport() { playUiSound('action'); triggerHaptic('success'); }
+  function saveReport() {
+    playUiSound('action'); triggerHaptic('success');
+    if (!lastAnalysisData) return;
+    var d = lastAnalysisData;
+    var txt = [
+      'CHARLOTTEKNOWS BIOMETRIC REPORT',
+      'Tier: ' + d.tier.toUpperCase() + ' (' + d.score.toFixed(1) + ' / 10)',
+      'Potential Ceiling: ' + d.potential.toFixed(1) + ' / 10',
+      'Canthal Tilt: ' + d.tiltStr,
+      'Gonial Angle: ' + d.jawStr,
+      'fWHR: ' + d.fwhrStr,
+      'Jaw Ratio: ' + d.jawRatioStr,
+      'Symmetry: ' + d.symStr,
+      'Daily Macros Target: ' + macroState.targetKcal + ' kcal (' + macroState.targetP + 'g P / ' + macroState.targetF + 'g F / ' + macroState.targetC + 'g C)',
+      'Daily Water Target: ' + waterState.dailyTarget + ' ml'
+    ].join('\n');
+    try {
+      var blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a'); a.href = url; a.download = 'charlotteknows-report.txt';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } catch (e) {}
+    if (navigator && navigator.clipboard) navigator.clipboard.writeText(txt).catch(function() {});
+    showGestureToast(i18n[lang].savedMsg);
+  }
   function resetApp() { playUiSound('undo'); removePhoto(null, 'front'); removePhoto(null, 'side'); analysisCompleted = false; lastAnalysisData = null; document.getElementById('resultSection').style.display = 'none'; }
   function bootApp() {
     var sndEl = document.getElementById('soundToggle'), vibEl = document.getElementById('vibroToggle');
@@ -3298,12 +3299,15 @@
     recalcWaterTarget(); recalcMacros(); renderNutritionKnowledge(); updateStepsUi(); setLang(lang);
     playStartupMelody();
     var unlockAudioOnce = function() { playStartupMelody(); window.removeEventListener('pointerdown', unlockAudioOnce); };
-    window.addEventListener('pointerdown', unlockAudioOnce,
-{ once: true });
-setTimeout(function() {
-var splash = document.getElementById('splashScreen');
-if (splash) { splash.classList.add('hide'); setTimeout(function() { splash.style.display = 'none'; }, 500); }
-}, 950);
-}
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootApp);
-else bootApp();
+    window.addEventListener('pointerdown', unlockAudioOnce, { once: true });
+    setTimeout(function() {
+      var splash = document.getElementById('splashScreen');
+      if (splash) { splash.classList.add('hide'); setTimeout(function() { splash.style.display = 'none'; }, 500); }
+    }, 950);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootApp);
+  else bootApp();
+</script>
+</body>
+</html>
