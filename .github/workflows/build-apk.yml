@@ -1,4 +1,4 @@
-name: Build charlotteknows Android APK
+name: Build charlotteknows Android APK v3.0.0
 
 on:
   push:
@@ -27,11 +27,44 @@ jobs:
       - name: Setup Gradle & cache
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Prepare web files & offline MediaPipe model
+      - name: Prepare web files, native alarm hook & offline MediaPipe model
         run: |
           mkdir -p www/mediapipe/wasm
           if [ -f index.html ]; then
             cp index.html www/index.html
+            python3 -c '
+          import pathlib
+          p = pathlib.Path("www/index.html")
+          html = p.read_text(encoding="utf-8")
+          hook = """<script>
+          (function(){
+            function fireNativeAlarm(){
+              if(!window.AndroidAlarm || typeof window.AndroidAlarm.setAlarm !== "function") return false;
+              var el = document.getElementById("syncPhoneAlarmBtnText") || document.getElementById("realAlarmTitleLbl");
+              var txt = el ? el.textContent : "";
+              var m = txt.match(/(\\d{1,2}):(\\d{2})/);
+              if(!m) return false;
+              window.AndroidAlarm.setAlarm(parseInt(m[1],10), parseInt(m[2],10), "Будильник charlotteknows");
+              return true;
+            }
+            document.addEventListener("click", function(e){
+              var btn = e.target && e.target.closest("button");
+              if(btn && btn.querySelector("#syncPhoneAlarmBtnText")){
+                fireNativeAlarm();
+              }
+            }, true);
+            var origClick = HTMLAnchorElement.prototype.click;
+            HTMLAnchorElement.prototype.click = function(){
+              if(this.download && this.download.indexOf("alarm-") === 0 && fireNativeAlarm()){
+                return;
+              }
+              return origClick.apply(this, arguments);
+            };
+          })();
+          </script></body>"""
+          html = html.replace("</body>", hook)
+          p.write_text(html, encoding="utf-8")
+          '
           fi
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets @mediapipe/tasks-vision@0.10.14
@@ -67,27 +100,85 @@ jobs:
             npx capacitor-assets generate --android
           fi
 
-      - name: Configure Android permissions & Google Maven Mirror
+      - name: Configure Android permissions, version v3.0.0 & native Alarm bridge
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           sed -i '/<uses-permission android:name="android.permission.INTERNET" \/>/a \
           <uses-permission android:name="android.permission.CAMERA" \/>\
           <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" \/>\
           <uses-permission android:name="android.permission.VIBRATE" \/>\
-          <uses-permission android:name="android.permission.POST_NOTIFICATIONS" \/>' "$MANIFEST"
+          <uses-permission android:name="android.permission.POST_NOTIFICATIONS" \/>\
+          <uses-permission android:name="com.android.alarm.permission.SET_ALARM" \/>\
+          <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" \/>\
+          <uses-permission android:name="android.permission.USE_EXACT_ALARM" \/>\
+          <uses-permission android:name="android.permission.WAKE_LOCK" \/>\
+          <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" \/>' "$MANIFEST"
+
+          GRADLE_FILE="android/app/build.gradle"
+          sed -i 's/versionCode 1/versionCode 300/' "$GRADLE_FILE"
+          sed -i 's/versionName "1.0"/versionName "3.0.0"/' "$GRADLE_FILE"
+
+          MAIN_ACT=$(find android/app/src/main/java -name "MainActivity.java" | head -n 1)
+          if [ -n "$MAIN_ACT" ]; then
+            python3 -c '
+          import pathlib
+          p = pathlib.Path("'"$MAIN_ACT"'")
+          src = p.read_text(encoding="utf-8")
+          imports = """import android.content.Intent;
+          import android.os.Bundle;
+          import android.provider.AlarmClock;
+          import android.webkit.JavascriptInterface;
+          """
+          src = src.replace("import com.getcapacitor.BridgeActivity;", imports + "import com.getcapacitor.BridgeActivity;")
+          bridge_code = """
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  if (this.bridge != null && this.bridge.getWebView() != null) {
+                      this.bridge.getWebView().addJavascriptInterface(new Object() {
+                          @JavascriptInterface
+                          public void setAlarm(int hour, int minutes, String message) {
+                              Intent intent = new Intent(AlarmClock.ACTION_SET_ALARM);
+                              intent.putExtra(AlarmClock.EXTRA_HOUR, hour);
+                              intent.putExtra(AlarmClock.EXTRA_MINUTES, minutes);
+                              intent.putExtra(AlarmClock.EXTRA_MESSAGE, message != null ? message : "charlotteknows");
+                              intent.putExtra(AlarmClock.EXTRA_SKIP_UI, true);
+                              intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                              try {
+                                  startActivity(intent);
+                              } catch (Exception e) {
+                                  Intent fallback = new Intent(AlarmClock.ACTION_SET_ALARM);
+                                  fallback.putExtra(AlarmClock.EXTRA_HOUR, hour);
+                                  fallback.putExtra(AlarmClock.EXTRA_MINUTES, minutes);
+                                  fallback.putExtra(AlarmClock.EXTRA_MESSAGE, message != null ? message : "charlotteknows");
+                                  fallback.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                                  startActivity(fallback);
+                              }
+                          }
+                      }, "AndroidAlarm");
+                  }
+              }
+          }
+          """
+          idx = src.rfind("}")
+          if idx != -1:
+              src = src[:idx] + bridge_code
+          p.write_text(src, encoding="utf-8")
+          '
+          fi
 
           mkdir -p ~/.gradle
           cat << 'EOF' > ~/.gradle/init.gradle
           allprojects {
               buildscript {
                   repositories {
-                      maven { url "https://googleapis.com" }
+                      maven { url "https://google.com" }
                       google()
                       mavenCentral()
                   }
               }
               repositories {
-                  maven { url "https://googleapis.com" }
+                  maven { url "https://google.com" }
                   google()
                   mavenCentral()
               }
@@ -100,9 +191,10 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --max-workers=2
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/charlotteknows-v3.0.0.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: charlotteknows-app-debug
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: charlotteknows-v3.0.0-debug
+          path: android/app/build/outputs/apk/debug/charlotteknows-v3.0.0.apk
