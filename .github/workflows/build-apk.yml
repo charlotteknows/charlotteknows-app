@@ -37,9 +37,16 @@ jobs:
         run: |
           if [ -f "icon.png" ]; then
             mkdir -p assets
-            cp icon.png assets/icon-only.png
-            cp icon.png assets/icon-foreground.png
+            cp icon.png assets/logo.png
             npx capacitor-assets generate --android --iconBackgroundColor '#000000' --iconBackgroundColorDark '#000000'
+            mkdir -p android/app/src/main/res/values
+            cat << 'EOF' > android/app/src/main/res/values/ic_launcher_background.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="ic_launcher_background">#000000</color>
+          </resources>
+          EOF
+            sed -i 's|@mipmap/ic_launcher_background|@color/ic_launcher_background|g' android/app/src/main/res/mipmap-anydpi-v26/*.xml
           fi
 
       - name: Configure Version, Permissions & Package Update Rules
