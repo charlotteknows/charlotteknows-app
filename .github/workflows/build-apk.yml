@@ -1,4 +1,4 @@
-name: Build charlotteknows Android APK v3.0.0
+name: Build charlotteknows APK (3.0.0 release)
 
 on:
   push:
@@ -6,195 +6,137 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-apk:
+  build-android-apk:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Setup Node.js 20
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Set up Java 21
+      - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '21'
+          java-version: '17'
 
-      - name: Setup Gradle & cache
-        uses: gradle/actions/setup-gradle@v4
-
-      - name: Prepare web files, native alarm hook & offline MediaPipe model
+      - name: Prepare web assets
         run: |
-          mkdir -p www/mediapipe/wasm
-          if [ -f index.html ]; then
-            cp index.html www/index.html
-            python3 -c '
-          import pathlib
-          p = pathlib.Path("www/index.html")
-          html = p.read_text(encoding="utf-8")
-          hook = """<script>
-          (function(){
-            function fireNativeAlarm(){
-              if(!window.AndroidAlarm || typeof window.AndroidAlarm.setAlarm !== "function") return false;
-              var el = document.getElementById("syncPhoneAlarmBtnText") || document.getElementById("realAlarmTitleLbl");
-              var txt = el ? el.textContent : "";
-              var m = txt.match(/(\\d{1,2}):(\\d{2})/);
-              if(!m) return false;
-              window.AndroidAlarm.setAlarm(parseInt(m[1],10), parseInt(m[2],10), "Будильник charlotteknows");
-              return true;
-            }
-            document.addEventListener("click", function(e){
-              var btn = e.target && e.target.closest("button");
-              if(btn && btn.querySelector("#syncPhoneAlarmBtnText")){
-                fireNativeAlarm();
-              }
-            }, true);
-            var origClick = HTMLAnchorElement.prototype.click;
-            HTMLAnchorElement.prototype.click = function(){
-              if(this.download && this.download.indexOf("alarm-") === 0 && fireNativeAlarm()){
-                return;
-              }
-              return origClick.apply(this, arguments);
-            };
-          })();
-          </script></body>"""
-          html = html.replace("</body>", hook)
-          p.write_text(html, encoding="utf-8")
-          '
-          fi
-          npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets @mediapipe/tasks-vision@0.10.14
-          cp node_modules/@mediapipe/tasks-vision/vision_bundle.mjs www/mediapipe/vision_bundle.mjs
-          cp -r node_modules/@mediapipe/tasks-vision/wasm/* www/mediapipe/wasm/
-          python3 -c '
-          import urllib.request
-          host = "storage." + "googleapis.com"
-          url = "https://" + host + "/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"
-          urllib.request.urlretrieve(url, "www/mediapipe/face_landmarker.task")
-          '
+          mkdir -p www
+          cp index.html www/index.html
+          if [ -d "mediapipe" ]; then cp -r mediapipe www/mediapipe; fi
 
       - name: Initialize Capacitor Android project
         run: |
-          npx cap init "charlotteknows" "com.charlotteknows.app" --web-dir www
+          npm init -y
+          npm install @capacitor/core@^6.0.0 @capacitor/cli@^6.0.0 @capacitor/android@^6.0.0
+          npx cap init "charlotteknows" "com.charlotteknows.app" --web-dir=www
           npx cap add android
 
-      - name: Apply custom app icon (icon.png)
+      - name: Set version 3.0.0 release in build.gradle
         run: |
-          if [ -f icon.png ]; then
-            mkdir -p assets
-            cp icon.png assets/icon-only.png
-            cp icon.png assets/icon-foreground.png
-            python3 -c '
-          import zlib, struct
-          w, h = 1024, 1024
-          raw = b"".join(b"\x00" + b"\x00\x00\x00\xff" * w for _ in range(h))
-          def chunk(t, d):
-              return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
-          png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
-          open("assets/icon-background.png", "wb").write(png)
-          '
-            npx capacitor-assets generate --android
-          fi
+          GRADLE_FILE="android/app/build.gradle"
+          sed -i 's/versionCode 1/versionCode 300/g' "$GRADLE_FILE"
+          sed -i 's/versionName "1.0"/versionName "3.0.0 release"/g' "$GRADLE_FILE"
 
-      - name: Configure Android permissions, version v3.0.0 & native Alarm bridge
+      - name: Configure Alarm, Camera & Sensor permissions in AndroidManifest.xml
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
-          sed -i '/<uses-permission android:name="android.permission.INTERNET" \/>/a \
-          <uses-permission android:name="android.permission.CAMERA" \/>\
-          <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" \/>\
-          <uses-permission android:name="android.permission.VIBRATE" \/>\
-          <uses-permission android:name="android.permission.POST_NOTIFICATIONS" \/>\
-          <uses-permission android:name="com.android.alarm.permission.SET_ALARM" \/>\
-          <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" \/>\
-          <uses-permission android:name="android.permission.USE_EXACT_ALARM" \/>\
-          <uses-permission android:name="android.permission.WAKE_LOCK" \/>\
-          <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" \/>' "$MANIFEST"
+          PERMS='    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />\n    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />'
+          sed -i "s|<application|$PERMS\n    <application|g" "$MANIFEST"
 
-          GRADLE_FILE="android/app/build.gradle"
-          sed -i 's/versionCode 1/versionCode 300/' "$GRADLE_FILE"
-          sed -i 's/versionName "1.0"/versionName "3.0.0"/' "$GRADLE_FILE"
+      - name: Disable all scrollbars & auto-hook Alarm in MainActivity
+        run: |
+          MAIN_JAVA=$(find android/app/src/main/java -name "MainActivity.java" | head -n 1)
+          cat << 'EOF' > "$MAIN_JAVA"
+          package com.charlotteknows.app;
 
-          MAIN_ACT=$(find android/app/src/main/java -name "MainActivity.java" | head -n 1)
-          if [ -n "$MAIN_ACT" ]; then
-            python3 -c '
-          import pathlib
-          p = pathlib.Path("'"$MAIN_ACT"'")
-          src = p.read_text(encoding="utf-8")
-          imports = """import android.content.Intent;
+          import android.content.Intent;
           import android.os.Bundle;
           import android.provider.AlarmClock;
+          import android.view.View;
           import android.webkit.JavascriptInterface;
-          """
-          src = src.replace("import com.getcapacitor.BridgeActivity;", imports + "import com.getcapacitor.BridgeActivity;")
-          bridge_code = """
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
               @Override
               public void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
-                  if (this.bridge != null && this.bridge.getWebView() != null) {
-                      this.bridge.getWebView().addJavascriptInterface(new Object() {
+                  final WebView webView = getBridge().getWebView();
+                  if (webView != null) {
+                      webView.setVerticalScrollBarEnabled(false);
+                      webView.setHorizontalScrollBarEnabled(false);
+                      webView.setScrollbarFadingEnabled(true);
+                      webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
+                      WebSettings settings = webView.getSettings();
+                      settings.setMediaPlaybackRequiresUserGesture(false);
+                      settings.setDomStorageEnabled(true);
+                      settings.setAllowFileAccess(true);
+
+                      webView.addJavascriptInterface(new Object() {
                           @JavascriptInterface
-                          public void setAlarm(int hour, int minutes, String message) {
+                          public void setSystemAlarm(int hour, int minute, String message) {
                               Intent intent = new Intent(AlarmClock.ACTION_SET_ALARM);
                               intent.putExtra(AlarmClock.EXTRA_HOUR, hour);
-                              intent.putExtra(AlarmClock.EXTRA_MINUTES, minutes);
+                              intent.putExtra(AlarmClock.EXTRA_MINUTES, minute);
                               intent.putExtra(AlarmClock.EXTRA_MESSAGE, message != null ? message : "charlotteknows");
                               intent.putExtra(AlarmClock.EXTRA_SKIP_UI, true);
                               intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                               try {
                                   startActivity(intent);
-                              } catch (Exception e) {
-                                  Intent fallback = new Intent(AlarmClock.ACTION_SET_ALARM);
-                                  fallback.putExtra(AlarmClock.EXTRA_HOUR, hour);
-                                  fallback.putExtra(AlarmClock.EXTRA_MINUTES, minutes);
-                                  fallback.putExtra(AlarmClock.EXTRA_MESSAGE, message != null ? message : "charlotteknows");
-                                  fallback.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                                  startActivity(fallback);
-                              }
+                              } catch (Exception ignored) {}
                           }
                       }, "AndroidAlarm");
-                  }
-              }
-          }
-          """
-          idx = src.rfind("}")
-          if idx != -1:
-              src = src[:idx] + bridge_code
-          p.write_text(src, encoding="utf-8")
-          '
-          fi
 
-          mkdir -p ~/.gradle
-          cat << 'EOF' > ~/.gradle/init.gradle
-          allprojects {
-              buildscript {
-                  repositories {
-                      maven { url "https://google.com" }
-                      google()
-                      mavenCentral()
+                      final WebViewClient origClient = webView.getWebViewClient();
+                      webView.setWebViewClient(new WebViewClient() {
+                          @Override
+                          public void onPageFinished(WebView view, String url) {
+                              if (origClient != null) origClient.onPageFinished(view, url);
+                              String hookJs =
+                                  "(function(){" +
+                                  "  var s=document.createElement('style');" +
+                                  "  s.textContent='*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;}*{scrollbar-width:none!important;}';" +
+                                  "  document.head.appendChild(s);" +
+                                  "  function syncSysAlarm(){" +
+                                  "    if(window.AndroidAlarm && typeof sleepState!=='undefined' && sleepState.wakeTime){" +
+                                  "      var p=sleepState.wakeTime.split(':');" +
+                                  "      window.AndroidAlarm.setSystemAlarm(parseInt(p[0],10)||7, parseInt(p[1],10)||0, 'charlotteknows');" +
+                                  "    }" +
+                                  "  }" +
+                                  "  ['confirmAiSleepPlanToMain','activateImmediateRealAlarm'].forEach(function(fn){" +
+                                  "    if(typeof window[fn]==='function' && !window[fn].__ckHooked){" +
+                                  "      var orig=window[fn];" +
+                                  "      window[fn]=function(){ var r=orig.apply(this,arguments); syncSysAlarm(); return r; };" +
+                                  "      window[fn].__ckHooked=true;" +
+                                  "    }" +
+                                  "  });" +
+                                  "})();";
+                              view.evaluateJavascript(hookJs, null);
+                          }
+                      });
                   }
-              }
-              repositories {
-                  maven { url "https://google.com" }
-                  google()
-                  mavenCentral()
               }
           }
           EOF
 
-      - name: Sync web assets & build Debug APK
+      - name: Sync Capacitor & Build APK
         run: |
           npx cap sync android
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --max-workers=2
-          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/charlotteknows-v3.0.0.apk
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../charlotteknows-3.0.0-release.apk
 
-      - name: Upload APK artifact
+      - name: Upload charlotteknows 3.0.0 release APK
         uses: actions/upload-artifact@v4
         with:
-          name: charlotteknows-v3.0.0-debug
-          path: android/app/build/outputs/apk/debug/charlotteknows-v3.0.0.apk
+          name: charlotteknows-3.0.0-release
+          path: charlotteknows-3.0.0-release.apk
