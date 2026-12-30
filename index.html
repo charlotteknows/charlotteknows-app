@@ -85,10 +85,6 @@
   body.light-theme .side-drawer-panel,
   body.light-theme .glass-sheet-card,
   body.light-theme .tg-profile-edit-sheet { box-shadow: 0 24px 54px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
-  body.light-theme .drawer-profile-card,
-  body.light-theme .drawer-parent-btn { box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important; }
-  body.light-theme .drawer-nav-btn { box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.88); }
-  body.light-theme .drawer-slide-group .drawer-nav-btn:first-child { box-shadow: inset 0 12px 16px -8px rgba(15, 23, 42, 0.22), 0 6px 18px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.88); }
 
   *, *::before, *::after, button, input, select, textarea, h1, h2, h3, h4, p, span, div, strong, b, th, td, label, a {
     box-sizing: border-box;
@@ -128,7 +124,7 @@
   .side-drawer-panel { position: fixed; top: calc(12px + env(safe-area-inset-top)); bottom: calc(12px + env(safe-area-inset-bottom)); left: 12px; width: 304px; max-width: calc(100vw - 36px); z-index: 1210; border-radius: 36px; background: var(--drawer-bg); backdrop-filter: blur(28px) saturate(185%); -webkit-backdrop-filter: blur(28px) saturate(185%); border: 1px solid var(--glass-border); box-shadow: 0 24px 54px rgba(0, 0, 0, 0.68), inset 0 1px 0 var(--glass-highlight); padding: 20px 15px; display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; overflow-y: auto; opacity: 0; transform: translate3d(-112%, 0, 0); transition: transform 0.44s var(--ios-spring), opacity 0.3s var(--ios-smooth); will-change: transform, opacity; }
   .side-drawer-panel.open { opacity: 1; transform: translate3d(0, 0, 0); }
 
-  .drawer-profile-card { position: relative; z-index: 8; width: 100%; background: var(--drawer-item-bg); backdrop-filter: blur(18px) saturate(175%); -webkit-backdrop-filter: blur(18px) saturate(175%); border: 1px solid var(--glass-border); box-shadow: 0 14px 26px rgba(0, 0, 0, 0.78), inset 0 1px 0 var(--glass-highlight); border-radius: 999px; padding: 8px 13px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .drawer-profile-card { position: relative; z-index: 8; width: 100%; background: var(--drawer-item-bg); backdrop-filter: blur(18px) saturate(175%); -webkit-backdrop-filter: blur(18px) saturate(175%); border: 1px solid var(--glass-border); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.55), inset 0 1px 0 var(--glass-highlight) !important; border-radius: 999px; padding: 8px 13px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .drawer-profile-main { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; cursor: pointer; transition: transform 0.18s var(--ios-spring); }
   .drawer-profile-main:active { transform: scale(0.97); }
   .drawer-avatar-box { width: 40px; height: 40px; border-radius: 50%; background: var(--surface-3); border: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
@@ -138,12 +134,19 @@
   .drawer-right-beak.expanded { transform: rotate(180deg); }
   .drawer-right-beak svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-  .drawer-parent-btn { position: relative; z-index: 8; box-shadow: 0 14px 26px rgba(0, 0, 0, 0.78), inset 0 1px 0 var(--glass-highlight) !important; }
+  .drawer-parent-btn { position: relative; z-index: 8; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.55), inset 0 1px 0 var(--glass-highlight) !important; }
   .drawer-slide-group { position: relative; z-index: 3; display: flex; flex-direction: column; gap: 8px; max-height: 0px; margin-top: -8px; opacity: 0; pointer-events: none; transform: translate3d(0, -18px, 0); transform-origin: top center; transition: max-height 0.42s var(--ios-spring), margin-top 0.42s var(--ios-spring), opacity 0.3s var(--ios-smooth), transform 0.42s var(--ios-spring); }
   .drawer-slide-group.open { max-height: 280px; margin-top: 0px; opacity: 1; pointer-events: auto; transform: translate3d(0, 0, 0); }
-  .drawer-nav-btn { position: relative; z-index: 4; width: 100%; min-height: 48px; background: var(--drawer-item-bg); backdrop-filter: blur(18px) saturate(175%); -webkit-backdrop-filter: blur(18px) saturate(175%); border: 1px solid var(--glass-border); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32), inset 0 1px 0 var(--glass-highlight); border-radius: 999px; padding: 12px 15px; color: var(--text); font-size: 13.5px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; transition: transform 0.18s var(--ios-spring), background 0.2s ease, color 0.2s ease; }
+  .drawer-nav-btn { position: relative; z-index: 4; width: 100%; min-height: 48px; background: var(--drawer-item-bg); backdrop-filter: blur(18px) saturate(175%); -webkit-backdrop-filter: blur(18px) saturate(175%); border: 1px solid var(--glass-border); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28), inset 0 1px 0 var(--glass-highlight); border-radius: 999px; padding: 12px 15px; color: var(--text); font-size: 13.5px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; transition: transform 0.18s var(--ios-spring), background 0.2s ease, color 0.2s ease; }
   .drawer-nav-btn:active { transform: scale(0.96); background: var(--accent); color: var(--accent-contrast); }
-  .drawer-slide-group .drawer-nav-btn:first-child { box-shadow: inset 0 14px 18px -8px rgba(0, 0, 0, 0.85), 0 8px 20px rgba(0, 0, 0, 0.32), inset 0 1px 0 var(--glass-highlight); }
+  .drawer-slide-group .drawer-nav-btn:first-child { box-shadow: inset 0 8px 12px -5px rgba(0, 0, 0, 0.58), 0 6px 16px rgba(0, 0, 0, 0.28), inset 0 1px 0 var(--glass-highlight); }
+  .drawer-slide-group .drawer-nav-btn:last-child { box-shadow: inset 0 -8px 12px -5px rgba(0, 0, 0, 0.58), 0 6px 16px rgba(0, 0, 0, 0.28), inset 0 1px 0 var(--glass-highlight); }
+  .drawer-slide-group .drawer-nav-btn:only-child { box-shadow: inset 0 8px 12px -5px rgba(0, 0, 0, 0.58), inset 0 -8px 12px -5px rgba(0, 0, 0, 0.58), 0 6px 16px rgba(0, 0, 0, 0.28), inset 0 1px 0 var(--glass-highlight); }
+  body.light-theme .drawer-profile-card,
+  body.light-theme .drawer-parent-btn { box-shadow: 0 10px 20px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important; }
+  body.light-theme .drawer-slide-group .drawer-nav-btn:first-child { box-shadow: inset 0 8px 12px -5px rgba(15, 23, 42, 0.18), 0 6px 16px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.88); }
+  body.light-theme .drawer-slide-group .drawer-nav-btn:last-child { box-shadow: inset 0 -8px 12px -5px rgba(15, 23, 42, 0.18), 0 6px 16px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.88); }
+  body.light-theme .drawer-slide-group .drawer-nav-btn:only-child { box-shadow: inset 0 8px 12px -5px rgba(15, 23, 42, 0.18), inset 0 -8px 12px -5px rgba(15, 23, 42, 0.18), 0 6px 16px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.88); }
   .drawer-nav-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .drawer-nav-left svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
   .drawer-plain-count { font-size: 12.5px; color: var(--text-secondary); padding: 0 4px; }
@@ -174,10 +177,15 @@
   .circle-bottom-readout { font-size: 15px; letter-spacing: -0.02em; color: var(--text); line-height: 1.15; text-align: center; }
   .circle-bottom-sub { font-size: 11px; color: var(--text-secondary); text-align: center; margin-top: 2px; }
 
+  .home-alarm-card { background: var(--surface); border: 1px solid var(--border); box-shadow: var(--card-shadow); border-radius: 30px; padding: 15px 17px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; transition: transform 0.2s var(--ios-spring), border-color 0.2s ease; }
+  .home-alarm-card:active { transform: scale(0.98); }
+  .home-alarm-icon-orb { width: 44px; height: 44px; border-radius: 50%; background: var(--glass-card-bg); border: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .home-alarm-icon-orb svg { width: 20px; height: 20px; stroke: var(--text); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
   .ios-dock-anchor { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translate3d(-50%, 0, 0); width: calc(100% - 20px); max-width: 434px; z-index: 90; display: flex; justify-content: flex-end; align-items: center; pointer-events: none; }
-  .ios-morph-capsule { pointer-events: auto; position: relative; width: 52px; height: 52px; border-radius: 999px; background: var(--glass-card-bg); backdrop-filter: blur(20px) saturate(185%); -webkit-backdrop-filter: blur(20px) saturate(185%); border: 1px solid var(--glass-border); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.56), inset 0 1px 0 var(--glass-highlight); display: flex; align-items: center; justify-content: flex-end; overflow: hidden; touch-action: none; user-select: none; transition: width 0.44s var(--ios-spring), height 0.44s var(--ios-spring), padding 0.44s var(--ios-spring), transform 0.54s var(--ios-spring); will-change: transform, width; }
+  .ios-morph-capsule { pointer-events: auto; position: relative; width: 52px; height: 52px; border-radius: 50%; background: var(--glass-card-bg); backdrop-filter: blur(20px) saturate(185%); -webkit-backdrop-filter: blur(20px) saturate(185%); border: 1px solid var(--glass-border); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.56), inset 0 1px 0 var(--glass-highlight); display: flex; align-items: center; justify-content: flex-end; overflow: hidden; touch-action: none; user-select: none; transition: width 0.44s var(--ios-spring), height 0.44s var(--ios-spring), padding 0.44s var(--ios-spring), border-radius 0.36s var(--ios-spring), transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1); will-change: transform, width, border-radius; }
   .ios-morph-capsule.rubber-dragging { transition: none !important; }
-  .ios-dock-anchor.expanded .ios-morph-capsule { width: 100%; height: 62px; padding: 8px; justify-content: space-between; }
+  .ios-dock-anchor.expanded .ios-morph-capsule { width: 100%; height: 62px; padding: 8px; border-radius: 999px; justify-content: space-between; }
   .ios-orb-trigger { width: 52px; height: 52px; border-radius: 50%; background: transparent; border: none; color: var(--text); display: flex; align-items: center; justify-content: center; gap: 3.5px; cursor: grab; flex-shrink: 0; z-index: 4; touch-action: none; transition: transform 0.22s var(--ios-spring), background 0.26s ease; }
   .ios-orb-trigger:active { transform: scale(0.92); cursor: grabbing; }
   .ios-orb-dot { width: 4px; height: 4px; border-radius: 50%; background-color: var(--text); pointer-events: none; }
@@ -211,10 +219,6 @@
   .card { background: var(--surface); border: 1px solid var(--border); box-shadow: var(--card-shadow); border-radius: 34px; padding: 19px; flex-shrink: 0; }
   .card-heading { font-size: 17px; line-height: 1.28; letter-spacing: -0.02em; color: var(--text); margin-bottom: 5px; }
   .card-sub { font-size: 12.5px; line-height: 1.45; color: var(--text-secondary); margin-bottom: 14px; }
-
-  .profile-head-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-  .profile-avatar-circle { width: 44px; height: 44px; border-radius: 50%; background: var(--surface-3); border: 1px solid var(--border-strong); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .profile-avatar-circle svg { width: 24px; height: 24px; stroke: var(--text); fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 
   .upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .upload-cell { background-color: var(--surface-2); border: 1px dashed var(--border-strong); border-radius: 28px; height: 224px; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 12px; cursor: pointer; user-select: none; }
@@ -277,10 +281,10 @@
 
   .ios-switch { position: relative; width: 46px; height: 27px; flex-shrink: 0; }
   .ios-switch input { opacity: 0; width: 0; height: 0; }
-  .ios-slider { position: absolute; cursor: pointer; inset: 0; background-color: var(--surface-3); border: 1px solid var(--border); border-radius: 999px; transition: 0.24s var(--ios-spring); }
-  .ios-slider::before { content: ""; position: absolute; height: 21px; width: 21px; left: 2px; bottom: 2px; background-color: #a1a1a6; border-radius: 50%; transition: 0.24s var(--ios-spring); }
-  .ios-switch input:checked + .ios-slider { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%); border-color: var(--border-strong); }
-  .ios-switch input:checked + .ios-slider::before { transform: translateX(19px); background-color: var(--accent-contrast); }
+  .ios-slider { position: absolute; cursor: pointer; inset: 0; background-color: var(--surface-3); border: 1px solid var(--border); border-radius: 999px; transition: background 0.28s var(--ios-spring), border-color 0.28s ease; }
+  .ios-slider::before { content: ""; position: absolute; height: 21px; width: 21px; left: 2px; bottom: 2px; background-color: #ffffff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28); border-radius: 50%; transition: transform 0.28s var(--ios-spring); }
+  .ios-switch input:checked + .ios-slider { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%) !important; border-color: rgba(var(--accent-rgb), 0.7) !important; }
+  .ios-switch input:checked + .ios-slider::before { transform: translateX(19px); background-color: #ffffff !important; }
 
   .bw-table-wrap { background-color: var(--surface-2); border: 1px solid var(--border); border-radius: 24px; overflow: hidden; }
   .bw-table { width: 100%; border-collapse: collapse; font-size: 11.5px; text-align: center; }
@@ -344,7 +348,6 @@
   .meal-plus-btn { width: 34px; height: 34px; border-radius: 50%; background-color: var(--accent); color: var(--accent-contrast); border: 1px solid var(--border); font-size: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
   .meal-logger-drawer { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); flex-direction: column; gap: 8px; }
   .manual-food-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-top: 4px; }
-  .meal-thumb { width: 32px; height: 32px; border-radius: 10px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border-strong); }
 
   .plate-stage { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 10px; }
   .plate-drop-target { position: relative; width: 208px; height: 208px; border-radius: 50%; transition: transform 0.24s var(--ios-spring), box-shadow 0.24s ease; }
@@ -352,7 +355,6 @@
   .plate-zones-grid { width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .plate-zone-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 20px; padding: 10px 11px; }
   .plate-zone-top { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--text); }
-  .plate-zone-sub { font-size: 10px; color: var(--text-secondary); margin-top: 2px; line-height: 1.3; }
   .lunchbox-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
   .lb-chip { background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 7px 12px; font-size: 11px; color: var(--text); cursor: grab; user-select: none; touch-action: none; transition: opacity 0.18s ease, transform 0.18s var(--ios-spring); }
   .lb-chip.selected { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
@@ -361,10 +363,6 @@
   .hand-rule-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
   .hand-rule-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 20px; padding: 10px 11px; display: flex; align-items: center; gap: 9px; }
   .hand-rule-item svg { width: 22px; height: 22px; stroke: var(--text); fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-  .weight-tracker-top { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-  .weight-box { background-color: var(--surface-2); border: 1px solid var(--border); border-radius: 22px; padding: 12px; }
-  .weight-box-lbl { font-size: 10.5px; color: var(--text-secondary); }
-  .weight-box input { width: 100%; background: transparent; border: none; color: var(--text); font-size: 21px; outline: none; margin-top: 2px; }
   .risk-warning-box { background-color: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 24px; padding: 14px; margin-top: 10px; font-size: 12px; line-height: 1.48; color: var(--text); }
 
   .water-split-card { background: var(--surface); border: 1px solid var(--border); box-shadow: var(--card-shadow); border-radius: 34px; padding: 15px; display: flex; flex-direction: column; gap: 10px; }
@@ -403,8 +401,6 @@
   .fav-folder-pill.active { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
   .folder-modal-backdrop { position: fixed; inset: 0; z-index: 1500; background: rgba(0, 0, 0, 0.74); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); display: none; align-items: center; justify-content: center; padding: 16px; }
   .folder-modal-card { width: 100%; max-width: 370px; background: var(--drawer-bg); border: 1px solid var(--glass-border); border-radius: 32px; padding: 18px; display: flex; flex-direction: column; gap: 11px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65); }
-  .folder-pick-row { width: 100%; background: var(--surface-2); border: 1px solid var(--border); border-radius: 20px; padding: 12px 15px; color: var(--text); font-size: 13.5px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
-  .folder-pick-row:active { background: var(--accent); color: var(--accent-contrast); }
   .ai-lock-card { background: var(--surface); border: 1px solid var(--border-strong); box-shadow: var(--card-shadow); border-radius: 34px; padding: 24px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .ai-lock-icon { width: 56px; height: 56px; border-radius: 50%; background-color: var(--surface-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
   .ai-lock-icon svg { width: 24px; height: 24px; stroke: var(--text); fill: none; stroke-width: 1.8; }
@@ -431,15 +427,11 @@
   .sleep-hero-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 4px 0 12px 0; }
   .sleep-ring-wrap { position: relative; width: 104px; height: 104px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
   .sleep-ring-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-  .sleep-cycle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 10px; }
-  .sleep-phase-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 20px; padding: 10px 8px; text-align: center; }
   .sleep-q-block { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
   .sleep-q-title { font-size: 12.5px; color: var(--text); margin-bottom: 7px; line-height: 1.35; }
-  .sleep-multi-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .sleep-factor-chip { background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 7px 12px; font-size: 11.5px; color: var(--text); cursor: pointer; }
-  .sleep-factor-chip.active { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
   .ios-wheel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
   .ios-wheel-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 24px; padding: 10px 8px 8px 8px; display: flex; flex-direction: column; align-items: center; }
+  .ios-wheel-card.locked-alarm { opacity: 0.78; pointer-events: none; }
   .ios-wheel-lbl { font-size: 10.5px; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 6px; }
   .ios-wheel-drum { position: relative; width: 100%; height: 126px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,1) 28%, rgba(0,0,0,1) 72%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,1) 28%, rgba(0,0,0,1) 72%, transparent 100%); }
   .ios-wheel-highlight { position: absolute; left: 4px; right: 4px; top: 50%; height: 36px; transform: translateY(-50%); border-radius: 14px; background: var(--surface-3); border: 1px solid var(--border-strong); pointer-events: none; z-index: 1; }
@@ -460,14 +452,13 @@
 
   .ba-month-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 12px 0; }
   .ba-paper-stage { position: relative; width: 100%; padding: 18px 6px 22px 6px; touch-action: none; user-select: none; perspective: 950px; }
-  .ba-paper-back-3 { position: absolute; left: 19px; right: 19px; top: 1px; bottom: 28px; border-radius: 26px; background: var(--surface-2); border: 1px solid var(--border); transform: rotate(4.8deg) translate3d(5px, -8px, 0); pointer-events: none; transition: transform 0.52s var(--ios-spring); }
-  .ba-paper-back-2 { position: absolute; left: 13px; right: 13px; top: 5px; bottom: 23px; border-radius: 26px; background: var(--surface-2); border: 1px solid var(--border); transform: rotate(-4.2deg) translate3d(-4px, -5px, 0); pointer-events: none; transition: transform 0.52s var(--ios-spring); }
-  .ba-paper-back-1 { position: absolute; left: 8px; right: 8px; top: 10px; bottom: 18px; border-radius: 26px; background: var(--surface); border: 1px solid var(--border-strong); transform: rotate(2.9deg) translate3d(3px, -2px, 0); pointer-events: none; transition: transform 0.52s var(--ios-spring); }
-  .ba-paper-front { position: relative; z-index: 4; border-radius: 26px; background: var(--surface); border: 1px solid var(--border-strong); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55); padding: 14px 11px; transform: rotate(0deg) translate3d(0, 0, 0) scale(1); transition: transform 0.52s var(--ios-spring), opacity 0.3s ease; will-change: transform, opacity; }
+  .ba-paper-back-3 { position: absolute; left: 19px; right: 19px; top: 1px; bottom: 28px; border-radius: 26px; background: var(--surface-2); border: 1px solid var(--border); transform: rotate(4.8deg) translate3d(5px, -8px, 0); pointer-events: none; }
+  .ba-paper-back-2 { position: absolute; left: 13px; right: 13px; top: 5px; bottom: 23px; border-radius: 26px; background: var(--surface-2); border: 1px solid var(--border); transform: rotate(-4.2deg) translate3d(-4px, -5px, 0); pointer-events: none; }
+  .ba-paper-back-1 { position: absolute; left: 8px; right: 8px; top: 10px; bottom: 18px; border-radius: 26px; background: var(--surface); border: 1px solid var(--border-strong); transform: rotate(2.9deg) translate3d(3px, -2px, 0); pointer-events: none; }
+  .ba-paper-front { position: relative; z-index: 4; border-radius: 26px; background: var(--surface); border: 1px solid var(--border-strong); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55); padding: 14px 11px; }
   .ba-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 6px; }
   .ba-cal-cell { aspect-ratio: 1 / 1.18; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 13px; color: var(--text-secondary); cursor: pointer; }
   .ba-cal-cell.has-snap { border-color: var(--border-strong); color: var(--text); }
-  .ba-cal-cell.selected-ba { border: 2px solid var(--accent); box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.5); }
   .ba-cal-thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.84; }
   .ba-cal-day-num { position: relative; z-index: 2; font-size: 13.5px; color: #ffffff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95); }
   .ba-compare-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
@@ -485,8 +476,7 @@
 
   .tg-profile-edit-backdrop { position: fixed; inset: 0; z-index: 1600; background: rgba(0, 0, 0, 0.68); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); display: none; align-items: center; justify-content: center; padding: 16px; opacity: 0; transition: opacity 0.32s var(--ios-smooth); }
   .tg-profile-edit-backdrop.open { opacity: 1; }
-  .tg-profile-edit-sheet { width: 100%; max-width: 390px; background: var(--drawer-bg); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); border: 1px solid var(--glass-border); box-shadow: 0 28px 60px rgba(0, 0, 0, 0.72), inset 0 1px 0 var(--glass-highlight); border-radius: 36px; padding: 20px 18px; display: flex; flex-direction: column; align-items: center; gap: 14px; transform: scale(0.94) translate3d(0, 14px, 0); transition: transform 0.38s var(--ios-spring); }
-  .tg-profile-edit-backdrop.open .tg-profile-edit-sheet { transform: scale(1) translate3d(0, 0, 0); }
+  .tg-profile-edit-sheet { width: 100%; max-width: 390px; background: var(--drawer-bg); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); border: 1px solid var(--glass-border); box-shadow: 0 28px 60px rgba(0, 0, 0, 0.72), inset 0 1px 0 var(--glass-highlight); border-radius: 36px; padding: 20px 18px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
   .tg-edit-avatar-circle { width: 132px; height: 132px; border-radius: 50%; background: var(--glass-card-bg); border: 1.5px solid var(--glass-border); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
   .tg-edit-avatar-circle img { width: 100%; height: 100%; object-fit: cover; display: none; }
   .tg-glass-pill-btn { position: relative; overflow: hidden; background: var(--glass-card-bg); border: 1px solid var(--glass-border); border-radius: 999px; padding: 10px 16px; color: var(--text); font-size: 12.5px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
@@ -499,12 +489,12 @@
 
   .glass-sheet-backdrop { position: fixed; inset: 0; z-index: 1650; background: rgba(0, 0, 0, 0.68); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: none; align-items: center; justify-content: center; padding: 16px; opacity: 0; transition: opacity 0.32s var(--ios-smooth); }
   .glass-sheet-backdrop.open { opacity: 1; }
-  .glass-sheet-card { width: 100%; max-width: 400px; max-height: 86dvh; overflow-y: auto; background: var(--drawer-bg); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); border: 1px solid var(--glass-border); box-shadow: 0 28px 64px rgba(0, 0, 0, 0.72), inset 0 1px 0 var(--glass-highlight); border-radius: 36px; padding: 20px 18px; display: flex; flex-direction: column; gap: 12px; transform: scale(0.94) translate3d(0, 14px, 0); transition: transform 0.38s var(--ios-spring); }
-  .glass-sheet-backdrop.open .glass-sheet-card { transform: scale(1) translate3d(0, 0, 0); }
+  .glass-sheet-card { width: 100%; max-width: 400px; max-height: 86dvh; overflow-y: auto; background: var(--drawer-bg); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); border: 1px solid var(--glass-border); box-shadow: 0 28px 64px rgba(0, 0, 0, 0.72), inset 0 1px 0 var(--glass-highlight); border-radius: 36px; padding: 20px 18px; display: flex; flex-direction: column; gap: 12px; }
 
   .radial-wheel-box { position: relative; width: 268px; height: 268px; margin: 4px auto; display: flex; align-items: center; justify-content: center; touch-action: none; user-select: none; }
-  .radial-dot-btn { position: absolute; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.22); cursor: pointer; transform: translate(-50%, -50%) scale(1); transition: transform 0.26s var(--ios-spring), box-shadow 0.26s ease, border-color 0.2s ease; }
-  .radial-dot-btn.selected { transform: translate(-50%, -50%) scale(1.42); border-color: var(--text); z-index: 5; box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.72); }
+  .radial-ring-track { position: absolute; left: 50%; top: 50%; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: 1; opacity: 0.72; filter: blur(0.4px); }
+  .radial-dot-btn { position: absolute; z-index: 3; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.24); cursor: pointer; transform: translate(-50%, -50%) scale(1); transition: transform 0.26s var(--ios-spring), box-shadow 0.26s ease, border-color 0.2s ease; }
+  .radial-dot-btn.selected { transform: translate(-50%, -50%) scale(1.42); border-color: var(--text); z-index: 6; box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.72); }
   .radial-center-save { position: relative; z-index: 4; width: 84px; height: 84px; background: transparent !important; border: none !important; box-shadow: none !important; color: var(--accent); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.2s var(--ios-spring), color 0.3s ease, opacity 0.2s ease; }
   .radial-center-save:active { transform: scale(0.84); opacity: 0.72; }
   .radial-center-save svg { width: 34px; height: 34px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -705,6 +695,31 @@
         <button type="button" class="water-add-btn" style="flex-direction:column; align-items:center;" onclick="resetDailySteps()"><span style="font-size:12.5px;opacity:1;" data-i18n="stepsResetBtn">Сброс</span><span data-i18n="stepsNewDay">Новый день</span></button>
       </div>
     </div>
+
+    <!-- Active Alarm Widget Card on Home Screen -->
+    <div class="home-alarm-card anim-in d-3" onclick="switchTab('sleep')">
+      <div style="display:flex; align-items:center; gap:11px; min-width:0; flex:1;">
+        <div class="home-alarm-icon-orb">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="13" r="8"/>
+            <path d="M12 9v4l2.5 1.5"/>
+            <path d="M5 3L2 6"/>
+            <path d="M22 6l-3-3"/>
+          </svg>
+        </div>
+        <div style="min-width:0; flex:1;">
+          <div style="display:flex; align-items:baseline; gap:7px;">
+            <span style="font-size:21px; color:var(--text); letter-spacing:-0.03em; line-height:1.1;" id="homeAlarmTimeVal">07:00</span>
+            <span class="status-chip high" id="homeAlarmCyclesBadge">5ц</span>
+          </div>
+          <div style="font-size:11.5px; color:var(--text-secondary); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="homeAlarmMetaSub">Отбой 23:15 • Будильник активен</div>
+        </div>
+      </div>
+      <label class="ios-switch" onclick="event.stopPropagation()">
+        <input type="checkbox" id="homeAlarmQuickToggle" checked onchange="toggleRealAppAlarm(this.checked)">
+        <span class="ios-slider"></span>
+      </label>
+    </div>
   </section>
 
   <!-- TAB 1: RATING -->
@@ -719,9 +734,9 @@
     </div>
 
     <section class="card anim-in d-1">
-      <div class="card-heading" data-i18n="photoTitle">Фронт и боковой профиль</div>
+      <div class="card-heading" data-i18n="photoTitle">Анфас и боковой профиль</div>
       <div class="card-sub" data-i18n="photoDesc">
-        Загрузи два фото с нейтральным выражением лица. Нейросеть расставит антропометрические точки и рассчитает пропорции по строгому луксмаксерскому канону.
+        Загрузи два фото с нейтральным выражением лица. Снимки принимаются в любых условиях — главное, чтобы в кадре было видно лицо.
       </div>
 
       <div class="upload-grid">
@@ -736,8 +751,8 @@
               <path d="M7.5 29a9.5 9.5 0 0 1 19 0Z"/>
             </svg>
           </div>
-          <div class="cell-title" data-i18n="frontLabel">Фронт 0°</div>
-          <div class="cell-hint" data-i18n="frontHint">Прямо в камеру</div>
+          <div class="cell-title" data-i18n="frontLabel">Анфас 0°</div>
+          <div class="cell-hint" data-i18n="frontHint">Прямой взгляд</div>
           <canvas id="frontCanvas" class="preview-canvas"></canvas>
           <div id="frontBadge" class="cell-badge"></div>
         </div>
@@ -769,15 +784,15 @@
       </div>
     </section>
     <section class="card anim-in d-2">
-      <div class="card-heading" data-i18n="softTitle">Текущая база мягких тканей</div>
+      <div class="card-heading" data-i18n="softTitle">Текущая база внешности</div>
       <div class="card-sub" data-i18n="softDesc">
-        Уточни состояние кожи, акне, отёчности и бровей — эти параметры передаются ИИ-ассистенту и фиксируются в профиле.
+        Уточни параметры мягких тканей для точного расчёта потенциала улучшений.
       </div>
 
       <div class="control-group">
         <div class="control-label">
           <span class="state-icon-badge" id="skinStateBadge"><svg id="skinStateSvg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
-          <span data-i18n="skinLbl">Состояние кожи и акне</span>
+          <span data-i18n="skinLbl">Состояние кожи</span>
         </div>
         <div class="segmented-row">
           <button type="button" class="seg-btn" id="skinBtnLow" onclick="selectOpt(this, 'skin', 4.3, 'low')" data-i18n="skinLow">Плохо</button>
@@ -788,19 +803,19 @@
 
       <div class="control-group">
         <div class="control-label">
-          <span class="state-icon-badge" id="leanStateBadge"><svg id="leanStateSvg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
-          <span data-i18n="leanLbl">Рельеф и отёчность лица</span>
+          <span class="state-icon-badge" id="leanStateBadge"><svg id="leanStateSvg" viewBox="0 0 24 24"><path d="M5 9c0-2.5 3-4.5 7-4.5s7 2 7 4.5v5c0 2.5-3 4.5-7 4.5s-7-2-7-4.5V9Z"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
+          <span data-i18n="leanLbl">Рельеф и отёчность</span>
         </div>
         <div class="segmented-row">
-          <button type="button" class="seg-btn" id="leanBtnLow" onclick="selectOpt(this, 'lean', 4.1, 'low')" data-i18n="leanLow">Сильные</button>
-          <button type="button" class="seg-btn active" id="leanBtnMid" onclick="selectOpt(this, 'lean', 5.8, 'mid')" data-i18n="leanMid">Средние</button>
-          <button type="button" class="seg-btn" id="leanBtnHigh" onclick="selectOpt(this, 'lean', 8.4, 'high')" data-i18n="leanHigh">Минимальные</button>
+          <button type="button" class="seg-btn" id="leanBtnLow" onclick="selectOpt(this, 'lean', 4.1, 'low')" data-i18n="leanLow">Плохо</button>
+          <button type="button" class="seg-btn active" id="leanBtnMid" onclick="selectOpt(this, 'lean', 5.8, 'mid')" data-i18n="leanMid">Среднее</button>
+          <button type="button" class="seg-btn" id="leanBtnHigh" onclick="selectOpt(this, 'lean', 8.4, 'high')" data-i18n="leanHigh">Лучше</button>
         </div>
       </div>
 
       <div class="control-group">
         <div class="control-label">
-          <span class="state-icon-badge" id="hairStateBadge"><svg id="hairStateSvg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
+          <span class="state-icon-badge" id="hairStateBadge"><svg id="hairStateSvg" viewBox="0 0 24 24"><path d="M5 13c3-1.8 11-1.8 14 0" stroke-width="2.1"/></svg></span>
           <span data-i18n="hairLbl">Брови и обрамление</span>
         </div>
         <div class="segmented-row">
@@ -820,9 +835,9 @@
 
     <div class="results-wrap" id="resultSection">
       <div class="hero-score-card">
-        <div class="hero-tag" id="tierBadge">MTN • СРЕДНИЙ УРОВЕНЬ</div>
+        <div class="hero-tag" id="tierBadge">MTN • ЧЕСТНЫЙ СРЕДНИЙ</div>
         <div class="score-number" id="overallScore">5.6<span> / 10</span></div>
-        <div class="hero-desc" id="pslSubtitle" data-i18n="pslSubDesc">Честный расчёт костной структуры и гармонии</div>
+        <div class="hero-desc" id="pslSubtitle" data-i18n="pslSubDesc">Индивидуальный индекс гармонии и потенциала от charlotteknows</div>
 
         <div class="tier-scale" id="tierScale">
           <div class="tier-cell" data-tier="sub3">Sub 3</div>
@@ -869,8 +884,8 @@
       <div class="overlay-toggle-card">
         <div class="toggle-info">
           <div>
-            <div class="toggle-title" data-i18n="overlayTitle">Точки и разметка на лице</div>
-            <div class="toggle-sub" data-i18n="overlaySub">Включить или скрыть точки, оси и углы на фото</div>
+            <div class="toggle-title" data-i18n="overlayTitle">Разметка и замеры на фото</div>
+            <div class="toggle-sub" data-i18n="overlaySub">Оси, пропорции и углы поверх лица</div>
           </div>
         </div>
         <label class="ios-switch">
@@ -903,13 +918,13 @@
 
       <div class="card">
         <div class="card-heading" data-i18n="zonesTitle">Детальная оценка структуры</div>
-        <div class="card-sub" data-i18n="tapHint">Сильные стороны и как их акцентировать, слабые стороны и план их улучшения.</div>
+        <div class="card-sub" data-i18n="tapHint">Нажми на раздел, чтобы раскрыть замеры и индивидуальный вывод.</div>
         <div class="acc-stack" id="zonesContainer"></div>
       </div>
 
       <div class="card">
         <div class="card-heading" data-i18n="protoTitle">План улучшения внешности</div>
-        <div class="card-sub" data-i18n="protoSub">Индивидуальные рекомендации по уходу, рациону и привычкам на основе твоих замеров.</div>
+        <div class="card-sub" data-i18n="protoSub">Индивидуальные рекомендации по уходу, рациону, добавкам и привычкам.</div>
         <div class="acc-stack" id="actionContainer"></div>
       </div>
 
@@ -1069,16 +1084,16 @@
 
     <div class="card">
       <div class="card-heading" data-i18n="macroParamsTitle">Параметры тела и активности</div>
-      <div class="card-sub" data-i18n="profileLockHint">Укажи рост, вес и возраст (с 14 лет) — расчёт синхронизируется с Водой и Шагами.</div>
+      <div class="card-sub" data-i18n="profileLockHint">Укажи рост, вес и возраст (18+) — расчёт синхронизируется с Водой и Шагами.</div>
       <div class="segmented-row" style="margin-bottom:10px;">
         <button type="button" class="seg-btn" id="goalLightBtn" onclick="setMacroGoalMode(this, 'light')" data-i18n="goalLight">Лёгкий день</button>
-        <button type="button" class="seg-btn active" id="goalKeepBtn" onclick="setMacroGoalMode(this, 'keep')" data-i18n="goalKeep">Баланс и рост</button>
+        <button type="button" class="seg-btn active" id="goalKeepBtn" onclick="setMacroGoalMode(this, 'keep')" data-i18n="goalKeep">Баланс и энергия</button>
         <button type="button" class="seg-btn" id="goalActiveBtn" onclick="setMacroGoalMode(this, 'active')" data-i18n="goalActive">Активный спорт</button>
       </div>
       <div class="num-input-grid" style="margin-top:8px;">
         <div class="num-field"><label data-i18n="weightLbl">Вес (кг)</label><input type="number" id="mWeight" placeholder="70"></div>
         <div class="num-field"><label data-i18n="heightLbl">Рост (см)</label><input type="number" id="mHeight" placeholder="175"></div>
-        <div class="num-field"><label data-i18n="ageLbl">Возраст</label><input type="number" id="mAge" placeholder="18"></div>
+        <div class="num-field"><label data-i18n="ageLbl">Возраст</label><input type="number" id="mAge" placeholder="20" min="18"></div>
       </div>
       <button type="button" class="btn-primary" style="margin-top:10px; padding:13px 16px; font-size:13.5px;" onclick="saveUserProfileParams('macro')" data-i18n="lockParamsBtn">Зафиксировать параметры</button>
       <div class="risk-warning-box" id="ageGrowthRiskBox"></div>
@@ -1146,7 +1161,7 @@
       <div class="num-input-grid" style="margin-top:8px;">
         <div class="num-field"><label data-i18n="weightLbl">Вес (кг)</label><input type="number" id="wWeight" placeholder="70"></div>
         <div class="num-field"><label data-i18n="heightLbl">Рост (см)</label><input type="number" id="wHeight" placeholder="175"></div>
-        <div class="num-field"><label data-i18n="ageLbl">Возраст</label><input type="number" id="wAge" placeholder="18"></div>
+        <div class="num-field"><label data-i18n="ageLbl">Возраст</label><input type="number" id="wAge" placeholder="20" min="18"></div>
       </div>
       <div class="segmented-row" style="margin-top:8px;">
         <button type="button" class="seg-btn" id="bloatBtnLow" onclick="setBloatMode(this, 'low')" data-i18n="bloatLow">Нет отёков</button>
@@ -1198,7 +1213,7 @@
       <div class="card-heading" data-i18n="aiLockTitle">ИИ-чат работает после скана лица</div>
       <div class="card-sub" style="margin-bottom:2px;" data-i18n="aiLockDesc">Ассистент подключается к твоим замерам лица, параметрам тела, рациону и сну.</div>
       <div class="ai-lock-steps">
-        <div data-i18n="aiStep1">1. Загрузи Фронт 0° и Профиль 90° во вкладке «Рейтинг»</div>
+        <div data-i18n="aiStep1">1. Загрузи Анфас 0° и Профиль 90° во вкладке «Рейтинг»</div>
         <div data-i18n="aiStep2">2. Нажми «Рассчитать рейтинг и потенциал»</div>
         <div data-i18n="aiStep3">3. Нажми «Сохранить параметры и скан в профиль»</div>
       </div>
@@ -1251,7 +1266,7 @@
 
     <div class="sleep-step-view" id="sleepStepAiPlan">
       <div class="card">
-        <div class="card-heading" id="aiSleepPlanHeadline">Норма от ИИ: 7 ч 45 мин</div>
+        <div class="card-heading" id="aiSleepPlanHeadline">Рекомендация ИИ: 7 ч 30 мин</div>
         <div class="sleep-suggest-row" id="aiSleepRecommendedOptions"></div>
         <button type="button" class="btn-primary" style="margin-top:14px;" onclick="confirmAiSleepPlanToMain()"><span data-i18n="sqApplyBtn">Применить режим и открыть трекер →</span></button>
       </div>
@@ -1259,14 +1274,40 @@
 
     <div class="sleep-step-view" id="sleepStepMain">
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center;"><div class="card-heading" style="margin-bottom:0;" data-i18n="sleepDialTitle">Циферблат сна и будильник</div><span class="status-chip high" id="sleepLiveClockVal">--:--</span></div>
+        <div style="display:flex; justify-content:space-between; align-items:center;"><div class="card-heading" style="margin-bottom:0;" data-i18n="sleepDialTitle">Циферблат сна и циклы</div><span class="status-chip high" id="sleepLiveClockVal">--:--</span></div>
+
+        <div class="sleep-hero-row">
+          <div class="sleep-ring-wrap">
+            <svg width="104" height="104" viewBox="0 0 104 104">
+              <defs>
+                <linearGradient id="sleepCycleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="var(--accent)"/>
+                  <stop offset="100%" stop-color="var(--accent-2)"/>
+                </linearGradient>
+              </defs>
+              <circle cx="52" cy="52" r="44" fill="none" stroke="rgba(128,128,128,0.22)" stroke-width="7"/>
+              <circle id="sleepCycleRing" cx="52" cy="52" r="44" fill="none" stroke="url(#sleepCycleGrad)" stroke-width="7" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="138" transform="rotate(-90 52 52)" style="transition: stroke-dashoffset 0.55s var(--ios-spring);"/>
+            </svg>
+            <div class="sleep-ring-label">
+              <div style="font-size:15px; color:var(--text); line-height:1.1;" id="sleepRingDurVal">7ч 30м</div>
+              <div style="font-size:9.5px; color:var(--text-secondary); margin-top:2px;" id="sleepRingCyclesVal">5 циклов</div>
+            </div>
+          </div>
+
+          <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:6px;">
+            <div style="font-size:13.5px; color:var(--text);" id="sleepStatusHeadline">Полноценное восстановление</div>
+            <div style="font-size:11.5px; color:var(--text-secondary); line-height:1.4;" id="sleepDeficitHint">Будильник закреплён на оптимальном окне пробуждения.</div>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;" id="sleepCycleBadgesRow"></div>
+          </div>
+        </div>
+
         <div class="ios-wheel-grid">
           <div class="ios-wheel-card"><div class="ios-wheel-lbl" data-i18n="bedTimeLbl">Ложусь спать</div><div class="ios-wheel-drum"><div class="ios-wheel-highlight"></div><div class="ios-wheel-col" id="bedHourWheel"></div><div class="ios-wheel-colon">:</div><div class="ios-wheel-col" id="bedMinWheel"></div></div></div>
-          <div class="ios-wheel-card"><div class="ios-wheel-lbl" data-i18n="wakeTimeLbl">Подъём / Будильник</div><div class="ios-wheel-drum"><div class="ios-wheel-highlight"></div><div class="ios-wheel-col" id="wakeHourWheel"></div><div class="ios-wheel-colon">:</div><div class="ios-wheel-col" id="wakeMinWheel"></div></div></div>
+          <div class="ios-wheel-card" id="wakeWheelCard"><div class="ios-wheel-lbl" id="wakeWheelTitleLbl">Будильник 🔒</div><div class="ios-wheel-drum"><div class="ios-wheel-highlight"></div><div class="ios-wheel-col" id="wakeHourWheel"></div><div class="ios-wheel-colon">:</div><div class="ios-wheel-col" id="wakeMinWheel"></div></div></div>
         </div>
         <div class="sleep-suggest-row" id="sleepSmartPresetsRow"></div>
-        <button type="button" class="btn-primary" style="margin-top:12px; padding:13px 16px; font-size:13.5px;" onclick="activateImmediateRealAlarm()"><span id="syncPhoneAlarmBtnText">Включить будильник на 07:00</span></button>
-        <div class="overlay-toggle-card" style="margin-top:10px;"><div class="toggle-info"><div class="toggle-title" id="realAlarmTitleLbl">Будильник приложения (07:00)</div></div><label class="ios-switch"><input type="checkbox" id="realAlarmToggle" onchange="toggleRealAppAlarm(this.checked)"><span class="ios-slider"></span></label></div>
+        <button type="button" class="btn-primary" style="margin-top:12px; padding:13px 16px; font-size:13.5px;" onclick="activateImmediateRealAlarm()"><span id="syncPhoneAlarmBtnText">Будильник закреплён на 07:00 🔒</span></button>
+        <div class="overlay-toggle-card" style="margin-top:10px;"><div class="toggle-info"><div class="toggle-title" id="realAlarmTitleLbl">Будильник приложения (07:00)</div></div><label class="ios-switch"><input type="checkbox" id="realAlarmToggle" checked onchange="toggleRealAppAlarm(this.checked)"><span class="ios-slider"></span></label></div>
       </div>
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center;"><div class="card-heading" style="margin-bottom:0;" data-i18n="sleepChartTitle">Диаграмма сна</div><button type="button" class="ai-glass-clear-btn" onclick="logTodaySleepSession()" data-i18n="logSleepBtn">+ Записать ночь</button></div>
@@ -1355,7 +1396,7 @@
       <div style="font-size:22px; color:var(--text); letter-spacing:-0.025em;" id="profilePageNameDisplay">Пользователь</div>
       <div style="font-size:12.5px; color:var(--text-secondary);" id="profilePageSubDisplay">Тир не определён</div>
     </div>
-    <div class="card"><div class="card-heading" style="margin-bottom:10px;" data-i18n="profileStatsTitle">Параметры и показатели</div><div class="apple-group-list" id="profileStatsGroupList"></div></div>
+    <div class="card"><div class="card-heading" style="margin-bottom:10px;" data-i18n="profileStatsTitle">Параметры и все замеры</div><div class="apple-group-list" id="profileStatsGroupList"></div></div>
     <div class="card"><div class="card-heading" data-i18n="profileHistoryTitle">История сохранённых сканов</div><div class="acc-stack" style="margin-top:10px;" id="profileScansHistoryList"></div></div>
   </section>
 
@@ -1418,9 +1459,9 @@
       <div class="card-heading" data-i18n="socialsTitle">Каналы charlotteknows</div>
       <div class="card-sub" data-i18n="socialsSub">Официальный Telegram-канал, веб-сайт и TikTok проекта.</div>
       <div class="glass-socials-capsule">
-        <a class="glass-social-orb" href="https://t.me" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4L3 11.2l6.6 2.3L18.2 7l-6.6 7.8 5.2 3.8L21 4z"/><path d="M9.6 13.5V19l3.1-2.9"/></svg></a>
-        <a class="glass-social-orb" href="https://google.com" target="_blank" rel="noopener" aria-label="Website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><line x1="3.2" y1="9" x2="20.8" y2="9"/><line x1="3.2" y1="15" x2="20.8" y2="15"/></svg></a>
-        <a class="glass-social-orb" href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4c.6 2.4 2.5 4.2 5 4.5"/></svg></a>
+        <a class="glass-social-orb" href="https://t.me/+TAXmGTxAMbBlMDYy" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4L3 11.2l6.6 2.3L18.2 7l-6.6 7.8 5.2 3.8L21 4z"/><path d="M9.6 13.5V19l3.1-2.9"/></svg></a>
+        <a class="glass-social-orb" href="https://sites.google.com/view/charlotteknows/home-page" target="_blank" rel="noopener" aria-label="Website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><line x1="3.2" y1="9" x2="20.8" y2="9"/><line x1="3.2" y1="15" x2="20.8" y2="15"/></svg></a>
+        <a class="glass-social-orb" href="https://www.tiktok.com/@charlotteknows9?_r=1&_t=ZS-9CX60WBhOcL" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4c.6 2.4 2.5 4.2 5 4.5"/></svg></a>
       </div>
     </div>
   </section>
@@ -1447,7 +1488,7 @@
   </div>
 </div>
 
-<!-- Telegram-Style Profile Editor -->
+<!-- Profile Editor -->
 <div class="tg-profile-edit-backdrop" id="tgProfileEditBackdrop" onclick="if(event.target===this) closeTgProfileEditor()">
   <div class="tg-profile-edit-sheet">
     <div style="width:100%; display:flex; align-items:center; justify-content:space-between;">
@@ -1470,7 +1511,7 @@
   </div>
 </div>
 
-<!-- Plate Meal Calculation Result Modal -->
+<!-- Plate Meal Calculation Modal -->
 <div class="glass-sheet-backdrop" id="plateCalcModalBackdrop" onclick="if(event.target===this) closePlateCalculationModal()">
   <div class="glass-sheet-card">
     <div style="width:100%; display:flex; align-items:center; justify-content:space-between;">
@@ -1569,16 +1610,6 @@
     try {
       appPrefs.lang = lang;
       localStorage.setItem('ck_prefs_v300', JSON.stringify(appPrefs));
-      if (window.indexedDB) {
-        var req = indexedDB.open('charlotteknows_vault', 1);
-        req.onupgradeneeded = function(ev) {
-          var db = ev.target.result;
-          if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
-        };
-        req.onsuccess = function(ev) {
-          ev.target.result.transaction('kv', 'readwrite').objectStore('kv').put(JSON.stringify(appPrefs), 'app_prefs');
-        };
-      }
     } catch (e) {}
   }
 
@@ -1690,47 +1721,38 @@
     } catch (e) {}
   }
 
-  var photoState = { front: { img: null, pts: null, valid: false }, side: { img: null, pts: null, valid: false } };
+  var photoState = {
+    front: { img: null, pts: null, valid: false, metrics: null },
+    side: { img: null, pts: null, valid: false, metrics: null }
+  };
   var softScores = { skin: 5.8, lean: 5.8, hair: 5.8 };
   var softLevels = { skin: 'mid', lean: 'mid', hair: 'mid' };
-  var UNIFIED_CIRCLE_ICONS = {
-    low: '<circle cx="12" cy="12" r="9"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/>',
-    mid: '<circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/>',
-    high: '<circle cx="12" cy="12" r="9"/><polyline points="8.5 12.5 11 15 16 9.5"/>'
-  };
-  var ICONS = {
-    eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
-    jaw: '<path d="M5 4v7c0 4.5 3.1 8 7 9 3.9-1 7-4.5 7-9V4"/><path d="M9 13l3 2 3-2"/>',
-    food: '<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>',
-    bag: '<path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/>',
-    chevron: '<polyline points="6 9 12 15 18 9"/>'
-  };
 
   var i18n = {
     en: {
-      navHome: "Home", navRating: "Rating", navMacros: "Nutrition & Macros", subKbjuDiary: "Diary, Photo & Nutrients", subKbjuPlate: "Plate Builder & Guide", subKbjuBody: "Dynamics & Balance",
+      navHome: "Home", navRating: "Rating", navMacros: "Nutrition & Macros", subKbjuDiary: "Diary & Photo", subKbjuPlate: "Plate Builder & Guide", subKbjuBody: "Dynamics & Balance",
       navWater: "Water", navGuides: "Guides", navAi: "AI", navSleep: "Sleep", navFavorites: "Favorites", navSettings: "Options", backPlain: "Back",
       stepsTapHint: "Tap circle to start", sensorOff: "Sensor off", steps5m: "~5 min", stepsWalk: "Walk", stepsResetBtn: "Reset", stepsNewDay: "New day",
       ratingSheetTitle: "Facial Rating", photoTitle: "Front & side profile",
-      photoDesc: "Upload two photos with a neutral expression. The engine places anthropometric landmarks and evaluates proportions.",
-      frontLabel: "Front 0°", frontHint: "Straight at camera", sideLabel: "Profile 90°", sideHint: "Side turn", softTitle: "Current soft-tissue baseline",
-      softDesc: "Specify skin, acne, puffiness, and brow state — synced with AI and saved to your profile.",
-      skinLbl: "Skin & acne state", skinLow: "Poor", skinMid: "Average", skinHigh: "Better",
-      leanLbl: "Facial leanness & puffiness", leanLow: "High", leanMid: "Moderate", leanHigh: "Minimal",
-      hairLbl: "Brows & framing", hairLow: "Poor", hairMid: "Average", hairHigh: "Better",
-      loading: "Calibrating anthropometric landmark model...", analyzeBtn: "Calculate score & potential",
-      pslSubDesc: "Objective bone structure & harmony calculation", potLabel: "Realistic potential ceiling",
+      photoDesc: "Upload two photos with a neutral expression. Any lighting or camera setup works — a retake is only requested if no face is detected.",
+      frontLabel: "Front 0°", frontHint: "Straight gaze", sideLabel: "Profile 90°", sideHint: "Side turn", softTitle: "Current baseline",
+      softDesc: "Select your current soft-tissue state to calculate realistic improvement potential.",
+      skinLbl: "Skin clarity", skinLow: "Poor", skinMid: "Average", skinHigh: "Better",
+      leanLbl: "Facial leanness & puffiness", leanLow: "Poor", leanMid: "Average", leanHigh: "Better",
+      hairLbl: "Brows & hair framing", hairLow: "Poor", hairMid: "Average", hairHigh: "Better",
+      loading: "Loading anthropometric landmark engine...", analyzeBtn: "Calculate score & potential",
+      pslSubDesc: "Individual anthropometric & harmony index by charlotteknows", potLabel: "Realistic potential ceiling",
       quadTitle: "PSL, Appeal, Dimorphism & Angularity", quadPslLbl: "PSL Level (0–8)", quadPslSub: "Objective scale",
       quadAppLbl: "Appeal (1–10)", quadAppSub: "Overall attractiveness", quadDimLbl: "Dimorphism", quadDimSub: "Trait expression",
       quadAngLbl: "Angularity", quadAngSub: "Bone line sharpness",
-      overlayTitle: "Facial points & overlay", overlaySub: "Toggle landmarks, axes & angles on photos",
+      overlayTitle: "Facial overlay & measurements", overlaySub: "Lines, ratios & angles mapped on photo",
       metricsTitle: "Key ratios & angles", sch3Name: "charlotteknows tier reference table",
       tblTier: "Tier", tblScore: "Score", tblShare: "Rarity", tblDesc: "Structural profile", zonesTitle: "Detailed structural audit",
-      tapHint: "Strong points & weak points breakdown.", protoTitle: "Personal improvement plan",
-      protoSub: "Tailored advice on adjustments, skincare, nutrition, and habits.", saveResultBtn: "Save parameters & scan to profile",
+      tapHint: "Tap any section to expand measurements and personalized notes.", protoTitle: "Personal improvement plan",
+      protoSub: "Tailored advice on adjustments, products, nutrition, supplements, and habits.", saveResultBtn: "Save parameters & scan to profile",
       resetBtn: "Upload new photos", mapped: "FACE MAPPED", noFaceShort: "NO FACE",
-      noFaceFront: "No face detected in the front photo. Upload a clearer front-facing shot.",
-      noFaceSide: "No face detected in the profile photo. Upload a clearer 90° side shot.",
+      noFaceFront: "No face was detected in the front photo. Please upload a clearer image where your face is visible.",
+      noFaceSide: "No face was detected in the side profile photo. Please upload a clearer image showing your side profile.",
       kcalRemainTitle: "Daily Energy Balance", resetDayBtn: "Reset day", eatenLbl: "Consumed", exerLbl: "Activity", leftLbl: "Target",
       carbLbl: "Carbs", protLbl: "Protein", fatLbl: "Fats", camScanTitle: "AI Food & Label Scanner",
       camScanSub: "Snap a dish or label, enter grams — AI evaluates nutrients & moisture.",
@@ -1744,8 +1766,8 @@
       plateCalcBtn: "Calculate meal macros", zoneVeg: "Veggies (35%)", zoneFruit: "Fruit/berries (15%)", zoneGrain: "Grains (25%)", zoneProt: "Protein/fats (25%)",
       catVeg: "Vegetables & greens", catFruit: "Fruits & berries", catGrain: "Whole grains", catProt: "Protein (meat, fish, eggs, dairy)", catFat: "Healthy fats & nuts",
       handTitle: "Hand Portion Guide (No Scale)", handFish: "Lean fish", handFishSub: "Full hand", handMeat: "Meat / poultry", handMeatSub: "Palm size",
-      macroParamsTitle: "Body & Activity Metrics", profileLockHint: "Enter height, weight & age (14+) — synced with Water & Steps.",
-      goalLight: "Light day", goalKeep: "Balance & Growth", goalActive: "Active sport",
+      macroParamsTitle: "Body & Activity Metrics", profileLockHint: "Enter height, weight & age (18+) — synced with Water & Steps.",
+      goalLight: "Light day", goalKeep: "Balance & Energy", goalActive: "Active sport",
       weightLbl: "Weight (kg)", heightLbl: "Height (cm)", ageLbl: "Age", lockParamsBtn: "Lock Parameters",
       waterSheetTitle: "Hydro Balance & Body Water", stomachVesselTitle: "Water in Body & Replenishment",
       unitMl: "ml", sipLbl: "Sip", glassLbl: "Glass", bottleLbl: "Bottle", waterUndoLbl: "Remove (−250 ml)",
@@ -1764,11 +1786,11 @@
       sqGoal: "1. Main sleep goal:", sqGoalRestore: "Recovery", sqGoalEarly: "Early wake", sqGoalDebloat: "Fresh face",
       sqHours: "2. Current weekday sleep:", sqH5: "Under 6 h", sqWake: "3. Target wake time:",
       sqSubmitBtn: "Calculate personal sleep plan →", sqApplyBtn: "Apply plan & open tracker →",
-      sleepDialTitle: "Sleep Dial & Alarm", bedTimeLbl: "Bedtime", wakeTimeLbl: "Wake / Alarm", sleepChartTitle: "Sleep Chart", logSleepBtn: "+ Log night",
+      sleepDialTitle: "Sleep Dial & Cycles", bedTimeLbl: "Bedtime", sleepChartTitle: "Sleep Chart", logSleepBtn: "+ Log night",
       baSheetTitle: "Before / After Progress", baSwipeHint: "Swipe up / down", baCompareTitle: "AI Comparison «Before → After»",
       baEmptyHint: "Save your first scan in the Rating tab.",
       favoritesSheetTitle: "Favorites", favGuidesTitle: "Saved Guides", favQuotesTitle: "Saved Excerpts", createBtn: "Create",
-      profileTitle: "Profile", profileStatsTitle: "Metrics & Parameters", profileHistoryTitle: "Saved Scans History",
+      profileTitle: "Profile", profileStatsTitle: "Parameters & all measurements", profileHistoryTitle: "Saved Scans History",
       settingsSheetTitle: "Options", surfaceThemeTitle: "Interface Appearance", surfaceThemeSub: "Switch between deep dark and translucent light glass theme.",
       themeDark: "Dark", themeLight: "Light", accentThemeTitle: "Accent Color Palette",
       accentThemeSub: "Swipe across the dots or tap a shade, then tap the center checkmark.",
@@ -1784,26 +1806,26 @@
       navHome: "Дом", navRating: "Рейтинг", navMacros: "КБЖУ и рацион", subKbjuDiary: "Дневник, фото и нутриенты", subKbjuPlate: "Конструктор Тарелки и гайд", subKbjuBody: "Динамика и баланс",
       navWater: "Вода", navGuides: "Гайды", navAi: "ИИ", navSleep: "Сон", navFavorites: "Избранное", navSettings: "Опции", backPlain: "Назад",
       stepsTapHint: "Нажми на круг для старта", sensorOff: "Датчик выкл", steps5m: "~5 мин", stepsWalk: "Прогулка", stepsResetBtn: "Сброс", stepsNewDay: "Новый день",
-      ratingSheetTitle: "Оценка внешности", photoTitle: "Фронт и боковой профиль",
-      photoDesc: "Загрузи два фото с нейтральным выражением лица. Нейросеть расставит антропометрические точки и рассчитает пропорции.",
-      frontLabel: "Фронт 0°", frontHint: "Прямо в камеру", sideLabel: "Профиль 90°", sideHint: "Поворот вбок", softTitle: "Текущая база мягких тканей",
-      softDesc: "Уточни состояние кожи, акне, отёчности и бровей — эти параметры передаются ИИ-ассистенту и фиксируются в профиле.",
-      skinLbl: "Состояние кожи и акне", skinLow: "Плохо", skinMid: "Среднее", skinHigh: "Лучше",
-      leanLbl: "Рельеф и отёчность лица", leanLow: "Сильные", leanMid: "Средние", leanHigh: "Минимальные",
+      ratingSheetTitle: "Оценка внешности", photoTitle: "Анфас и боковой профиль",
+      photoDesc: "Загрузи два фото с нейтральным выражением лица. Снимки принимаются в любых условиях — главное, чтобы в кадре было видно лицо.",
+      frontLabel: "Анфас 0°", frontHint: "Прямой взгляд", sideLabel: "Профиль 90°", sideHint: "Поворот вбок", softTitle: "Текущая база внешности",
+      softDesc: "Уточни параметры мягких тканей для точного расчёта потенциала улучшений.",
+      skinLbl: "Состояние кожи", skinLow: "Плохо", skinMid: "Среднее", skinHigh: "Лучше",
+      leanLbl: "Рельеф и отёчность", leanLow: "Плохо", leanMid: "Среднее", leanHigh: "Лучше",
       hairLbl: "Брови и обрамление", hairLow: "Плохо", hairMid: "Среднее", hairHigh: "Лучше",
       loading: "Калибровка антропометрической модели...", analyzeBtn: "Рассчитать рейтинг и потенциал",
-      pslSubDesc: "Честный расчёт костной структуры и гармонии", potLabel: "Потенциал при проработке",
+      pslSubDesc: "Индивидуальный индекс гармонии и потенциала от charlotteknows", potLabel: "Потенциал при проработке",
       quadTitle: "Индексы PSL, Appeal, Диморфизм и Угловатость", quadPslLbl: "Уровень PSL (0–8)", quadPslSub: "Объективная шкала",
       quadAppLbl: "Appeal (1–10)", quadAppSub: "Общая притягательность", quadDimLbl: "Диморфизм", quadDimSub: "Выраженность черт",
       quadAngLbl: "Angularity (Угловатость)", quadAngSub: "Чёткость костных линий",
-      overlayTitle: "Точки и разметка на лице", overlaySub: "Включить или скрыть точки, оси и углы на фото",
+      overlayTitle: "Разметка и замеры на фото", overlaySub: "Оси, пропорции и углы поверх лица",
       metricsTitle: "Ключевые индексы и углы", sch3Name: "Таблица тиров charlotteknows",
       tblTier: "Тир", tblScore: "Балл", tblShare: "Доля", tblDesc: "Характеристика", zonesTitle: "Детальная оценка структуры",
-      tapHint: "Сильные стороны и как их акцентировать, слабые стороны и план их улучшения.", protoTitle: "План улучшения внешности",
-      protoSub: "Индивидуальные рекомендации по уходу, рациону и привычкам на основе твоих замеров.", saveResultBtn: "Сохранить параметры и скан в профиль",
+      tapHint: "Нажми на раздел, чтобы раскрыть замеры и индивидуальный вывод.", protoTitle: "План улучшения внешности",
+      protoSub: "Индивидуальные рекомендации по уходу, рациону, добавкам и привычкам.", saveResultBtn: "Сохранить параметры и скан в профиль",
       resetBtn: "Загрузить другие фото", mapped: "ЛИЦО НАЙДЕНО", noFaceShort: "НЕТ ЛИЦА",
-      noFaceFront: "На фронтальном фото не удалось распознать лицо. Загрузи более чёткое фото анфас.",
-      noFaceSide: "На фото в профиль не удалось распознать лицо. Загрузи более чёткое фото сбоку.",
+      noFaceFront: "На фото анфас не удалось распознать лицо. Пожалуйста, загрузи другое фото, где лицо хорошо видно.",
+      noFaceSide: "На фото в профиль не удалось распознать лицо. Пожалуйста, загрузи другое фото с видом сбоку.",
       kcalRemainTitle: "Баланс энергии за день", resetDayBtn: "Сброс дня", eatenLbl: "Получено", exerLbl: "Активность", leftLbl: "Ориентир",
       carbLbl: "Углеводы", protLbl: "Белки", fatLbl: "Жиры", camScanTitle: "ИИ-сканер еды и состава",
       camScanSub: "Сфотографируй блюдо или состав на упаковке, укажи граммы — ИИ оценит нутриенты и влагу.",
@@ -1817,8 +1839,8 @@
       plateCalcBtn: "Расчёт состава этого приёма пищи", zoneVeg: "Овощи (35%)", zoneFruit: "Фрукты/ягоды (15%)", zoneGrain: "Крупы (25%)", zoneProt: "Белок/жиры (25%)",
       catVeg: "Овощи и зелень", catFruit: "Фрукты и ягоды", catGrain: "Крупы и цельнозерновые", catProt: "Белок (мясо, рыба, яйца, молочное)", catFat: "Полезные жиры и орехи",
       handTitle: "Правило ладошек (без весов)", handFish: "Нежирная рыба", handFishSub: "Ладонь с пальцами", handMeat: "Мясо / птица", handMeatSub: "Ладонь без пальцев",
-      macroParamsTitle: "Параметры тела и активности", profileLockHint: "Укажи рост, вес и возраст (с 14 лет) — расчёт синхронизируется с Водой и Шагами.",
-      goalLight: "Лёгкий день", goalKeep: "Баланс и рост", goalActive: "Активный спорт",
+      macroParamsTitle: "Параметры тела и активности", profileLockHint: "Укажи рост, вес и возраст (18+) — расчёт синхронизируется с Водой и Шагами.",
+      goalLight: "Лёгкий день", goalKeep: "Баланс и энергия", goalActive: "Активный спорт",
       weightLbl: "Вес (кг)", heightLbl: "Рост (см)", ageLbl: "Возраст", lockParamsBtn: "Зафиксировать параметры",
       waterSheetTitle: "Гидробаланс и контроль воды", stomachVesselTitle: "Вода в организме и пополнение",
       unitMl: "мл", sipLbl: "Глоток", glassLbl: "Стакан", bottleLbl: "Бутылка", waterUndoLbl: "Убрать (−250 мл)",
@@ -1830,18 +1852,18 @@
       guidesReleaseSub: "Гайды скоро появятся — мы готовим полную структурированную библиотеку протоколов к релизу.",
       aiLockTitle: "ИИ-чат работает после скана лица",
       aiLockDesc: "Ассистент подключается к твоим замерам лица, параметрам тела, рациону и сну.",
-      aiStep1: "1. Загрузи Фронт 0° и Профиль 90° во вкладке «Рейтинг»", aiStep2: "2. Нажми «Рассчитать рейтинг и потенциал»", aiStep3: "3. Нажми «Сохранить параметры и скан в профиль»",
+      aiStep1: "1. Загрузи Анфас 0° и Профиль 90° во вкладке «Рейтинг»", aiStep2: "2. Нажми «Рассчитать рейтинг и потенциал»", aiStep3: "3. Нажми «Сохранить параметры и скан в профиль»",
       aiGoRatingBtn: "Перейти во вкладку «Рейтинг» →", aiClearBtn: "Очистить", aiInputPlaceholder: "Спроси про челюсть, глаза, кожу, рацион...",
       sleepSheetTitle: "Сон", sleepSurveyShort: "Опрос", sleepSurveyTitle: "Персональная диагностика сна",
       sleepSurveySub: "Ответь на вопросы — ИИ рассчитает твою индивидуальную норму и фазы сна.",
       sqGoal: "1. Главная цель по сну:", sqGoalRestore: "Восстановление", sqGoalEarly: "Ранний подъём", sqGoalDebloat: "Свежее лицо",
       sqHours: "2. Сколько часов ты спишь в будни сейчас?", sqH5: "Менее 6 ч", sqWake: "3. Желаемое время подъёма:",
       sqSubmitBtn: "Рассчитать персональный режим сна →", sqApplyBtn: "Применить режим и открыть трекер →",
-      sleepDialTitle: "Циферблат сна и будильник", bedTimeLbl: "Ложусь спать", wakeTimeLbl: "Подъём / Будильник", sleepChartTitle: "Диаграмма сна", logSleepBtn: "+ Записать ночь",
+      sleepDialTitle: "Циферблат сна и циклы", bedTimeLbl: "Ложусь спать", sleepChartTitle: "Диаграмма сна", logSleepBtn: "+ Записать ночь",
       baSheetTitle: "Прогресс До / После", baSwipeHint: "Свайп вверх / вниз", baCompareTitle: "Нейросетевое сравнение «Было → Стало»",
       baEmptyHint: "Сохрани первый скан во вкладке «Рейтинг».",
       favoritesSheetTitle: "Избранное", favGuidesTitle: "Сохранённые гайды", favQuotesTitle: "Вырезки из гайдов", createBtn: "Создать",
-      profileTitle: "Профиль", profileStatsTitle: "Параметры и показатели", profileHistoryTitle: "История сохранённых сканов",
+      profileTitle: "Профиль", profileStatsTitle: "Параметры и все замеры", profileHistoryTitle: "История сохранённых сканов",
       settingsSheetTitle: "Опции", surfaceThemeTitle: "Оформление интерфейса", surfaceThemeSub: "Переключай между глубокой тёмной и светлой стеклянной темой.",
       themeDark: "Тёмная (Dark)", themeLight: "Светлая (Light)", accentThemeTitle: "Акцентная цветовая палитра",
       accentThemeSub: "Проведи пальцем по кружкам или выбери оттенок касанием, затем нажми галочку по центру.",
@@ -1877,59 +1899,108 @@
     if (isNaN(offsetHours)) return now;
     return new Date(now.getTime() + now.getTimezoneOffset() * 60000 + offsetHours * 3600000);
   }
-  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+
+  function pad2(n) {
+    return n < 10 ? '0' + n : String(n);
+  }
+
   function formatClockString(hours24, mins) {
-    var h = ((Math.floor(hours24) % 24) + 24) % 24, m = ((Math.floor(mins) % 60) + 60) % 60;
+    var h = ((Math.floor(hours24) % 24) + 24) % 24;
+    var m = ((Math.floor(mins) % 60) + 60) % 60;
     if (appPrefs.timeFmt === '12') {
-      var suffix = h >= 12 ? ' PM' : ' AM', h12 = h % 12;
+      var suffix = h >= 12 ? ' PM' : ' AM';
+      var h12 = h % 12;
       if (h12 === 0) h12 = 12;
       return h12 + ':' + pad2(m) + suffix;
     }
     return pad2(h) + ':' + pad2(m);
   }
-  function setTimeFormat(fmt) { appPrefs.timeFmt = fmt; savePrefs(); playUiSound('switch'); triggerHaptic('light'); document.getElementById('btnFmt24').classList.toggle('active', fmt === '24'); document.getElementById('btnFmt12').classList.toggle('active', fmt === '12'); recalcSleepEngine(); }
-  function toggleTimezoneDrawer() { var dr = document.getElementById('tzOptionsDrawer'), tr = document.getElementById('tzPickerTrigger'); if (!dr || !tr) return; playUiSound('accordion'); var open = dr.style.display === 'flex'; dr.style.display = open ? 'none' : 'flex'; tr.classList.toggle('open', !open); }
+
+  function setTimeFormat(fmt) {
+    appPrefs.timeFmt = fmt;
+    savePrefs();
+    playUiSound('switch');
+    triggerHaptic('light');
+    document.getElementById('btnFmt24').classList.toggle('active', fmt === '24');
+    document.getElementById('btnFmt12').classList.toggle('active', fmt === '12');
+    recalcSleepEngine();
+    updateHomeAlarmWidget();
+  }
+
+  function toggleTimezoneDrawer() {
+    var dr = document.getElementById('tzOptionsDrawer');
+    var tr = document.getElementById('tzPickerTrigger');
+    if (!dr || !tr) return;
+    playUiSound('accordion');
+    var open = dr.style.display === 'flex';
+    dr.style.display = open ? 'none' : 'flex';
+    tr.classList.toggle('open', !open);
+  }
+
   function renderTimezoneDrawer() {
-    var dr = document.getElementById('tzOptionsDrawer'), lbl = document.getElementById('tzCurrentLabel'), isEn = lang === 'en'; if (!dr) return; dr.innerHTML = '';
+    var dr = document.getElementById('tzOptionsDrawer');
+    var lbl = document.getElementById('tzCurrentLabel');
+    var isEn = lang === 'en';
+    if (!dr) return;
+    dr.innerHTML = '';
     TIMEZONE_LIST.forEach(function(item) {
-      var btn = document.createElement('button'); btn.type = 'button'; var isSel = String(appPrefs.tz) === item.val; btn.className = 'tz-opt-item' + (isSel ? ' active' : '');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      var isSel = String(appPrefs.tz) === item.val;
+      btn.className = 'tz-opt-item' + (isSel ? ' active' : '');
       btn.innerHTML = '<span>' + (isEn ? item.en : item.ru) + '</span><span>' + (isSel ? '✓' : '') + '</span>';
       if (isSel && lbl) lbl.textContent = (isEn ? 'Timezone: ' : 'Часовой пояс: ') + (isEn ? item.en : item.ru);
-      btn.onclick = function() { appPrefs.tz = item.val; savePrefs(); renderTimezoneDrawer(); toggleTimezoneDrawer(); recalcSleepEngine(); };
+      btn.onclick = function() {
+        appPrefs.tz = item.val;
+        savePrefs();
+        renderTimezoneDrawer();
+        toggleTimezoneDrawer();
+        recalcSleepEngine();
+        updateHomeAlarmWidget();
+      };
       dr.appendChild(btn);
     });
   }
 
-  /* ORIGINAL RADIAL COLOR WHEEL (24 PAST NAMES + HARMONIC SECOND ACCENT COLOR + CENTER CHECKMARK) */
+  /* RADIAL COLOR WHEEL (18 OUTER + 12 INNER COLORS) */
   var RADIAL_PALETTE = [
-    { hex: '#ffffff', rgb: '255, 255, 255', contrast: '#000000', hex2: '#a0c4ff', rgb2: '160, 196, 255', name: 'Чистый белый', nameEn: 'Pure White', ring: 0, idx: 0, total: 16 },
-    { hex: '#f5ebe0', rgb: '245, 235, 224', contrast: '#000000', hex2: '#d5bdaf', rgb2: '213, 189, 175', name: 'Тёплый песок', nameEn: 'Warm Sand', ring: 0, idx: 1, total: 16 },
-    { hex: '#ffadad', rgb: '255, 173, 173', contrast: '#000000', hex2: '#ffd6a5', rgb2: '255, 214, 165', name: 'Персиковый закат', nameEn: 'Peach Sunset', ring: 0, idx: 2, total: 16 },
-    { hex: '#ff758f', rgb: '255, 117, 143', contrast: '#000000', hex2: '#ffb3c1', rgb2: '255, 179, 193', name: 'Коралловый неон', nameEn: 'Coral Neon', ring: 0, idx: 3, total: 16 },
-    { hex: '#e63946', rgb: '230, 57, 70', contrast: '#ffffff', hex2: '#ff8fa3', rgb2: '255, 143, 163', name: 'Рубиновый акцент', nameEn: 'Ruby Accent', ring: 0, idx: 4, total: 16 },
-    { hex: '#ffb703', rgb: '255, 183, 3', contrast: '#000000', hex2: '#ffe169', rgb2: '255, 225, 105', name: 'Янтарное золото', nameEn: 'Amber Gold', ring: 0, idx: 5, total: 16 },
-    { hex: '#ffd166', rgb: '255, 209, 102', contrast: '#000000', hex2: '#fcbf49', rgb2: '252, 191, 73', name: 'Солнечный лимон', nameEn: 'Solar Lemon', ring: 0, idx: 6, total: 16 },
-    { hex: '#b5e48c', rgb: '181, 228, 140', contrast: '#000000', hex2: '#76c893', rgb2: '118, 200, 147', name: 'Свежий лайм', nameEn: 'Fresh Lime', ring: 0, idx: 7, total: 16 },
-    { hex: '#72efdd', rgb: '114, 239, 221', contrast: '#000000', hex2: '#48bfe3', rgb2: '72, 191, 227', name: 'Мятный бриз', nameEn: 'Mint Breeze', ring: 0, idx: 8, total: 16 },
-    { hex: '#52b788', rgb: '82, 183, 136', contrast: '#000000', hex2: '#95d5b2', rgb2: '149, 213, 178', name: 'Изумрудный шёлк', nameEn: 'Emerald Silk', ring: 0, idx: 9, total: 16 },
-    { hex: '#90e0ef', rgb: '144, 224, 239', contrast: '#000000', hex2: '#00b4d8', rgb2: '0, 180, 216', name: 'Арктический лёд', nameEn: 'Arctic Ice', ring: 0, idx: 10, total: 16 },
-    { hex: '#48cae4', rgb: '72, 202, 228', contrast: '#000000', hex2: '#90e0ef', rgb2: '144, 224, 239', name: 'Небесный лазурит', nameEn: 'Sky Lazurite', ring: 0, idx: 11, total: 16 },
-    { hex: '#4ea8de', rgb: '78, 168, 222', contrast: '#000000', hex2: '#64dfdf', rgb2: '100, 223, 223', name: 'Кобальт iOS', nameEn: 'iOS Cobalt', ring: 0, idx: 12, total: 16 },
-    { hex: '#5e60ce', rgb: '94, 96, 206', contrast: '#ffffff', hex2: '#80ffdb', rgb2: '128, 255, 219', name: 'Ультрамарин', nameEn: 'Ultramarine', ring: 0, idx: 13, total: 16 },
-    { hex: '#bdb2ff', rgb: '189, 178, 255', contrast: '#000000', hex2: '#ffc6ff', rgb2: '255, 198, 255', name: 'Лавандовый туман', nameEn: 'Lavender Mist', ring: 0, idx: 14, total: 16 },
-    { hex: '#9d4edd', rgb: '157, 78, 221', contrast: '#ffffff', hex2: '#e0aaff', rgb2: '224, 170, 255', name: 'Королевский аметист', nameEn: 'Royal Amethyst', ring: 0, idx: 15, total: 16 },
+    /* OUTER RING: 18 COLORS */
+    { hex: '#ffffff', rgb: '255, 255, 255', contrast: '#000000', hex2: '#a0c4ff', rgb2: '160, 196, 255', name: 'Чистый белый', nameEn: 'Pure White', ring: 0, idx: 0, total: 18 },
+    { hex: '#f5ebe0', rgb: '245, 235, 224', contrast: '#000000', hex2: '#d5bdaf', rgb2: '213, 189, 175', name: 'Тёплый песок', nameEn: 'Warm Sand', ring: 0, idx: 1, total: 18 },
+    { hex: '#ffd166', rgb: '255, 209, 102', contrast: '#000000', hex2: '#fcbf49', rgb2: '252, 191, 73', name: 'Солнечный лимон', nameEn: 'Solar Lemon', ring: 0, idx: 2, total: 18 },
+    { hex: '#ffb703', rgb: '255, 183, 3', contrast: '#000000', hex2: '#ffe169', rgb2: '255, 225, 105', name: 'Янтарное золото', nameEn: 'Amber Gold', ring: 0, idx: 3, total: 18 },
+    { hex: '#fb8500', rgb: '251, 133, 0', contrast: '#000000', hex2: '#ffb703', rgb2: '255, 183, 3', name: 'Мандариновый закат', nameEn: 'Tangerine Sunset', ring: 0, idx: 4, total: 18 },
+    { hex: '#ff758f', rgb: '255, 117, 143', contrast: '#000000', hex2: '#ffb3c1', rgb2: '255, 179, 193', name: 'Коралловый неон', nameEn: 'Coral Neon', ring: 0, idx: 5, total: 18 },
+    { hex: '#e63946', rgb: '230, 57, 70', contrast: '#ffffff', hex2: '#ff8fa3', rgb2: '255, 143, 163', name: 'Рубиновый акцент', nameEn: 'Ruby Accent', ring: 0, idx: 6, total: 18 },
+    { hex: '#d90429', rgb: '217, 4, 41', contrast: '#ffffff', hex2: '#ff758f', rgb2: '255, 117, 143', name: 'Карминовый бархат', nameEn: 'Carmine Velvet', ring: 0, idx: 7, total: 18 },
+    { hex: '#9d4edd', rgb: '157, 78, 221', contrast: '#ffffff', hex2: '#e0aaff', rgb2: '224, 170, 255', name: 'Королевский аметист', nameEn: 'Royal Amethyst', ring: 0, idx: 8, total: 18 },
+    { hex: '#7b2cbf', rgb: '123, 44, 191', contrast: '#ffffff', hex2: '#c77dff', rgb2: '199, 125, 255', name: 'Глубокий фиолет', nameEn: 'Deep Violet', ring: 0, idx: 9, total: 18 },
+    { hex: '#5e60ce', rgb: '94, 96, 206', contrast: '#ffffff', hex2: '#80ffdb', rgb2: '128, 255, 219', name: 'Ультрамарин', nameEn: 'Ultramarine', ring: 0, idx: 10, total: 18 },
+    { hex: '#4ea8de', rgb: '78, 168, 222', contrast: '#000000', hex2: '#64dfdf', rgb2: '100, 223, 223', name: 'Глубокий кобальт', nameEn: 'Deep Cobalt', ring: 0, idx: 11, total: 18 },
+    { hex: '#48cae4', rgb: '72, 202, 228', contrast: '#000000', hex2: '#90e0ef', rgb2: '144, 224, 239', name: 'Небесный лазурит', nameEn: 'Sky Lazurite', ring: 0, idx: 12, total: 18 },
+    { hex: '#90e0ef', rgb: '144, 224, 239', contrast: '#000000', hex2: '#00b4d8', rgb2: '0, 180, 216', name: 'Арктический лёд', nameEn: 'Arctic Ice', ring: 0, idx: 13, total: 18 },
+    { hex: '#72efdd', rgb: '114, 239, 221', contrast: '#000000', hex2: '#48bfe3', rgb2: '72, 191, 227', name: 'Мятный бриз', nameEn: 'Mint Breeze', ring: 0, idx: 14, total: 18 },
+    { hex: '#52b788', rgb: '82, 183, 136', contrast: '#000000', hex2: '#95d5b2', rgb2: '149, 213, 178', name: 'Изумрудный шёлк', nameEn: 'Emerald Silk', ring: 0, idx: 15, total: 18 },
+    { hex: '#b5e48c', rgb: '181, 228, 140', contrast: '#000000', hex2: '#76c893', rgb2: '118, 200, 147', name: 'Свежий лайм', nameEn: 'Fresh Lime', ring: 0, idx: 16, total: 18 },
+    { hex: '#e2e8f0', rgb: '226, 232, 240', contrast: '#000000', hex2: '#ffffff', rgb2: '255, 255, 255', name: 'Жемчужный иней', nameEn: 'Pearl Frost', ring: 0, idx: 17, total: 18 },
 
-    { hex: '#e2e8f0', rgb: '226, 232, 240', contrast: '#000000', hex2: '#94a3b8', rgb2: '148, 163, 184', name: 'Серебряный иней', nameEn: 'Silver Frost', ring: 1, idx: 0, total: 8 },
-    { hex: '#ffc8dd', rgb: '255, 200, 221', contrast: '#000000', hex2: '#bde0fe', rgb2: '189, 224, 254', name: 'Розовый кварц', nameEn: 'Rose Quartz', ring: 1, idx: 1, total: 8 },
-    { hex: '#fde4cf', rgb: '253, 228, 207', contrast: '#000000', hex2: '#ffcfd2', rgb2: '255, 207, 210', name: 'Кремовый мёд', nameEn: 'Cream Honey', ring: 1, idx: 2, total: 8 },
-    { hex: '#fbf8cc', rgb: '251, 248, 204', contrast: '#000000', hex2: '#b9fbc0', rgb2: '185, 251, 192', name: 'Ванильный свет', nameEn: 'Vanilla Light', ring: 1, idx: 3, total: 8 },
-    { hex: '#b9fbc0', rgb: '185, 251, 192', contrast: '#000000', hex2: '#98f5e1', rgb2: '152, 245, 225', name: 'Фисташковый мусс', nameEn: 'Pistachio Mousse', ring: 1, idx: 4, total: 8 },
-    { hex: '#98f5e1', rgb: '152, 245, 225', contrast: '#000000', hex2: '#8eecf5', rgb2: '142, 236, 245', name: 'Морская пена', nameEn: 'Sea Foam', ring: 1, idx: 5, total: 8 },
-    { hex: '#a3c4f3', rgb: '163, 196, 243', contrast: '#000000', hex2: '#cfbaf0', rgb2: '207, 186, 240', name: 'Голубой опал', nameEn: 'Blue Opal', ring: 1, idx: 6, total: 8 },
-    { hex: '#cfbaf0', rgb: '207, 186, 240', contrast: '#000000', hex2: '#f1c0e8', rgb2: '241, 192, 232', name: 'Сиреневый шёлк', nameEn: 'Lilac Silk', ring: 1, idx: 7, total: 8 }
+    /* INNER RING: 12 COLORS */
+    { hex: '#f8fafc', rgb: '248, 250, 252', contrast: '#000000', hex2: '#cbd5e1', rgb2: '203, 213, 225', name: 'Серебряный иней', nameEn: 'Silver Frost', ring: 1, idx: 0, total: 12 },
+    { hex: '#fbf8cc', rgb: '251, 248, 204', contrast: '#000000', hex2: '#b9fbc0', rgb2: '185, 251, 192', name: 'Ванильный свет', nameEn: 'Vanilla Light', ring: 1, idx: 1, total: 12 },
+    { hex: '#fde4cf', rgb: '253, 228, 207', contrast: '#000000', hex2: '#ffcfd2', rgb2: '255, 207, 210', name: 'Кремовый мёд', nameEn: 'Cream Honey', ring: 1, idx: 2, total: 12 },
+    { hex: '#ffcfd2', rgb: '255, 207, 210', contrast: '#000000', hex2: '#f1c0e8', rgb2: '241, 192, 232', name: 'Нежный персик', nameEn: 'Soft Peach', ring: 1, idx: 3, total: 12 },
+    { hex: '#ffc8dd', rgb: '255, 200, 221', contrast: '#000000', hex2: '#bde0fe', rgb2: '189, 224, 254', name: 'Розовый кварц', nameEn: 'Rose Quartz', ring: 1, idx: 4, total: 12 },
+    { hex: '#f1c0e8', rgb: '241, 192, 232', contrast: '#000000', hex2: '#cfbaf0', rgb2: '207, 186, 240', name: 'Пионовый шёлк', nameEn: 'Peony Silk', ring: 1, idx: 5, total: 12 },
+    { hex: '#cfbaf0', rgb: '207, 186, 240', contrast: '#000000', hex2: '#f1c0e8', rgb2: '241, 192, 232', name: 'Сиреневый шёлк', nameEn: 'Lilac Silk', ring: 1, idx: 6, total: 12 },
+    { hex: '#bdb2ff', rgb: '189, 178, 255', contrast: '#000000', hex2: '#ffc6ff', rgb2: '255, 198, 255', name: 'Лавандовый туман', nameEn: 'Lavender Mist', ring: 1, idx: 7, total: 12 },
+    { hex: '#a3c4f3', rgb: '163, 196, 243', contrast: '#000000', hex2: '#cfbaf0', rgb2: '207, 186, 240', name: 'Голубой опал', nameEn: 'Blue Opal', ring: 1, idx: 8, total: 12 },
+    { hex: '#90dbf4', rgb: '144, 219, 244', contrast: '#000000', hex2: '#98f5e1', rgb2: '152, 245, 225', name: 'Ледяной кристалл', nameEn: 'Ice Crystal', ring: 1, idx: 9, total: 12 },
+    { hex: '#98f5e1', rgb: '152, 245, 225', contrast: '#000000', hex2: '#8eecf5', rgb2: '142, 236, 245', name: 'Морская пена', nameEn: 'Sea Foam', ring: 1, idx: 10, total: 12 },
+    { hex: '#b9fbc0', rgb: '185, 251, 192', contrast: '#000000', hex2: '#98f5e1', rgb2: '152, 245, 225', name: 'Фисташковый мусс', nameEn: 'Pistachio Mousse', ring: 1, idx: 11, total: 12 }
   ];
-
-  var radialDraftSwatch = RADIAL_PALETTE.find(function(s) { return s.hex.toLowerCase() === (appPrefs.themeHex || '#ffffff').toLowerCase(); }) || RADIAL_PALETTE[0];
+  var radialDraftSwatch = RADIAL_PALETTE.find(function(s) {
+    return s.hex.toLowerCase() === (appPrefs.themeHex || '#ffffff').toLowerCase();
+  }) || RADIAL_PALETTE[0];
   var radialDotPositions = [];
 
   function setAppSurfaceTheme(mode) {
@@ -1946,7 +2017,15 @@
     if (metaTheme) metaTheme.setAttribute('content', isLight ? '#eef1f6' : '#000000');
 
     if (isLight && (appPrefs.themeHex || '').toLowerCase() === '#ffffff') {
-      applyGlobalAppThemes({ hex: '#18191f', rgb: '24, 25, 31', contrast: '#ffffff', hex2: '#4ea8de', rgb2: '78, 168, 222', name: 'Графит', nameEn: 'Graphite' });
+      applyGlobalAppThemes({
+        hex: '#18191f',
+        rgb: '24, 25, 31',
+        contrast: '#ffffff',
+        hex2: '#4ea8de',
+        rgb2: '78, 168, 222',
+        name: 'Графит',
+        nameEn: 'Graphite'
+      });
     } else if (!isLight && (appPrefs.themeHex || '').toLowerCase() === '#18191f') {
       applyGlobalAppThemes(RADIAL_PALETTE[0]);
     }
@@ -1988,7 +2067,10 @@
       });
     }
     applyGlobalAppThemes(sw);
-    if (!silent) { playUiSound('slider'); triggerHaptic('light'); }
+    if (!silent) {
+      playUiSound('slider');
+      triggerHaptic('light');
+    }
   }
 
   function renderRadialThemeWheel() {
@@ -1997,19 +2079,43 @@
     var saveBtn = document.getElementById('radialCenterSaveBtn');
     if (!box) return;
 
-    radialDraftSwatch = RADIAL_PALETTE.find(function(s) { return s.hex.toLowerCase() === (appPrefs.themeHex || '#ffffff').toLowerCase(); }) || RADIAL_PALETTE[0];
+    radialDraftSwatch = RADIAL_PALETTE.find(function(s) {
+      return s.hex.toLowerCase() === (appPrefs.themeHex || '#ffffff').toLowerCase();
+    }) || RADIAL_PALETTE[0];
     if (nameEl) nameEl.textContent = lang === 'en' ? (radialDraftSwatch.nameEn || radialDraftSwatch.name) : radialDraftSwatch.name;
     if (saveBtn) {
       saveBtn.style.background = 'transparent';
       saveBtn.style.color = radialDraftSwatch.hex;
     }
 
-    box.querySelectorAll('.radial-dot-btn').forEach(function(d) { d.remove(); });
+    box.querySelectorAll('.radial-dot-btn, .radial-ring-track').forEach(function(d) { d.remove(); });
     radialDotPositions = [];
     var cx = 134, cy = 134;
 
+    var buildConicTrack = function(ringIdx, radiusPx, thicknessPx) {
+      var list = RADIAL_PALETTE.filter(function(s) { return s.ring === ringIdx; });
+      if (!list.length) return;
+      var stops = list.map(function(s, i) {
+        return s.hex + ' ' + ((i / list.length) * 360).toFixed(1) + 'deg';
+      });
+      stops.push(list[0].hex + ' 360deg');
+      var track = document.createElement('div');
+      track.className = 'radial-ring-track';
+      var diam = radiusPx * 2 + thicknessPx;
+      track.style.width = diam + 'px';
+      track.style.height = diam + 'px';
+      track.style.background = 'conic-gradient(from 0deg, ' + stops.join(', ') + ')';
+      var maskVal = 'radial-gradient(farthest-side, transparent calc(100% - ' + thicknessPx + 'px), #000 calc(100% - ' + (thicknessPx - 1) + 'px))';
+      track.style.webkitMask = maskVal;
+      track.style.mask = maskVal;
+      box.appendChild(track);
+    };
+
+    buildConicTrack(0, 112, 8);
+    buildConicTrack(1, 74, 7);
+
     RADIAL_PALETTE.forEach(function(sw) {
-      var radius = sw.ring === 0 ? 112 : 76;
+      var radius = sw.ring === 0 ? 112 : 74;
       var angle = (sw.idx / sw.total) * Math.PI * 2 - Math.PI / 2;
       var x = cx + Math.cos(angle) * radius;
       var y = cy + Math.sin(angle) * radius;
@@ -2022,7 +2128,13 @@
       dot.style.left = x.toFixed(1) + 'px';
       dot.style.top = y.toFixed(1) + 'px';
       dot.style.background = sw.hex;
-      if (sw.ring === 1) { dot.style.width = '19px'; dot.style.height = '19px'; }
+      if (sw.ring === 0) {
+        dot.style.width = '22px';
+        dot.style.height = '22px';
+      } else {
+        dot.style.width = '18px';
+        dot.style.height = '18px';
+      }
       dot.onclick = function() { selectRadialSwatch(sw, false); };
       box.appendChild(dot);
     });
@@ -2047,7 +2159,10 @@
       var best = null, bestDist = Infinity;
       for (var i = 0; i < radialDotPositions.length; i++) {
         var d = Math.hypot(lx - radialDotPositions[i].x, ly - radialDotPositions[i].y);
-        if (d < bestDist) { bestDist = d; best = radialDotPositions[i].sw; }
+        if (d < bestDist) {
+          bestDist = d;
+          best = radialDotPositions[i].sw;
+        }
       }
       if (best && best.hex.toLowerCase() !== lastHex) {
         lastHex = best.hex.toLowerCase();
@@ -2056,16 +2171,25 @@
     };
     box.addEventListener('pointerdown', function(e) {
       if (e.target.closest('.radial-center-save')) return;
-      scrubbing = true; lastHex = radialDraftSwatch.hex.toLowerCase();
-      if (box.setPointerCapture) { try { box.setPointerCapture(e.pointerId); } catch (err) {} }
+      scrubbing = true;
+      lastHex = radialDraftSwatch.hex.toLowerCase();
+      if (box.setPointerCapture) {
+        try { box.setPointerCapture(e.pointerId); } catch (err) {}
+      }
       pickNearest(e.clientX, e.clientY);
     });
-    box.addEventListener('pointermove', function(e) { if (scrubbing) pickNearest(e.clientX, e.clientY); });
+    box.addEventListener('pointermove', function(e) {
+      if (scrubbing) pickNearest(e.clientX, e.clientY);
+    });
     var stop = function(e) {
-      if (!scrubbing) return; scrubbing = false;
-      if (box.releasePointerCapture && e && typeof e.pointerId === 'number') { try { box.releasePointerCapture(e.pointerId); } catch (err) {} }
+      if (!scrubbing) return;
+      scrubbing = false;
+      if (box.releasePointerCapture && e && typeof e.pointerId === 'number') {
+        try { box.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
     };
-    box.addEventListener('pointerup', stop); box.addEventListener('pointercancel', stop);
+    box.addEventListener('pointerup', stop);
+    box.addEventListener('pointercancel', stop);
   }
   function initGlobalSwipeGestures() {
     var startX = 0, startY = 0, tracking = false, startedFromLeftEdge = false, startedInsideDrawer = false;
@@ -2118,7 +2242,10 @@
     triggerHaptic('light');
     bd.classList.toggle('open', willOpen);
     pn.classList.toggle('open', willOpen);
-    if (willOpen) { updateOfflineProfileUi(); updateBookmarksBadge(); }
+    if (willOpen) {
+      updateOfflineProfileUi();
+      updateBookmarksBadge();
+    }
   }
 
   function toggleDrawerBaDropdown(e) {
@@ -2188,7 +2315,10 @@
     var row = document.getElementById('iosDockItemsRow');
     var activeBtn = document.getElementById('dock-' + currentTab);
     if (!pill || !row) return;
-    if (!activeBtn) { pill.style.opacity = '0'; return; }
+    if (!activeBtn) {
+      pill.style.opacity = '0';
+      return;
+    }
     pill.style.opacity = '1';
     pill.style.transform = 'translate3d(' + activeBtn.offsetLeft + 'px, -50%, 0)';
   }
@@ -2197,7 +2327,10 @@
     var anchor = document.getElementById('iosDockAnchor');
     var cap = document.getElementById('iosMorphCapsule');
     if (!anchor) return;
-    if (cap) cap.style.transform = 'translate3d(0px, 0px, 0px)';
+    if (cap) {
+      cap.style.borderRadius = '999px';
+      cap.style.transform = 'translate3d(0px, 0px, 0px) rotate(0deg) scale(1, 1) rotate(0deg)';
+    }
     playUiSound('switch');
     triggerHaptic('light');
     anchor.classList.toggle('expanded', typeof forceState === 'boolean' ? forceState : !anchor.classList.contains('expanded'));
@@ -2213,7 +2346,7 @@
     var anchor = document.getElementById('iosDockAnchor');
     if (!cap || !trig || !anchor) return;
 
-    var dragging = false, moved = false, startX = 0, startY = 0, curX = 0, curY = 0;
+    var dragging = false, moved = false, startX = 0, startY = 0, curX = 0, curY = 0, maxPullDist = 0;
 
     trig.addEventListener('pointerdown', function(e) {
       e.stopPropagation();
@@ -2223,31 +2356,79 @@
       startY = e.clientY;
       curX = 0;
       curY = 0;
-      if (trig.setPointerCapture) { try { trig.setPointerCapture(e.pointerId); } catch (err) {} }
-      if (!anchor.classList.contains('expanded')) cap.classList.add('rubber-dragging');
+      maxPullDist = 0;
+      if (trig.setPointerCapture) {
+        try { trig.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      if (!anchor.classList.contains('expanded')) {
+        cap.classList.add('rubber-dragging');
+      }
     });
 
     trig.addEventListener('pointermove', function(e) {
       if (!dragging) return;
       var rawDx = e.clientX - startX;
       var rawDy = e.clientY - startY;
-      if (!moved && Math.hypot(rawDx, rawDy) > 7) { moved = true; triggerHaptic('light'); }
+      var rawDist = Math.hypot(rawDx, rawDy);
+      if (!moved && rawDist > 6) {
+        moved = true;
+        triggerHaptic('light');
+      }
       if (!moved || anchor.classList.contains('expanded')) return;
 
-      curX = Math.max(-245, Math.min(26, rawDx * 0.72));
-      curY = Math.max(-135, Math.min(22, rawDy * 0.65));
-      cap.style.transform = 'translate3d(' + curX.toFixed(1) + 'px, ' + curY.toFixed(1) + 'px, 0)';
+      var resist = 1 / (1 + rawDist * 0.0042);
+      curX = Math.max(-230, Math.min(34, rawDx * resist));
+      curY = Math.max(-145, Math.min(28, rawDy * resist));
+      var pullDist = Math.hypot(curX, curY);
+      if (pullDist > maxPullDist) maxPullDist = pullDist;
+
+      var tension = Math.min(1, pullDist / 160);
+      var angleDeg = Math.atan2(curY, curX) * (180 / Math.PI);
+      var stretchX = 1 + tension * 0.44;
+      var squashY = 1 - tension * 0.17;
+      var rLead = Math.round(50 - tension * 14);
+      var rTail = Math.round(50 + tension * 26);
+
+      cap.style.borderRadius = rTail + '% ' + rLead + '% ' + rLead + '% ' + rTail + '% / 50% 50% 50% 50%';
+      cap.style.transform =
+        'translate3d(' + curX.toFixed(1) + 'px, ' + curY.toFixed(1) + 'px, 0) ' +
+        'rotate(' + angleDeg.toFixed(1) + 'deg) ' +
+        'scale(' + stretchX.toFixed(3) + ', ' + squashY.toFixed(3) + ') ' +
+        'rotate(' + (-angleDeg).toFixed(1) + 'deg)';
     });
 
     var releaseOrb = function(e) {
       if (!dragging) return;
       dragging = false;
       cap.classList.remove('rubber-dragging');
-      if (trig.releasePointerCapture && e && typeof e.pointerId === 'number') { try { trig.releasePointerCapture(e.pointerId); } catch (err) {} }
-      cap.style.transform = 'translate3d(0px, 0px, 0px)';
-      if (!moved) { toggleDockMenu(); return; }
-      if (curX < -68 && !anchor.classList.contains('expanded')) toggleDockMenu(true);
-      curX = 0; curY = 0;
+      if (trig.releasePointerCapture && e && typeof e.pointerId === 'number') {
+        try { trig.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+
+      var tensionRatio = Math.min(1, maxPullDist / 160);
+      var snapDuration = (0.48 - tensionRatio * 0.28).toFixed(2);
+      cap.style.transition =
+        'transform ' + snapDuration + 's cubic-bezier(0.32, 1.62, 0.56, 1), ' +
+        'border-radius ' + snapDuration + 's cubic-bezier(0.32, 1.62, 0.56, 1), ' +
+        'width 0.44s var(--ios-spring), height 0.44s var(--ios-spring), padding 0.44s var(--ios-spring)';
+
+      cap.style.borderRadius = '999px';
+      cap.style.transform = 'translate3d(0px, 0px, 0px) rotate(0deg) scale(1, 1) rotate(0deg)';
+
+      setTimeout(function() {
+        if (!dragging) cap.style.transition = '';
+      }, Math.round(parseFloat(snapDuration) * 1000) + 40);
+
+      if (!moved) {
+        toggleDockMenu();
+        return;
+      }
+      if (curX < -68 && !anchor.classList.contains('expanded')) {
+        toggleDockMenu(true);
+      }
+      curX = 0;
+      curY = 0;
+      maxPullDist = 0;
     };
 
     trig.addEventListener('pointerup', releaseOrb);
@@ -2275,7 +2456,9 @@
       startX = e.clientX;
       startPillX = getPillX();
       pill.classList.add('scrubbing');
-      if (pill.setPointerCapture) { try { pill.setPointerCapture(e.pointerId); } catch (err) {} }
+      if (pill.setPointerCapture) {
+        try { pill.setPointerCapture(e.pointerId); } catch (err) {}
+      }
       triggerHaptic('light');
     });
 
@@ -2288,13 +2471,18 @@
       var closestBtn = null, bestDist = Infinity;
       row.querySelectorAll('.ios-dock-item').forEach(function(btn) {
         var d = Math.abs(centerX - (btn.offsetLeft + btn.offsetWidth / 2));
-        if (d < bestDist) { bestDist = d; closestBtn = btn; }
+        if (d < bestDist) {
+          bestDist = d;
+          closestBtn = btn;
+        }
       });
       if (closestBtn) {
         var tId = closestBtn.getAttribute('data-tab');
         if (tId && tId !== lastHoveredTab) {
           lastHoveredTab = tId;
-          row.querySelectorAll('.ios-dock-item').forEach(function(b) { b.classList.toggle('active', b === closestBtn); });
+          row.querySelectorAll('.ios-dock-item').forEach(function(b) {
+            b.classList.toggle('active', b === closestBtn);
+          });
           playUiSound('slider');
           triggerHaptic('light');
         }
@@ -2305,7 +2493,9 @@
       if (!scrubbing) return;
       scrubbing = false;
       pill.classList.remove('scrubbing');
-      if (pill.releasePointerCapture && e && typeof e.pointerId === 'number') { try { pill.releasePointerCapture(e.pointerId); } catch (err) {} }
+      if (pill.releasePointerCapture && e && typeof e.pointerId === 'number') {
+        try { pill.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
       if (lastHoveredTab && lastHoveredTab !== currentTab) switchTab(lastHoveredTab);
       else updateDockGlassPillPosition();
       lastHoveredTab = null;
@@ -2323,10 +2513,15 @@
   }
 
   function switchTab(tabName, fromHistory, slideDir) {
-    if (!tabName || currentTab === tabName) { updateDockGlassPillPosition(); return; }
+    if (!tabName || currentTab === tabName) {
+      updateDockGlassPillPosition();
+      return;
+    }
     var prevIdx = PRIMARY_TABS.indexOf(currentTab);
     var nextIdx = PRIMARY_TABS.indexOf(tabName);
-    if (!slideDir && prevIdx !== -1 && nextIdx !== -1 && prevIdx !== nextIdx) slideDir = nextIdx > prevIdx ? 'left' : 'right';
+    if (!slideDir && prevIdx !== -1 && nextIdx !== -1 && prevIdx !== nextIdx) {
+      slideDir = nextIdx > prevIdx ? 'left' : 'right';
+    }
 
     currentTab = tabName;
     if (!fromHistory) {
@@ -2336,7 +2531,9 @@
     }
     playUiSound('tab');
     triggerHaptic('light');
-    document.querySelectorAll('.tab-view').forEach(function(v) { v.classList.remove('active', 'fullscreen-sheet', 'slide-left', 'slide-right'); });
+    document.querySelectorAll('.tab-view').forEach(function(v) {
+      v.classList.remove('active', 'fullscreen-sheet', 'slide-left', 'slide-right');
+    });
     var targetView = document.getElementById('tab-' + tabName);
     if (targetView) {
       targetView.classList.add('active');
@@ -2345,31 +2542,60 @@
       else if (slideDir === 'right') targetView.classList.add('slide-right');
     }
     document.getElementById('appScrollContainer').scrollTop = 0;
-    document.querySelectorAll('.ios-dock-item').forEach(function(btn) { btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName); });
+    document.querySelectorAll('.ios-dock-item').forEach(function(btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+    });
     requestAnimationFrame(updateDockGlassPillPosition);
 
-    if (tabName === 'home') updateStepsUi();
-    else if (tabName === 'kbju_diary') { renderMacroWeekStrip(); renderMealSlots(); recalcMacros(); }
-    else if (tabName === 'kbju_plate') { renderLunchboxBuilder(); renderSugarAndDietAcc(); }
-    else if (tabName === 'kbju_body') { recalcMacros(); renderNutritionKnowledge(); }
-    else if (tabName === 'water') { enableTiltSensorAuto(); startStomachWaveLoop(); updateWaterUiLabels(); renderWaterBarsChart(); }
-    else if (tabName === 'ai') updateAiAccessState();
-    else if (tabName === 'sleep') renderSleepFlowView();
-    else if (tabName === 'beforeafter') renderBeforeAfterCalendar();
-    else if (tabName === 'bookmarks') renderBookmarksPage();
-    else if (tabName === 'profile') renderProfileStatsPage();
-    else if (tabName === 'settings') renderRadialThemeWheel();
+    if (tabName === 'home') {
+      updateStepsUi();
+      updateHomeAlarmWidget();
+    } else if (tabName === 'kbju_diary') {
+      renderMacroWeekStrip();
+      renderMealSlots();
+      recalcMacros();
+    } else if (tabName === 'kbju_plate') {
+      renderLunchboxBuilder();
+      renderSugarAndDietAcc();
+    } else if (tabName === 'kbju_body') {
+      recalcMacros();
+      renderNutritionKnowledge();
+    } else if (tabName === 'water') {
+      enableTiltSensorAuto();
+      startStomachWaveLoop();
+      updateWaterUiLabels();
+      renderWaterBarsChart();
+    } else if (tabName === 'ai') {
+      updateAiAccessState();
+    } else if (tabName === 'sleep') {
+      renderSleepFlowView();
+    } else if (tabName === 'beforeafter') {
+      renderBeforeAfterCalendar();
+    } else if (tabName === 'bookmarks') {
+      renderBookmarksPage();
+    } else if (tabName === 'profile') {
+      renderProfileStatsPage();
+    } else if (tabName === 'settings') {
+      renderRadialThemeWheel();
+    }
   }
 
   function handleSystemBackGesture() {
     var drawer = document.getElementById('sideDrawerPanel');
-    if (drawer && drawer.classList.contains('open')) { toggleSideDrawer(false); return; }
+    if (drawer && drawer.classList.contains('open')) {
+      toggleSideDrawer(false);
+      return;
+    }
     if (tabHistory.length > 1) {
       tabHistory.pop();
       switchTab(tabHistory[tabHistory.length - 1] || 'home', true, 'right');
       return;
     }
-    if (currentTab !== 'home') { tabHistory = ['home']; switchTab('home', true, 'right'); return; }
+    if (currentTab !== 'home') {
+      tabHistory = ['home'];
+      switchTab('home', true, 'right');
+      return;
+    }
     var now = Date.now();
     if (now - lastBackPressTime < 1800) {
       if (window.Telegram && window.Telegram.WebApp) window.Telegram.WebApp.close();
@@ -2383,8 +2609,8 @@
   function toggleSoundSetting(val) { appPrefs.sound = val; savePrefs(); if (val) playUiSound('switch'); }
   function toggleVibroSetting(val) { appPrefs.vibro = val; savePrefs(); if (val) triggerHaptic('medium'); }
 
-  /* PROFILE STORAGE & EDITOR */
-  function getUserStorageNamespace() { return 'ck_persistent_user_v30'; }
+  /* PROFILE STORAGE & EDITOR (16 MEASUREMENTS) */
+  function getUserStorageNamespace() { return 'ck_persistent_user_v300'; }
   var userProfile = { nickname: 'Пользователь', avatar: '', createdAt: '', locked: false, weight: null, height: null, age: null, savedScans: [] };
   try {
     var savedProf = JSON.parse(localStorage.getItem(getUserStorageNamespace() + '_profile') || 'null');
@@ -2403,11 +2629,13 @@
     var latest = userProfile.savedScans.length ? userProfile.savedScans[userProfile.savedScans.length - 1] : null;
     var tierText = latest ? ((isEn ? 'Tier ' : 'Тир ') + latest.tier + ' • ' + Number(latest.score).toFixed(1) + ' / 10') : (isEn ? 'Tier not calculated' : 'Тир не определён');
     var dName = document.getElementById('drawerAccountNickname'), dTier = document.getElementById('drawerAccountTier'), dImg = document.getElementById('drawerAvatarImg'), dSvg = document.getElementById('drawerAvatarFallback');
-    if (dName) dName.textContent = displayName; if (dTier) dTier.textContent = tierText;
+    if (dName) dName.textContent = displayName;
+    if (dTier) dTier.textContent = tierText;
     var hasAv = Boolean(userProfile.avatar);
     if (dImg && dSvg) { dImg.style.display = hasAv ? 'block' : 'none'; dSvg.style.display = hasAv ? 'none' : 'block'; if (hasAv) dImg.src = userProfile.avatar; }
     var pName = document.getElementById('profilePageNameDisplay'), pSub = document.getElementById('profilePageSubDisplay'), pImg = document.getElementById('profilePageAvatarImg'), pSvg = document.getElementById('profilePageAvatarSvg');
-    if (pName) pName.textContent = displayName; if (pSub) pSub.textContent = tierText;
+    if (pName) pName.textContent = displayName;
+    if (pSub) pSub.textContent = tierText;
     if (pImg && pSvg) { pImg.style.display = hasAv ? 'block' : 'none'; pSvg.style.display = hasAv ? 'none' : 'block'; if (hasAv) pImg.src = userProfile.avatar; }
     var eImg = document.getElementById('tgEditAvatarImg'), eSvg = document.getElementById('tgEditAvatarSvg');
     var draftHasAv = Boolean(profileEditState.draftAvatar);
@@ -2461,24 +2689,49 @@
     updateOfflineProfileUi();
     var listEl = document.getElementById('profileStatsGroupList'), scansEl = document.getElementById('profileScansHistoryList'), isEn = lang === 'en';
     var latest = userProfile.savedScans.length ? userProfile.savedScans[userProfile.savedScans.length - 1] : null;
+    var bmiStr = '—';
+    if (userProfile.weight && userProfile.height) {
+      bmiStr = (userProfile.weight / Math.pow(userProfile.height / 100, 2)).toFixed(1);
+    }
     if (listEl) {
       var rows = [
         [isEn ? 'Age' : 'Возраст', userProfile.age ? (userProfile.age + (isEn ? ' yrs' : ' лет')) : '—'],
         [isEn ? 'Height' : 'Рост', userProfile.height ? (userProfile.height + (isEn ? ' cm' : ' см')) : '—'],
         [isEn ? 'Weight' : 'Вес', userProfile.weight ? (userProfile.weight + (isEn ? ' kg' : ' кг')) : '—'],
+        [isEn ? 'BMI' : 'Индекс массы тела (ИМТ)', bmiStr],
+        [isEn ? 'Harmony Score' : 'Общий рейтинг гармонии', latest && latest.score ? (Number(latest.score).toFixed(1) + ' / 10') : '—'],
+        [isEn ? 'Potential Ceiling' : 'Потенциал при проработке', latest && latest.potential ? (Number(latest.potential).toFixed(1) + ' / 10') : '—'],
         ['PSL (0–8)', latest && latest.pslStr ? latest.pslStr : '—'],
-        ['Appeal (1–10)', latest && latest.appealStr ? latest.appealStr : '—']
+        ['Appeal (1–10)', latest && latest.appealStr ? latest.appealStr : '—'],
+        [isEn ? 'Dimorphism' : 'Диморфизм черт', latest && latest.dimorphismStr ? latest.dimorphismStr : '—'],
+        [isEn ? 'Angularity' : 'Угловатость костной базы', latest && latest.angularityStr ? latest.angularityStr : '—'],
+        [isEn ? 'Canthal Tilt (CT)' : 'Наклон кантуса (CT)', latest && latest.tiltStr ? latest.tiltStr : '—'],
+        [isEn ? 'Gonial Angle (90°)' : 'Гониальный угол (90°)', latest && latest.jawStr ? latest.jawStr : '—'],
+        ['fWHR', latest && latest.fwhrStr ? latest.fwhrStr : '—'],
+        [isEn ? 'Jaw-to-Cheekbone' : 'Ширина челюсти к скулам', latest && latest.jawRatioStr ? latest.jawRatioStr : '—'],
+        [isEn ? 'Facial Thirds' : 'Баланс третей лица', latest && latest.thirdsStr ? latest.thirdsStr : '—'],
+        [isEn ? 'Bilateral Symmetry' : 'Симметрия осей лица', latest && latest.symStr ? latest.symStr : '—']
       ];
-      listEl.innerHTML = rows.map(function(r) { return '<div class="apple-group-row"><span style="color:var(--text-secondary);">' + r[0] + '</span><span>' + r[1] + '</span></div>'; }).join('');
+      listEl.innerHTML = rows.map(function(r) {
+        return '<div class="apple-group-row"><span style="color:var(--text-secondary);">' + r[0] + '</span><span>' + r[1] + '</span></div>';
+      }).join('');
     }
     if (scansEl) {
       scansEl.innerHTML = userProfile.savedScans.length
-        ? userProfile.savedScans.slice().reverse().map(function(sc) { return '<div class="acc-card open" style="padding:12px 14px;"><div style="display:flex;justify-content:space-between;"><span>' + sc.tier + ' • ' + Number(sc.score).toFixed(1) + '/10</span><span class="status-chip">' + sc.date + '</span></div></div>'; }).join('')
+        ? userProfile.savedScans.slice().reverse().map(function(sc) {
+            var metaLine = [
+              sc.pslStr ? ('PSL ' + sc.pslStr) : '',
+              sc.tiltStr ? ('CT ' + sc.tiltStr) : '',
+              sc.jawStr ? ('Gonial ' + sc.jawStr) : '',
+              sc.fwhrStr ? ('fWHR ' + sc.fwhrStr) : ''
+            ].filter(Boolean).join(' • ');
+            return '<div class="acc-card open" style="padding:13px 15px;"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13.5px;color:var(--text);">' + sc.tier + ' • ' + Number(sc.score).toFixed(1) + ' / 10</span><span class="status-chip">' + sc.date + '</span></div>' + (metaLine ? '<div style="font-size:11px;color:var(--text-secondary);margin-top:5px;">' + metaLine + '</div>' : '') + '</div>';
+          }).join('')
         : '<div style="font-size:12px; color:var(--text-secondary);">' + (isEn ? 'No saved scans yet.' : 'Сохранённых сканов пока нет.') + '</div>';
     }
   }
 
-  /* BEFORE / AFTER CALENDAR */
+  /* BEFORE / AFTER CALENDAR & FAVORITES & PEDOMETER */
   var baState = { viewYear: getZonedNow().getFullYear(), viewMonth: getZonedNow().getMonth(), entries: [], selectedIndices: [] };
   function recordScanToBeforeAfter(thumb) {
     if (!lastAnalysisData) return;
@@ -2517,7 +2770,6 @@
     }
   }
 
-  /* FAVORITES & PEDOMETER */
   var bookmarksState = { activeGuideFolderId: null, activeQuoteFolderId: null, guideFolders: [], quoteFolders: [] };
   function updateBookmarksBadge() { var el = document.getElementById('drawerBookmarksCount'); if (el) el.textContent = String(bookmarksState.guideFolders.length + bookmarksState.quoteFolders.length); }
   function createGuideFolderInline() { var inp = document.getElementById('newGuideFolderInput'); if (!inp || !inp.value.trim()) return; var id = 'gf_' + Date.now(); bookmarksState.guideFolders.push({ id: id, name: inp.value.trim(), guideIds: [] }); bookmarksState.activeGuideFolderId = id; inp.value = ''; renderBookmarksPage(); }
@@ -2545,28 +2797,24 @@
     setT('stepsKmVal', (stepState.steps * 0.00073).toFixed(2) + (isEn ? ' km' : ' км'));
     setT('stepsKcalVal', Math.round(stepState.steps * 0.042) + (isEn ? ' kcal' : ' ккал'));
     setT('stepsMinVal', Math.round(stepState.steps / 100) + (isEn ? ' min' : ' мин'));
-    var ring = document.getElementById('homePedometerRing'); if (ring) ring.style.strokeDashoffset = String(414.69 - (414.69 * pct) / 100);
-    var fill = document.getElementById('stepsProgressFill'); if (fill) fill.style.width = pct + '%';
+    var ring = document.getElementById('homePedometerRing');
+    if (ring) ring.style.strokeDashoffset = String(414.69 - (414.69 * pct) / 100);
+    var fill = document.getElementById('stepsProgressFill');
+    if (fill) fill.style.width = pct + '%';
   }
   function togglePedometerSensor() { stepState.active = !stepState.active; playUiSound('switch'); document.getElementById('homePedometerOrb').classList.toggle('active-sensor', stepState.active); }
   function addManualSteps(n) { stepState.steps += n; playUiSound('action'); updateStepsUi(); }
   function resetDailySteps() { stepState.steps = 0; playUiSound('undo'); updateStepsUi(); }
-  /* SLEEP 3-STEP PERSONAL AI FLOW */
+  /* SLEEP 3-STEP PERSONAL AI FLOW + LOCKED ALARM + CYCLE RING + HOME WIDGET */
   var sleepState = {
     surveyCompleted: false,
+    alarmLocked: false,
     step: 'survey',
     survey: { goal: 'restore', weekdayHours: '6.5', targetWake: '07:00' },
-    aiPlan: {
-      recHoursText: '7 ч 45 мин',
-      recCycles: 5,
-      presets: [
-        { bed: '23:00', wake: '06:45', labelRu: '23:00 → 06:45 (5 циклов)', labelEn: '23:00 → 06:45 (5 cycles)' },
-        { bed: '23:15', wake: '07:00', labelRu: '23:15 → 07:00 (5 циклов)', labelEn: '23:15 → 07:00 (5 cycles)' }
-      ]
-    },
+    aiPlan: { recHoursText: '7 ч 30 мин', recCycles: 5, presets: [] },
     bedTime: '23:15',
     wakeTime: '07:00',
-    alarmEnabled: false,
+    alarmEnabled: true,
     alarmRinging: false,
     logs: []
   };
@@ -2588,6 +2836,7 @@
   }
 
   function openSleepSurveyStep() {
+    sleepState.alarmLocked = false;
     sleepState.step = 'survey';
     playUiSound('switch');
     renderSleepFlowView();
@@ -2614,30 +2863,46 @@
     playUiSound('action');
     var isEn = lang === 'en';
     var sv = sleepState.survey;
-    var needCycles = (sv.weekdayHours === '5.5' || sv.goal === 'restore') ? 6 : 5;
     var wakeMins = parseTimeToMins(sv.targetWake || '07:00');
-    var b1 = minsToTimeStr(wakeMins - (needCycles * 90 + 15));
-    var w1 = minsToTimeStr(wakeMins);
-    var b2 = minsToTimeStr(wakeMins - 465);
-    var w2 = minsToTimeStr(wakeMins);
-    var p1 = { bed: b1, wake: w1, labelRu: b1 + ' → ' + w1 + ' (' + needCycles + ' циклов)', labelEn: b1 + ' → ' + w1 + ' (' + needCycles + ' cycles)' };
-    var p2 = { bed: b2, wake: w2, labelRu: b2 + ' → ' + w2 + ' (5 циклов)', labelEn: b2 + ' → ' + w2 + ' (5 cycles)' };
+    var wStr = minsToTimeStr(wakeMins);
 
+    var cycleOptions = [
+      { c: 6, mins: 540, tagRu: '6 циклов • 9 ч (Максимум)', tagEn: '6 cycles • 9 h (Peak)' },
+      { c: 5.5, mins: 495, tagRu: '5.5 циклов • 8 ч 15 м', tagEn: '5.5 cycles • 8 h 15 m' },
+      { c: 5, mins: 450, tagRu: '5 циклов • 7 ч 30 м (Оптимум)', tagEn: '5 cycles • 7 h 30 m (Optimal)' },
+      { c: 4.5, mins: 405, tagRu: '4.5 цикла • 6 ч 45 м', tagEn: '4.5 cycles • 6 h 45 m' },
+      { c: 4, mins: 360, tagRu: '4 цикла • 6 ч (Минимум)', tagEn: '4 cycles • 6 h (Minimum)' }
+    ];
+
+    var presets = cycleOptions.map(function(opt) {
+      var bStr = minsToTimeStr(wakeMins - (opt.mins + 15));
+      return {
+        bed: bStr,
+        wake: wStr,
+        cycles: opt.c,
+        labelRu: bStr + ' → ' + wStr + ' (' + opt.tagRu + ')',
+        labelEn: bStr + ' → ' + wStr + ' (' + opt.tagEn + ')'
+      };
+    });
+
+    var defaultIdx = (sv.weekdayHours === '5.5' || sv.goal === 'restore') ? 0 : 2;
     sleepState.aiPlan = {
-      recHoursText: Math.floor((needCycles * 90) / 60) + (isEn ? ' h ' : ' ч ') + ((needCycles * 90) % 60) + (isEn ? ' min' : ' мин'),
-      recCycles: needCycles,
-      presets: [p1, p2]
+      recHoursText: defaultIdx === 0 ? (isEn ? '9 h 00 min' : '9 ч 00 мин') : (isEn ? '7 h 30 min' : '7 ч 30 мин'),
+      recCycles: presets[defaultIdx].cycles,
+      presets: presets
     };
-    sleepState.bedTime = p1.bed;
-    sleepState.wakeTime = p1.wake;
+    sleepState.bedTime = presets[defaultIdx].bed;
+    sleepState.wakeTime = presets[defaultIdx].wake;
     sleepState.step = 'aiplan';
 
     var headEl = document.getElementById('aiSleepPlanHeadline');
     var optsEl = document.getElementById('aiSleepRecommendedOptions');
-    if (headEl) headEl.textContent = (isEn ? 'AI Target: ' : 'Норма от ИИ: ') + sleepState.aiPlan.recHoursText + ' (' + needCycles + (isEn ? ' cycles)' : ' циклов)');
+    if (headEl) headEl.textContent = (isEn ? 'AI Target: ' : 'Рекомендация ИИ: ') + sleepState.aiPlan.recHoursText;
     if (optsEl) {
-      optsEl.innerHTML = sleepState.aiPlan.presets.map(function(pr, idx) {
-        return '<button type="button" class="sleep-suggest-chip' + (idx === 0 ? ' selected' : '') + '" onclick="selectAiSleepOption(this, \'' + pr.bed + '\', \'' + pr.wake + '\')">' + (isEn ? pr.labelEn : pr.labelRu) + '</button>';
+      optsEl.innerHTML = presets.map(function(pr, idx) {
+        return '<button type="button" class="sleep-suggest-chip' + (idx === defaultIdx ? ' selected' : '') +
+          '" onclick="selectAiSleepOption(this, \'' + pr.bed + '\', \'' + pr.wake + '\')">' +
+          (isEn ? pr.labelEn : pr.labelRu) + '</button>';
       }).join('');
     }
     renderSleepFlowView();
@@ -2653,9 +2918,15 @@
 
   function confirmAiSleepPlanToMain() {
     sleepState.surveyCompleted = true;
+    sleepState.alarmLocked = true;
+    sleepState.alarmEnabled = true;
+    var chk = document.getElementById('realAlarmToggle');
+    if (chk) chk.checked = true;
     sleepState.step = 'main';
     playUiSound('action');
+    showGestureToast(lang === 'en' ? 'Alarm locked to ' + sleepState.wakeTime + ' 🔒' : 'Будильник закреплён на ' + sleepState.wakeTime + ' 🔒');
     renderSleepFlowView();
+    updateHomeAlarmWidget();
   }
 
   var sleepWheelsBuilt = false;
@@ -2669,6 +2940,10 @@
         for (var v = 0; v < max; v += step) html += '<div class="ios-wheel-item" data-val="' + v + '">' + pad2(v) + '</div>';
         col.innerHTML = html;
         col.addEventListener('scroll', function() {
+          if (!isBed && sleepState.alarmLocked) {
+            syncSleepWheelsToState();
+            return;
+          }
           var idx = Math.round(col.scrollTop / 36);
           var items = col.querySelectorAll('.ios-wheel-item');
           items.forEach(function(it, i) { it.classList.toggle('active', i === idx); });
@@ -2696,25 +2971,39 @@
     setPos('bedMinWheel', parseInt(b[1], 10) || 0, 5);
     setPos('wakeHourWheel', parseInt(w[0], 10) || 7, 1);
     setPos('wakeMinWheel', parseInt(w[1], 10) || 0, 5);
+
+    var wakeCard = document.getElementById('wakeWheelCard');
+    var wakeLbl = document.getElementById('wakeWheelTitleLbl');
+    if (wakeCard) wakeCard.classList.toggle('locked-alarm', sleepState.alarmLocked);
+    if (wakeLbl) {
+      wakeLbl.textContent = sleepState.alarmLocked
+        ? (lang === 'en' ? 'Alarm Locked 🔒' : 'Будильник 🔒')
+        : (lang === 'en' ? 'Wake / Alarm' : 'Подъём / Будильник');
+    }
   }
 
   function applySleepPreset(b, w) {
     sleepState.bedTime = b;
-    sleepState.wakeTime = w;
+    if (!sleepState.alarmLocked) sleepState.wakeTime = w;
     syncSleepWheelsToState();
     recalcSleepEngine();
   }
 
   function toggleRealAppAlarm(enabled) {
     sleepState.alarmEnabled = enabled;
-    showGestureToast(lang === 'en' ? (enabled ? 'Alarm set for ' + sleepState.wakeTime : 'Alarm off') : (enabled ? 'Будильник включён на ' + sleepState.wakeTime : 'Будильник выключен'));
+    showGestureToast(lang === 'en'
+      ? (enabled ? 'Alarm active for ' + sleepState.wakeTime : 'Alarm muted')
+      : (enabled ? 'Будильник активен на ' + sleepState.wakeTime : 'Звук будильника выключен'));
     recalcSleepEngine();
+    updateHomeAlarmWidget();
   }
 
   function activateImmediateRealAlarm() {
+    sleepState.alarmLocked = true;
     var chk = document.getElementById('realAlarmToggle');
     if (chk) chk.checked = true;
     toggleRealAppAlarm(true);
+    syncSleepWheelsToState();
   }
 
   function stopRingingAlarm() {
@@ -2729,6 +3018,8 @@
     var curStr = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
     if (curStr === sleepState.wakeTime && !sleepState.alarmRinging) {
       sleepState.alarmRinging = true;
+      var bigTime = document.getElementById('alarmRingTimeBig');
+      if (bigTime) bigTime.textContent = formatClockString(now.getHours(), now.getMinutes());
       var modal = document.getElementById('alarmRingModal');
       if (modal) modal.style.display = 'flex';
     }
@@ -2736,7 +3027,9 @@
 
   function logTodaySleepSession() {
     var d = getZonedNow();
-    sleepState.logs.push({ date: pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1), hours: 8.0 });
+    var durMins = (parseTimeToMins(sleepState.wakeTime) - parseTimeToMins(sleepState.bedTime) + 1440) % 1440;
+    var hrs = Math.round((Math.max(60, durMins - 15) / 60) * 10) / 10;
+    sleepState.logs.push({ date: pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1), hours: hrs });
     renderSleepProgressChart();
     showGestureToast(lang === 'en' ? 'Sleep logged' : 'Сон записан в диаграмму');
   }
@@ -2747,11 +3040,14 @@
     var isEn = lang === 'en';
     var data = sleepState.logs.length ? sleepState.logs : [
       { date: isEn ? 'Mon' : 'Пн', hours: 6.5 },
-      { date: isEn ? 'Tue' : 'Вт', hours: 7.4 },
-      { date: isEn ? 'Wed' : 'Ср', hours: 8.0 }
+      { date: isEn ? 'Tue' : 'Вт', hours: 7.5 },
+      { date: isEn ? 'Wed' : 'Ср', hours: 8.2 }
     ];
     wrap.innerHTML = data.map(function(it) {
-      return '<div class="sleep-bar-col"><div class="sleep-bar-hrs">' + it.hours + (isEn ? 'h' : 'ч') + '</div><div class="sleep-bar-track"><div class="sleep-bar-fill" style="height:82%;"></div></div><div class="sleep-bar-date">' + it.date + '</div></div>';
+      var hPct = Math.min(100, Math.round((it.hours / 9) * 100));
+      return '<div class="sleep-bar-col"><div class="sleep-bar-hrs">' + it.hours + (isEn ? 'h' : 'ч') +
+        '</div><div class="sleep-bar-track"><div class="sleep-bar-fill" style="height:' + hPct + '%;"></div></div>' +
+        '<div class="sleep-bar-date">' + it.date + '</div></div>';
     }).join('');
   }
 
@@ -2760,18 +3056,117 @@
     var now = getZonedNow();
     var clk = document.getElementById('sleepLiveClockVal');
     if (clk) clk.textContent = formatClockString(now.getHours(), now.getMinutes());
+
+    var bedM = parseTimeToMins(sleepState.bedTime);
+    var wakeM = parseTimeToMins(sleepState.wakeTime);
+    var totalInBed = (wakeM - bedM + 1440) % 1440;
+    var actualSleepMins = Math.max(0, totalInBed - 15);
+    var cycles = Math.round((actualSleepMins / 90) * 10) / 10;
+    var hPart = Math.floor(actualSleepMins / 60);
+    var mPart = actualSleepMins % 60;
+
+    var durEl = document.getElementById('sleepRingDurVal');
+    var cycEl = document.getElementById('sleepRingCyclesVal');
+    var ringEl = document.getElementById('sleepCycleRing');
+    var headEl = document.getElementById('sleepStatusHeadline');
+    var hintEl = document.getElementById('sleepDeficitHint');
+    var badgesEl = document.getElementById('sleepCycleBadgesRow');
+
+    if (durEl) durEl.textContent = hPart + (isEn ? 'h ' : 'ч ') + mPart + (isEn ? 'm' : 'м');
+    if (cycEl) cycEl.textContent = cycles + (isEn ? ' cycles' : ' циклов');
+
+    var targetMins = 480;
+    var deficitRatio = actualSleepMins < targetMins
+      ? Math.min(1, Math.max(0.18, (targetMins - actualSleepMins) / 240))
+      : Math.min(1, actualSleepMins / 540);
+    if (ringEl) {
+      var dashOffset = 276.46 * (1 - deficitRatio);
+      ringEl.style.strokeDashoffset = dashOffset.toFixed(2);
+    }
+
+    if (headEl && hintEl) {
+      if (actualSleepMins < 390) {
+        headEl.textContent = isEn ? 'Critical sleep deficit' : 'Недостаточно сна для организма';
+        hintEl.textContent = isEn
+          ? 'Under 6.5 h increases cortisol and facial puffiness. Go to bed earlier.'
+          : 'Меньше 6.5 ч — растёт кортизол и утренняя отёчность лица. Ляг пораньше.';
+      } else if (actualSleepMins < 450) {
+        headEl.textContent = isEn ? 'Light sleep debt' : 'Лёгкий недосып (менее 5 циклов)';
+        hintEl.textContent = isEn
+          ? 'Add 30–45 min before your locked alarm for full REM recovery.'
+          : 'Добавь 30–45 мин до закреплённого будильника для полного цикла.';
+      } else {
+        headEl.textContent = isEn ? 'Full cycle recovery' : 'Полноценное восстановление';
+        hintEl.textContent = isEn
+          ? 'Alarm is locked to your optimal circadian wake window.'
+          : 'Будильник закреплён на оптимальном окне пробуждения.';
+      }
+    }
+
+    if (badgesEl) {
+      var fullC = Math.min(6, Math.max(1, Math.round(cycles)));
+      var chips = '';
+      for (var i = 1; i <= 6; i++) {
+        chips += '<span class="status-chip' + (i <= fullC ? ' high' : '') + '">' + i + 'ц</span>';
+      }
+      badgesEl.innerHTML = chips;
+    }
+
     var btnEl = document.getElementById('syncPhoneAlarmBtnText');
     var alTitle = document.getElementById('realAlarmTitleLbl');
     var prEl = document.getElementById('sleepSmartPresetsRow');
-    if (btnEl) btnEl.textContent = (isEn ? 'Enable alarm for ' : 'Включить будильник на ') + sleepState.wakeTime;
+    if (btnEl) btnEl.textContent = (isEn ? 'Alarm locked at ' : 'Будильник закреплён на ') + sleepState.wakeTime + ' 🔒';
     if (alTitle) alTitle.textContent = (isEn ? 'App alarm (' : 'Будильник приложения (') + sleepState.wakeTime + ')';
-    if (prEl && sleepState.aiPlan) {
+    if (prEl && sleepState.aiPlan && sleepState.aiPlan.presets) {
       prEl.innerHTML = sleepState.aiPlan.presets.map(function(pr) {
-        return '<button type="button" class="sleep-suggest-chip" onclick="applySleepPreset(\'' + pr.bed + '\',\'' + pr.wake + '\')">' + (isEn ? pr.labelEn : pr.labelRu) + '</button>';
+        return '<button type="button" class="sleep-suggest-chip" onclick="applySleepPreset(\'' + pr.bed + '\',\'' + pr.wake + '\')">' +
+          (isEn ? pr.labelEn : pr.labelRu) + '</button>';
       }).join('');
     }
+    updateHomeAlarmWidget();
   }
-  function checkSleepReminderTick() {}
+
+  function updateHomeAlarmWidget() {
+    var isEn = lang === 'en';
+    var timeEl = document.getElementById('homeAlarmTimeVal');
+    var cycEl = document.getElementById('homeAlarmCyclesBadge');
+    var subEl = document.getElementById('homeAlarmMetaSub');
+    var togEl = document.getElementById('homeAlarmQuickToggle');
+    var mainTog = document.getElementById('realAlarmToggle');
+
+    var wakeParts = (sleepState.wakeTime || '07:00').split(':');
+    var bedParts = (sleepState.bedTime || '23:15').split(':');
+    var wakeDisp = formatClockString(parseInt(wakeParts[0], 10) || 7, parseInt(wakeParts[1], 10) || 0);
+    var bedDisp = formatClockString(parseInt(bedParts[0], 10) || 23, parseInt(bedParts[1], 10) || 15);
+
+    var bedM = parseTimeToMins(sleepState.bedTime);
+    var wakeM = parseTimeToMins(sleepState.wakeTime);
+    var actualMins = Math.max(0, ((wakeM - bedM + 1440) % 1440) - 15);
+    var cycles = Math.round((actualMins / 90) * 10) / 10;
+
+    var now = getZonedNow();
+    var nowM = now.getHours() * 60 + now.getMinutes();
+    var minsUntilWake = (wakeM - nowM + 1440) % 1440;
+    var remH = Math.floor(minsUntilWake / 60);
+    var remM = minsUntilWake % 60;
+
+    if (timeEl) timeEl.textContent = wakeDisp;
+    if (cycEl) cycEl.textContent = cycles + (isEn ? 'c' : 'ц');
+    if (togEl) togEl.checked = Boolean(sleepState.alarmEnabled);
+    if (mainTog) mainTog.checked = Boolean(sleepState.alarmEnabled);
+
+    if (subEl) {
+      if (sleepState.alarmEnabled) {
+        subEl.textContent = isEn
+          ? ('Bed ' + bedDisp + ' • In ' + remH + 'h ' + remM + 'm')
+          : ('Отбой ' + bedDisp + ' • Через ' + remH + ' ч ' + remM + ' м');
+      } else {
+        subEl.textContent = isEn
+          ? ('Bed ' + bedDisp + ' • Alarm off')
+          : ('Отбой ' + bedDisp + ' • Будильник выкл');
+      }
+    }
+  }
 
   /* KBJU & PLATE BUILDER */
   var MEAL_TYPES = [
@@ -2888,14 +3283,8 @@
     var unit = lang === 'en' ? ' g' : ' г';
     var vG = Math.round(grams * 0.35), fG = Math.round(grams * 0.15), gG = Math.round(grams * 0.25), pG = Math.round(grams * 0.25);
     var setT = function(id, val) { var el = document.getElementById(id); if (el) el.textContent = val + unit; };
-    setT('plateSvgVegG', vG);
-    setT('plateSvgFruitG', fG);
-    setT('plateSvgGrainG', gG);
-    setT('plateSvgProtG', pG);
-    setT('pzVegG', vG);
-    setT('pzFruitG', fG);
-    setT('pzGrainG', gG);
-    setT('pzProtG', pG);
+    setT('plateSvgVegG', vG); setT('plateSvgFruitG', fG); setT('plateSvgGrainG', gG); setT('plateSvgProtG', pG);
+    setT('pzVegG', vG); setT('pzFruitG', fG); setT('pzGrainG', gG); setT('pzProtG', pG);
   }
 
   var PLATE_CATEGORIES = {
@@ -2973,10 +3362,7 @@
         orbEl.textContent = (lang === 'en' ? opt.nameEn : opt.nameRu).replace(/\s*\([^)]*\)/, '');
         document.body.appendChild(orbEl);
       }
-      if (moved && orbEl) {
-        orbEl.style.left = e.clientX + 'px';
-        orbEl.style.top = e.clientY + 'px';
-      }
+      if (moved && orbEl) { orbEl.style.left = e.clientX + 'px'; orbEl.style.top = e.clientY + 'px'; }
     });
     var endDrag = function(e) {
       if (!dragging) return;
@@ -3059,7 +3445,7 @@
     var isEn = lang === 'en';
     renderAccordions('sugarAndDietRulesAcc', [{
       open: false,
-      icon: ICONS.food,
+      icon: ICONS_RATING.food,
       title: isEn ? 'How to spot hidden sugars' : 'Как распознать скрытый сахар',
       chip: isEn ? 'Tip' : 'Лайфхак',
       chipCls: 'high',
@@ -3078,8 +3464,8 @@
     var w = parseFloat(document.getElementById(source === 'water' ? 'wWeight' : 'mWeight').value);
     var h = parseFloat(document.getElementById(source === 'water' ? 'wHeight' : 'mHeight').value);
     var a = parseInt(document.getElementById(source === 'water' ? 'wAge' : 'mAge').value, 10);
-    if (!w || !h || !a || a < 14) {
-      showGestureToast(isEn ? 'Enter weight, height & age (14+)' : 'Укажи вес, рост и возраст (с 14 лет)');
+    if (!w || !h || !a || a < 18) {
+      showGestureToast(isEn ? 'Enter weight, height & age (18+)' : 'Укажи вес, рост и возраст (18+)');
       return;
     }
     userProfile.weight = w;
@@ -3121,30 +3507,18 @@
     var riskEl = document.getElementById('ageGrowthRiskBox');
     if (riskEl) {
       riskEl.textContent = lang === 'en'
-        ? 'Balanced approach (14+): prioritize regular meals, hydration and sleep.'
-        : 'Сбалансированный подход (с 14 лет): делай ставку на регулярное питание, воду и сон.';
+        ? 'Balanced adult approach (18+): prioritize regular meals, hydration and sleep.'
+        : 'Сбалансированный подход (18+): делай ставку на регулярное питание, воду и сон.';
     }
   }
   /* WATER LIQUID VESSEL WITH TILT SLOSHING PHYSICS & DUAL ACCENT GRADIENT */
   var waterState = {
-    weight: 70,
-    height: 175,
-    age: 18,
-    bloat: 'mid',
-    dailyTarget: 2450,
-    dailyConsumed: 0,
-    historyLog: [],
+    weight: 70, height: 175, age: 20, bloat: 'mid',
+    dailyTarget: 2450, dailyConsumed: 0, historyLog: [],
     hourlyBuckets: [0, 0, 0, 0, 0, 0, 0],
-    stomachVolume: 0,
-    visualVolume: 0,
-    stomachCapacity: 1000,
-    absorbRatePerHour: 620,
-    wavePhase: 0,
-    tiltX: 0,
-    targetTiltX: 0,
-    sloshVel: 0,
-    sensorAttached: false,
-    waveLoopId: null
+    stomachVolume: 0, visualVolume: 0, stomachCapacity: 1000,
+    absorbRatePerHour: 620, wavePhase: 0, tiltX: 0, targetTiltX: 0,
+    sloshVel: 0, sensorAttached: false, waveLoopId: null
   };
 
   function renderWaterBarsChart() {
@@ -3155,16 +3529,13 @@
       var pct = Math.min(100, Math.round((val / 500) * 100));
       return '<div class="w-bar-col">' +
         '<div class="w-bar-track"><div class="w-bar-fill" style="height:' + pct + '%;"></div></div>' +
-        '<div class="w-bar-lbl">' + labels[idx] + '</div>' +
-      '</div>';
+        '<div class="w-bar-lbl">' + labels[idx] + '</div></div>';
     }).join('');
   }
 
   function setBloatMode(btn, mode) {
     waterState.bloat = mode;
-    btn.parentElement.querySelectorAll('.seg-btn').forEach(function(b) {
-      b.classList.remove('active');
-    });
+    btn.parentElement.querySelectorAll('.seg-btn').forEach(function(b) { b.classList.remove('active'); });
     btn.classList.add('active');
     recalcWaterTarget();
   }
@@ -3180,16 +3551,12 @@
 
   function updateWaterUiLabels() {
     var isEn = lang === 'en';
-    var unit = isEn ? ' ml' : ' мл';
-    var rateUnit = isEn ? ' ml/h' : ' мл/ч';
+    var unit = isEn ? ' ml' : ' мл', rateUnit = isEn ? ' ml/h' : ' мл/ч';
     var foodW = Math.round(getDailyNutritionTotals().water || 0);
     var done = Math.round(waterState.dailyConsumed + foodW);
     var rem = Math.max(0, waterState.dailyTarget - done);
     var pct = Math.min(100, Math.round((done / Math.max(1, waterState.dailyTarget)) * 100));
-    var setT = function(id, v) {
-      var e = document.getElementById(id);
-      if (e) e.textContent = v;
-    };
+    var setT = function(id, v) { var e = document.getElementById(id); if (e) e.textContent = v; };
     setT('stomachCurrentMl', Math.round(waterState.stomachVolume) + unit);
     setT('stomachAbsorbRate', '~' + waterState.absorbRatePerHour + rateUnit);
     setT('waterTargetOnlyVal', waterState.dailyTarget + unit);
@@ -3231,34 +3598,22 @@
         }
       }, true);
     };
-    if (typeof DeviceOrientationEvent !== 'undefined' &&
-        typeof DeviceOrientationEvent.requestPermission === 'function') {
-      DeviceOrientationEvent.requestPermission()
-        .then(function(st) { if (st === 'granted') attach(); })
-        .catch(function() { attach(); });
-    } else {
-      attach();
-    }
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      DeviceOrientationEvent.requestPermission().then(function(st) { if (st === 'granted') attach(); }).catch(function() { attach(); });
+    } else attach();
   }
 
   function startStomachWaveLoop() {
     if (waterState.waveLoopId) return;
     var lastFrame = performance.now();
     function drawFrame(now) {
-      if (currentTab !== 'water') {
-        waterState.waveLoopId = null;
-        return;
-      }
+      if (currentTab !== 'water') { waterState.waveLoopId = null; return; }
       var dt = Math.min(0.08, (now - lastFrame) / 1000);
       lastFrame = now;
-
       if (waterState.stomachVolume > 0) {
-        var absorbed = (waterState.absorbRatePerHour / 3600) * dt;
-        waterState.stomachVolume = Math.max(0, waterState.stomachVolume - absorbed);
+        waterState.stomachVolume = Math.max(0, waterState.stomachVolume - (waterState.absorbRatePerHour / 3600) * dt);
         var mlEl = document.getElementById('stomachCurrentMl');
-        if (mlEl) {
-          mlEl.textContent = Math.round(waterState.stomachVolume) + (lang === 'en' ? ' ml' : ' мл');
-        }
+        if (mlEl) mlEl.textContent = Math.round(waterState.stomachVolume) + (lang === 'en' ? ' ml' : ' мл');
       }
       waterState.visualVolume += (waterState.stomachVolume - waterState.visualVolume) * Math.min(1, dt * 7.5);
       waterState.sloshVel = (waterState.sloshVel + (waterState.targetTiltX - waterState.tiltX) * 9.5 * dt) * 0.90;
@@ -3267,18 +3622,14 @@
 
       var canvas = document.getElementById('stomachCanvas');
       if (canvas) {
-        var ctx = canvas.getContext('2d');
-        var w = canvas.width;
-        var h = canvas.height;
+        var ctx = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
         ctx.clearRect(0, 0, w, h);
         var fillRatio = Math.max(0, Math.min(1, waterState.visualVolume / waterState.stomachCapacity));
         var baseLevelY = h - fillRatio * (h * 0.88);
-
         if (fillRatio > 0.004) {
           var grad = ctx.createLinearGradient(0, baseLevelY - 14, 0, h);
           grad.addColorStop(0, 'rgba(' + appPrefs.themeRgb + ', 0.86)');
           grad.addColorStop(1, 'rgba(' + appPrefs.theme2Rgb + ', 0.72)');
-
           ctx.beginPath();
           ctx.moveTo(0, h);
           for (var x = 0; x <= w; x += 4) {
@@ -3301,17 +3652,9 @@
 
   /* SEMANTIC LOOKSMAXING AI ASSISTANT */
   var aiChatHistory = [];
-  function escapeHtml(str) {
-    return String(str || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
-  }
-
+  function escapeHtml(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function updateAiAccessState() {
-    var lockEl = document.getElementById('aiLockScreen');
-    var shellEl = document.getElementById('aiChatShell');
-    var clearBtn = document.getElementById('aiTopClearBtn');
+    var lockEl = document.getElementById('aiLockScreen'), shellEl = document.getElementById('aiChatShell'), clearBtn = document.getElementById('aiTopClearBtn');
     var hasScan = Boolean(lastAnalysisData || (userProfile.savedScans && userProfile.savedScans.length > 0));
     if (!lockEl || !shellEl) return;
     lockEl.style.display = hasScan ? 'none' : 'flex';
@@ -3319,7 +3662,6 @@
     if (clearBtn) clearBtn.style.display = hasScan ? 'inline-flex' : 'none';
     if (hasScan) renderAiMessages();
   }
-
   function renderAiMessages() {
     var box = document.getElementById('aiMessages');
     if (!box) return;
@@ -3333,33 +3675,20 @@
       });
     }
     box.innerHTML = aiChatHistory.map(function(m) {
-      var cls = m.role === 'user' ? 'user' : 'bot';
-      return '<div class="ai-msg ' + cls + '">' + escapeHtml(m.text) +
-        '<span class="ai-msg-time">' + m.time + '</span></div>';
+      return '<div class="ai-msg ' + (m.role === 'user' ? 'user' : 'bot') + '">' + escapeHtml(m.text) + '<span class="ai-msg-time">' + m.time + '</span></div>';
     }).join('');
     box.scrollTop = box.scrollHeight;
   }
-
-  function clearAiChat() {
-    aiChatHistory = [];
-    renderAiMessages();
-  }
-
+  function clearAiChat() { aiChatHistory = []; renderAiMessages(); }
   function buildSmartLooksmaxAiReply(rawQ) {
-    var isEn = lang === 'en';
-    var q = (rawQ || '').toLowerCase().replace(/ё/g, 'е');
+    var isEn = lang === 'en', q = (rawQ || '').toLowerCase().replace(/ё/g, 'е');
     var scan = lastAnalysisData || (userProfile.savedScans.length ? userProfile.savedScans[userProfile.savedScans.length - 1] : null);
     var tierStr = scan ? scan.tier.toUpperCase() : 'MTN';
     var scoreStr = scan ? Number(scan.score).toFixed(1) : '5.8';
     var potStr = scan && scan.potential ? Number(scan.potential).toFixed(1) : '6.8';
     var tiltStr = scan && scan.tiltStr ? scan.tiltStr : '+2.0°';
     var jawStr = scan && scan.jawStr ? scan.jawStr : '120°';
-    var hasAny = function(words) {
-      for (var i = 0; i < words.length; i++) {
-        if (q.indexOf(words[i]) !== -1) return true;
-      }
-      return false;
-    };
+    var hasAny = function(words) { for (var i = 0; i < words.length; i++) if (q.indexOf(words[i]) !== -1) return true; return false; };
 
     if (hasAny(['глаз', 'кантус', 'век', 'взгляд', 'мешк', 'синяк', 'eye', 'canth', 'hood'])) {
       return isEn
@@ -3380,7 +3709,6 @@
       ? 'Personal Roadmap (' + tierStr + ' • ' + scoreStr + ' → ' + potStr + ' / 10):\n1. Debloating: Hit your water norm before 19:00 and keep potassium high.\n2. Skin & Brows: Gentle cleanser + SPF + clean brow framing.\n3. Sleep & Steps: 7.5–8.5 h sleep and 10,000 daily steps.\nAsk specifically about eyes, jaw, skin, diet or sleep!'
       : 'Твой персональный план роста (' + tierStr + ' • ' + scoreStr + ' → ' + potStr + ' / 10):\n1. Рельеф и снятие отёков: закрывай норму воды до 19:00 и добавляй овощи (калий).\n2. Кожа и брови: мягкое очищение, увлажнение, утренний SPF и аккуратная форма бровей.\n3. Сон и активность: 7.5–8.5 ч сна по циклам и 10 000 шагов в день.\nСпроси прицельно про глаза, челюсть, кожу, рацион или сон!';
   }
-
   function handleAiSubmit(e) {
     e.preventDefault();
     var inp = document.getElementById('aiInput');
@@ -3389,396 +3717,791 @@
     inp.value = '';
     playUiSound('glassTap');
     triggerHaptic('light');
-    var nowTime = formatClockString(getZonedNow().getHours(), getZonedNow().getMinutes());
-    aiChatHistory.push({ role: 'user', text: q, time: nowTime });
+    aiChatHistory.push({ role: 'user', text: q, time: formatClockString(getZonedNow().getHours(), getZonedNow().getMinutes()) });
     renderAiMessages();
     setTimeout(function() {
-      var botTime = formatClockString(getZonedNow().getHours(), getZonedNow().getMinutes());
-      aiChatHistory.push({ role: 'bot', text: buildSmartLooksmaxAiReply(q), time: botTime });
+      aiChatHistory.push({ role: 'bot', text: buildSmartLooksmaxAiReply(q), time: formatClockString(getZonedNow().getHours(), getZonedNow().getMinutes()) });
       playUiSound('action');
       renderAiMessages();
     }, 340);
   }
-  /* FACE LANDMARKER & BOOTSTRAP */
-  function initVisionModel() {
-    var loadScript = function(src) {
-      return new Promise(function(resolve, reject) {
-        var s = document.createElement('script');
-        s.type = 'module';
-        s.textContent = 'import { FaceLandmarker, FilesetResolver } from "' + src + '";' +
-          'window._MP_FL = FaceLandmarker; window._MP_FR = FilesetResolver;' +
-          'window.dispatchEvent(new Event("mp_ready"));';
-        s.onerror = reject;
-        window.addEventListener('mp_ready', resolve, { once: true });
-        document.head.appendChild(s);
-        setTimeout(reject, 7000);
-      });
-    };
-    var bootModel = function(wasmRoot, modelUrl) {
-      if (!window._MP_FR || !window._MP_FL) return Promise.reject();
-      return window._MP_FR.forVisionTasks(wasmRoot).then(function(vision) {
-        return window._MP_FL.createFromOptions(vision, {
-          baseOptions: { modelAssetPath: modelUrl, delegate: 'GPU' },
-          runningMode: 'IMAGE',
-          numFaces: 1
-        });
-      }).then(function(fl) {
-        faceLandmarker = fl;
-      });
-    };
-    loadScript(LOCAL_CDN + '/vision_bundle.mjs')
-      .then(function() { return bootModel(LOCAL_CDN + '/wasm', LOCAL_CDN + '/face_landmarker.task'); })
-      .catch(function() {
-        return loadScript(REMOTE_CDN + '/vision_bundle.mjs')
-          .then(function() { return bootModel(REMOTE_CDN + '/wasm', REMOTE_MODEL); });
-      })
-      .catch(function() {
-        faceLandmarker = null;
-      });
+
+  /* FULL ORIGINAL RATING ENGINE (ICONS, 25-POINT OVERLAY & METRICS) */
+  var STATE_ICONS = {
+    skin: {
+      low: '<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.1" fill="currentColor"/><circle cx="15" cy="13" r="1.2" fill="currentColor"/><circle cx="10.5" cy="15.5" r="0.9" fill="currentColor"/>',
+      mid: '<circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/>',
+      high: '<circle cx="12" cy="12" r="9"/><polyline points="8.5 12.5 11 15 16 9.5"/>'
+    },
+    lean: {
+      low: '<path d="M4 11c0-3.5 3.5-6 8-6s8 2.5 8 6v3c0 3.5-3.5 6-8 6s-8-2.5-8-6v-3Z"/><path d="M8 14.5c2 1.5 6 1.5 8 0"/>',
+      mid: '<path d="M5 9c0-2.5 3-4.5 7-4.5s7 2 7 4.5v5c0 2.5-3 4.5-7 4.5s-7-2-7-4.5V9Z"/><line x1="8" y1="12" x2="16" y2="12"/>',
+      high: '<polygon points="12 3 19 8 16.5 19.5 7.5 19.5 5 8 12 3"/><polyline points="8.5 12 12 15 15.5 12"/>'
+    },
+    hair: {
+      low: '<path d="M5 13h3.5M15.5 13H19" stroke-dasharray="2 2"/>',
+      mid: '<path d="M5 13c3-1.8 11-1.8 14 0" stroke-width="2.1"/>',
+      high: '<path d="M4 13.5c3.5-2.8 12.5-2.8 16 0" stroke-width="2.6"/><path d="M6 10.5c3-1.8 9-1.8 12 0" stroke-width="1.5"/>'
+    }
+  };
+
+  var ICONS_RATING = {
+    eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+    jaw: '<path d="M5 4v7c0 4.5 3.1 8 7 9 3.9-1 7-4.5 7-9V4"/><path d="M9 13l3 2 3-2"/>',
+    midface: '<rect x="3" y="3" width="18" height="18" rx="4"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/>',
+    sym: '<line x1="12" y1="3" x2="12" y2="21"/><polyline points="8 7 4 12 8 17"/><polyline points="16 7 20 12 16 17"/>',
+    profile: '<path d="M10 4c4.5 0 7 3 7 6.5l2 2.2-2 1.3v2.5c0 2-1.5 3.5-4.5 3.5H9"/><line x1="9" y1="4" x2="9" y2="20"/>',
+    lean: '<polygon points="12 3 19 8 16.5 19.5 7.5 19.5 5 8 12 3"/><polyline points="8.5 12 12 15 15.5 12"/>',
+    bag: '<path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/>',
+    food: '<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>',
+    pill: '<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/>',
+    habit: '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/>',
+    adjust: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
+    chevron: '<polyline points="6 9 12 15 18 9"/>'
+  };
+
+  function selectOpt(btn, group, val, level) {
+    softScores[group] = val;
+    softLevels[group] = level;
+    playUiSound('switch');
+    triggerHaptic('light');
+    btn.parentElement.querySelectorAll('.seg-btn').forEach(function(p) { p.classList.remove('active'); });
+    btn.classList.add('active');
+    var svgEl = document.getElementById(group + 'StateSvg');
+    var badgeEl = document.getElementById(group + 'StateBadge');
+    if (svgEl && STATE_ICONS[group] && STATE_ICONS[group][level]) {
+      if (badgeEl) badgeEl.classList.toggle('good', level === 'high');
+      svgEl.innerHTML = STATE_ICONS[group][level];
+    }
   }
 
-  function extractFallbackLandmarks(img, type) {
-    var c = document.createElement('canvas');
-    var s = 64;
-    c.width = s;
-    c.height = s;
-    var ctx = c.getContext('2d');
-    ctx.drawImage(img, 0, 0, s, s);
-    var d = ctx.getImageData(0, 0, s, s).data;
-    var skinPx = 0;
-    for (var i = 0; i < d.length; i += 4) {
-      if (d[i] > 70 && d[i + 1] > 40 && d[i + 2] > 25 && d[i] > d[i + 1] && d[i] > d[i + 2]) {
-        skinPx++;
-      }
-    }
-    if (skinPx / (s * s) < 0.08) return null;
-    var pts = [];
-    for (var k = 0; k < 478; k++) pts.push({ x: 0.5, y: 0.5, z: 0 });
+  function removePhoto(event, type) {
+    if (event) { event.preventDefault(); event.stopPropagation(); }
+    playUiSound('undo');
+    triggerHaptic('light');
+    photoState[type] = { img: null, pts: null, valid: false, metrics: null };
+    var inp = document.getElementById(type + 'Input'); if (inp) inp.value = '';
+    var canvas = document.getElementById(type + 'Canvas'); if (canvas) canvas.style.display = 'none';
+    var cell = document.getElementById(type + 'Cell'); if (cell) cell.classList.remove('has-face', 'no-face');
+    var badge = document.getElementById(type + 'Badge'); if (badge) badge.style.display = 'none';
+    var remBtn = document.getElementById(type + 'Remove'); if (remBtn) remBtn.style.display = 'none';
+    updateNoticeState();
+  }
+
+  function toggleOverlay(checked) {
+    showOverlay = checked;
+    playUiSound('switch');
+    triggerHaptic('light');
+    ['front', 'side'].forEach(function(type) {
+      var st = photoState[type];
+      if (!st.img || !st.valid || !st.pts) return;
+      var canvas = document.getElementById(type + 'Canvas');
+      var ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(st.img, 0, 0);
+      if (showOverlay) drawMonochromeOverlay(ctx, st.pts, st.img.width, st.img.height, type, st.metrics);
+    });
+  }
+
+  async function loadLandmarkerFromBase(baseUrl, modelUrl) {
+    var mp = await import(baseUrl + '/vision_bundle.mjs');
+    var vision = await mp.FilesetResolver.forVisionTasks(baseUrl + '/wasm');
+    return await mp.FaceLandmarker.createFromOptions(vision, {
+      baseOptions: { modelAssetPath: modelUrl, delegate: 'CPU' },
+      outputFaceBlendshapes: false, runningMode: 'IMAGE', numFaces: 1,
+      minFaceDetectionConfidence: 0.35, minFacePresenceConfidence: 0.35
+    });
+  }
+
+  async function initVisionModel() {
+    if (faceLandmarker) return faceLandmarker;
+    var loader = document.getElementById('loaderText');
+    if (loader) loader.style.display = 'block';
+    try { faceLandmarker = await loadLandmarkerFromBase(LOCAL_CDN, LOCAL_CDN + '/face_landmarker.task'); }
+    catch (e1) { try { faceLandmarker = await loadLandmarkerFromBase(REMOTE_CDN, REMOTE_MODEL); } catch (e2) {} }
+    if (loader) loader.style.display = 'none';
+    return faceLandmarker;
+  }
+
+  function updateNoticeState() {
+    var notice = document.getElementById('faceNotice');
+    var noticeText = document.getElementById('faceNoticeText');
+    var btn = document.getElementById('analyzeBtn');
+    if (!notice || !noticeText || !btn) return;
+    var msgs = [];
+    if (photoState.front.img && !photoState.front.valid) msgs.push(i18n[lang].noFaceFront);
+    if (photoState.side.img && !photoState.side.valid) msgs.push(i18n[lang].noFaceSide);
+    notice.style.display = msgs.length > 0 ? 'flex' : 'none';
+    noticeText.textContent = msgs.join(' ');
+    btn.disabled = !(photoState.front.valid && photoState.side.valid);
+  }
+
+  function drawHudLabel(ctx, text, x, y, scale) {
+    var fontSize = Math.max(11, Math.round(12 * scale));
+    ctx.font = '500 ' + fontSize + 'px "Google Sans", -apple-system, sans-serif';
+    var padX = Math.round(8 * scale), padY = Math.round(4 * scale);
+    var metrics = ctx.measureText(text);
+    var boxW = metrics.width + padX * 2, boxH = fontSize + padY * 2;
+    var drawX = Math.min(ctx.canvas.width - boxW - 6, Math.max(6, x - boxW / 2));
+    var drawY = Math.min(ctx.canvas.height - boxH - 6, Math.max(6, y - boxH / 2));
+    ctx.save();
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.88)';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+    ctx.lineWidth = Math.max(1, 1.1 * scale);
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(drawX, drawY, boxW, boxH, boxH / 2); else ctx.rect(drawX, drawY, boxW, boxH);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ffffff'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, drawX + padX, drawY + boxH / 2 + 0.5);
+    ctx.restore();
+  }
+
+  function drawFrameCorners(ctx, w, h, scale) {
+    var m = Math.round(14 * scale), l = Math.round(20 * scale);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+    ctx.lineWidth = Math.max(1.8, 2 * scale); ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(m, m + l); ctx.lineTo(m, m); ctx.lineTo(m + l, m);
+    ctx.moveTo(w - m - l, m); ctx.lineTo(w - m, m); ctx.lineTo(w - m, m + l);
+    ctx.moveTo(m, h - m - l); ctx.lineTo(m, h - m); ctx.lineTo(m + l, h - m);
+    ctx.moveTo(w - m - l, h - m); ctx.lineTo(w - m, h - m); ctx.lineTo(w - m, h - m - l);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawAngleArc(ctx, vertex, p1, p2, radius, labelText, scale) {
+    var a1 = Math.atan2(p1.y - vertex.y, p1.x - vertex.x);
+    var a2 = Math.atan2(p2.y - vertex.y, p2.x - vertex.x);
+    ctx.save();
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1.4, 1.6 * scale);
+    ctx.beginPath(); ctx.arc(vertex.x, vertex.y, radius, a1, a2, false); ctx.stroke();
+    var midA = (a1 + a2) / 2;
+    drawHudLabel(ctx, labelText, vertex.x + Math.cos(midA) * (radius + 26 * scale), vertex.y + Math.sin(midA) * (radius + 26 * scale), scale);
+    ctx.restore();
+  }
+
+  function drawMonochromeOverlay(ctx, pts, w, h, type, metrics) {
+    var scale = Math.max(0.65, w / 420);
+    ctx.save();
+    var grad = ctx.createRadialGradient(w / 2, h / 2, w * 0.25, w / 2, h / 2, w * 0.78);
+    grad.addColorStop(0, 'rgba(0,0,0,0.03)'); grad.addColorStop(1, 'rgba(0,0,0,0.42)');
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+    drawFrameCorners(ctx, w, h, scale);
+    var pt = function(idx) { return { x: pts[idx].x * w, y: pts[idx].y * h }; };
+
     if (type === 'front') {
-      pts[10] = { x: 0.50, y: 0.17 };
-      pts[152] = { x: 0.50, y: 0.85 };
-      pts[234] = { x: 0.24, y: 0.49 };
-      pts[454] = { x: 0.76, y: 0.49 };
-      pts[58] = { x: 0.30, y: 0.69 };
-      pts[288] = { x: 0.70, y: 0.69 };
-      pts[33] = { x: 0.33, y: 0.41 };
-      pts[133] = { x: 0.43, y: 0.42 };
-      pts[362] = { x: 0.57, y: 0.42 };
-      pts[263] = { x: 0.67, y: 0.41 };
-      pts[1] = { x: 0.50, y: 0.56 };
-      pts[13] = { x: 0.50, y: 0.67 };
-    } else {
-      pts[10] = { x: 0.48, y: 0.18 };
-      pts[152] = { x: 0.62, y: 0.84 };
-      pts[1] = { x: 0.74, y: 0.54 };
-      pts[2] = { x: 0.68, y: 0.58 };
-      pts[13] = { x: 0.67, y: 0.66 };
-      pts[58] = { x: 0.37, y: 0.68 };
-      pts[234] = { x: 0.35, y: 0.48 };
+      var top = pt(10), glabella = pt(168), noseTip = pt(1), subnasale = pt(2);
+      var upperLip = pt(13), lowerLip = pt(17), chin = pt(152);
+      var leftZyg = pt(234), rightZyg = pt(454);
+      var lOut = pt(33), lIn = pt(133), lEyeTop = pt(159), lEyeBot = pt(145);
+      var rIn = pt(362), rOut = pt(263), rEyeTop = pt(386), rEyeBot = pt(374);
+      var lBrowOut = pt(70), lBrowIn = pt(107), rBrowIn = pt(336), rBrowOut = pt(300);
+      var lGon = pt(172), rGon = pt(397), lMouth = pt(61), rMouth = pt(291);
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.36)'; ctx.setLineDash([4 * scale, 4 * scale]); ctx.lineWidth = Math.max(1.0, 1.2 * scale);
+      ctx.beginPath(); ctx.moveTo(top.x, top.y - 10 * scale); ctx.lineTo(chin.x, chin.y + 10 * scale); ctx.stroke();
+      [top, glabella, subnasale, chin].forEach(function(p) { ctx.beginPath(); ctx.moveTo(leftZyg.x * 0.92, p.y); ctx.lineTo(rightZyg.x * 1.04, p.y); ctx.stroke(); });
+
+      ctx.setLineDash([]); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1.4, 1.6 * scale);
+      ctx.beginPath();
+      ctx.moveTo(leftZyg.x, leftZyg.y); ctx.lineTo(rightZyg.x, rightZyg.y);
+      ctx.moveTo(lGon.x, lGon.y); ctx.lineTo(rGon.x, rGon.y);
+      ctx.moveTo(lOut.x, lOut.y); ctx.lineTo(lIn.x, lIn.y);
+      ctx.moveTo(rIn.x, rIn.y); ctx.lineTo(rOut.x, rOut.y);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+      ctx.beginPath();
+      ctx.moveTo(lBrowOut.x, lBrowOut.y); ctx.lineTo(lBrowIn.x, lBrowIn.y);
+      ctx.moveTo(rBrowIn.x, rBrowIn.y); ctx.lineTo(rBrowOut.x, rBrowOut.y);
+      ctx.moveTo(lMouth.x, lMouth.y); ctx.lineTo(rMouth.x, rMouth.y);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.82)';
+      ctx.beginPath();
+      ctx.moveTo(leftZyg.x, leftZyg.y); ctx.lineTo(lGon.x, lGon.y); ctx.lineTo(chin.x, chin.y); ctx.lineTo(rGon.x, rGon.y); ctx.lineTo(rightZyg.x, rightZyg.y);
+      ctx.stroke();
+
+      [top, glabella, noseTip, subnasale, upperLip, lowerLip, chin, leftZyg, rightZyg, lOut, lIn, lEyeTop, lEyeBot, rIn, rOut, rEyeTop, rEyeBot, lBrowOut, lBrowIn, rBrowIn, rBrowOut, lGon, rGon, lMouth, rMouth].forEach(function(p) {
+        ctx.fillStyle = '#000000'; ctx.beginPath(); ctx.arc(p.x, p.y, 3.3 * scale, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(p.x, p.y, 1.9 * scale, 0, Math.PI * 2); ctx.fill();
+      });
+
+      var tiltStr = (metrics.avgDeg >= 0 ? '+' : '') + metrics.avgDeg.toFixed(1) + '°';
+      drawHudLabel(ctx, 'CT ' + tiltStr, (lOut.x + rOut.x) / 2, Math.min(lBrowOut.y, rBrowOut.y) - 16 * scale, scale);
+      drawHudLabel(ctx, 'fWHR ' + metrics.fwhr.toFixed(2), (leftZyg.x + rightZyg.x) / 2, leftZyg.y + 15 * scale, scale);
+      drawHudLabel(ctx, 'JAW ' + Math.round(metrics.jawRatio * 100) + '%', chin.x, chin.y + 18 * scale, scale);
+    } else if (type === 'side') {
+      var isFacingRight = pts[1].x > pts[234].x;
+      var tragus = isFacingRight ? pt(234) : pt(454), gonion = isFacingRight ? pt(172) : pt(397);
+      var glabellaS = pt(168), noseTipS = pt(1), subnasaleS = pt(2), upperLipS = pt(13), chinS = pt(152), foreheadS = pt(10);
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)'; ctx.setLineDash([4 * scale, 4 * scale]); ctx.lineWidth = Math.max(1.1, 1.3 * scale);
+      ctx.beginPath(); ctx.moveTo(glabellaS.x, foreheadS.y); ctx.lineTo(glabellaS.x, chinS.y + 12 * scale); ctx.stroke();
+
+      ctx.setLineDash([]); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1.6, 1.9 * scale);
+      ctx.beginPath(); ctx.moveTo(tragus.x, tragus.y); ctx.lineTo(gonion.x, gonion.y); ctx.lineTo(chinS.x, chinS.y); ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)'; ctx.setLineDash([3 * scale, 3 * scale]);
+      ctx.beginPath(); ctx.moveTo(noseTipS.x, noseTipS.y); ctx.lineTo(chinS.x, chinS.y); ctx.moveTo(glabellaS.x, glabellaS.y); ctx.lineTo(subnasaleS.x, subnasaleS.y); ctx.stroke();
+      ctx.setLineDash([]);
+
+      [foreheadS, glabellaS, noseTipS, subnasaleS, upperLipS, chinS, gonion, tragus].forEach(function(p) {
+        ctx.fillStyle = '#000000'; ctx.beginPath(); ctx.arc(p.x, p.y, 3.8 * scale, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(p.x, p.y, 2.1 * scale, 0, Math.PI * 2); ctx.fill();
+      });
+
+      drawAngleArc(ctx, gonion, tragus, chinS, 22 * scale, metrics.gonialDeg + '°', scale);
+      drawHudLabel(ctx, 'E-LINE', (noseTipS.x + chinS.x) / 2 + (isFacingRight ? 24 : -24) * scale, (noseTipS.y + chinS.y) / 2, scale);
     }
-    return pts;
+    ctx.restore();
   }
 
-  function handleImage(e, type) {
-    var file = e.target.files[0];
+  function distPt(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+
+  function computeFrontMetrics(p) {
+    var headRollRad = Math.atan2(p[362].y - p[133].y, p[362].x - p[133].x);
+    var leftAngle = Math.atan2(p[133].y - p[33].y, Math.abs(p[133].x - p[33].x)) + headRollRad;
+    var rightAngle = Math.atan2(p[362].y - p[263].y, Math.abs(p[263].x - p[362].x)) - headRollRad;
+    var avgDeg = ((leftAngle + rightAngle) / 2) * (180 / Math.PI);
+    var eyeAspect = ((distPt(p[159], p[145]) / Math.max(0.001, distPt(p[33], p[133]))) + (distPt(p[386], p[374]) / Math.max(0.001, distPt(p[362], p[263])))) / 2;
+    var centerAxisX = (p[168].x + p[152].x) / 2;
+    var dLeft = Math.abs(centerAxisX - p[234].x), dRight = Math.abs(p[454].x - centerAxisX);
+    var symPercent = Math.max(75, Math.min(99, Math.round((Math.min(dLeft, dRight) / Math.max(0.001, Math.max(dLeft, dRight))) * 100)));
+    var bizygomatic = distPt(p[234], p[454]);
+    var jawRatio = distPt(p[172], p[397]) / Math.max(0.001, bizygomatic);
+    var fwhr = Number(((bizygomatic / Math.max(0.001, distPt(p[168], p[13]))) * 1.05).toFixed(2));
+    var upperThird = distPt(p[10], p[168]), midThird = distPt(p[168], p[2]), lowerThird = distPt(p[2], p[152]);
+    var thirdsBalance = Math.min(upperThird, midThird, lowerThird) / Math.max(0.001, Math.max(upperThird, midThird, lowerThird));
+    var chinPhiltrumRatio = distPt(p[17], p[152]) / Math.max(0.001, distPt(p[2], p[13]));
+    return { avgDeg: avgDeg, eyeAspect: eyeAspect, symPercent: symPercent, jawRatio: jawRatio, fwhr: fwhr, thirdsBalance: thirdsBalance, chinPhiltrumRatio: chinPhiltrumRatio };
+  }
+
+  function computeSideMetrics(s) {
+    var isFacingRight = s[1].x > s[234].x;
+    var tragus = isFacingRight ? s[234] : s[454], gonion = isFacingRight ? s[172] : s[397], chin = s[152];
+    var v1x = tragus.x - gonion.x, v1y = tragus.y - gonion.y, v2x = chin.x - gonion.x, v2y = chin.y - gonion.y;
+    var cosAngle = Math.max(-1, Math.min(1, (v1x * v2x + v1y * v2y) / Math.max(0.0001, Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y))));
+    var gonialDeg = Math.round(Math.max(115, Math.min(137, Math.acos(cosAngle) * (180 / Math.PI) * 0.91)));
+    return { gonialDeg: gonialDeg, projRatio: Math.abs(s[152].x - s[168].x) / Math.max(0.001, distPt(s[10], s[152])) };
+  }
+
+  async function handleImage(event, type) {
+    var file = event.target.files[0];
     if (!file) return;
     playUiSound('action');
+    triggerHaptic('medium');
     var reader = new FileReader();
     reader.onload = function(ev) {
       var img = new Image();
-      img.onload = function() {
+      img.onload = async function() {
+        var canvas = document.getElementById(type + 'Canvas'), ctx = canvas.getContext('2d');
+        canvas.width = img.width; canvas.height = img.height; ctx.drawImage(img, 0, 0); canvas.style.display = 'block';
+        var remBtn = document.getElementById(type + 'Remove'); if (remBtn) remBtn.style.display = 'flex';
+        var cellEl = document.getElementById(type + 'Cell'), badgeEl = document.getElementById(type + 'Badge');
+        cellEl.classList.remove('has-face', 'no-face'); badgeEl.style.display = 'block'; badgeEl.textContent = 'SCANNING...';
+
+        var model = await initVisionModel();
         var pts = null;
-        if (faceLandmarker) {
-          try {
-            var res = faceLandmarker.detect(img);
-            if (res && res.faceLandmarks && res.faceLandmarks.length > 0) {
-              pts = res.faceLandmarks[0];
-            }
-          } catch (err) {}
+        if (model) {
+          var res = model.detect(img);
+          if (res.faceLandmarks && res.faceLandmarks.length > 0) pts = res.faceLandmarks[0];
         }
-        if (!pts) pts = extractFallbackLandmarks(img, type);
         photoState[type].img = img;
         photoState[type].pts = pts;
-        photoState[type].valid = Boolean(pts);
-        var cell = document.getElementById(type + 'Cell');
-        var remBtn = document.getElementById(type + 'Remove');
-        var badge = document.getElementById(type + 'Badge');
-        if (cell) {
-          cell.classList.toggle('has-face', photoState[type].valid);
-          cell.classList.toggle('no-face', !photoState[type].valid);
+        if (pts) {
+          photoState[type].valid = true;
+          var m = type === 'front' ? computeFrontMetrics(pts) : computeSideMetrics(pts);
+          photoState[type].metrics = m;
+          if (showOverlay) drawMonochromeOverlay(ctx, pts, img.width, img.height, type, m);
+          cellEl.classList.add('has-face'); badgeEl.textContent = i18n[lang].mapped; triggerHaptic('success');
+        } else {
+          photoState[type].valid = false; photoState[type].metrics = null;
+          cellEl.classList.add('no-face'); badgeEl.textContent = i18n[lang].noFaceShort; triggerHaptic('error');
         }
-        if (remBtn) remBtn.style.display = 'flex';
-        if (badge) {
-          badge.style.display = 'block';
-          badge.textContent = photoState[type].valid ? i18n[lang].mapped : i18n[lang].noFaceShort;
-        }
-        drawPhotoCanvas(type);
         updateNoticeState();
       };
       img.src = ev.target.result;
     };
     reader.readAsDataURL(file);
   }
-
-  function removePhoto(e, type) {
-    if (e) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-    photoState[type] = { img: null, pts: null, valid: false };
-    var inp = document.getElementById(type + 'Input');
-    var cell = document.getElementById(type + 'Cell');
-    var remBtn = document.getElementById(type + 'Remove');
-    var badge = document.getElementById(type + 'Badge');
-    var cvs = document.getElementById(type + 'Canvas');
-    if (inp) inp.value = '';
-    if (cell) cell.classList.remove('has-face', 'no-face');
-    if (remBtn) remBtn.style.display = 'none';
-    if (badge) badge.style.display = 'none';
-    if (cvs) cvs.style.display = 'none';
-    updateNoticeState();
+  function clampScore(v) {
+    return Math.max(2.5, Math.min(9.4, Number(v.toFixed(1))));
   }
 
-  function updateNoticeState() {
-    var notice = document.getElementById('faceNotice');
-    var noticeTxt = document.getElementById('faceNoticeText');
-    var btn = document.getElementById('analyzeBtn');
-    if (!notice || !noticeTxt || !btn) return;
-    if (photoState.front.img && !photoState.front.valid) {
-      notice.style.display = 'flex';
-      noticeTxt.textContent = i18n[lang].noFaceFront;
-      btn.disabled = true;
-      return;
-    }
-    if (photoState.side.img && !photoState.side.valid) {
-      notice.style.display = 'flex';
-      noticeTxt.textContent = i18n[lang].noFaceSide;
-      btn.disabled = true;
-      return;
-    }
-    notice.style.display = 'none';
-    btn.disabled = !(photoState.front.valid && photoState.side.valid);
-  }
-
-  function toggleOverlay(val) {
-    showOverlay = val;
-    drawPhotoCanvas('front');
-    drawPhotoCanvas('side');
-  }
-
-  function drawPhotoCanvas(type) {
-    var st = photoState[type];
-    var cvs = document.getElementById(type + 'Canvas');
-    if (!cvs || !st.img) return;
-    cvs.style.display = 'block';
-    cvs.width = 360;
-    cvs.height = 448;
-    var ctx = cvs.getContext('2d');
-    ctx.clearRect(0, 0, cvs.width, cvs.height);
-    var scale = Math.max(cvs.width / st.img.width, cvs.height / st.img.height);
-    var dw = st.img.width * scale;
-    var dh = st.img.height * scale;
-    var ox = (cvs.width - dw) / 2;
-    var oy = (cvs.height - dh) / 2;
-    ctx.drawImage(st.img, ox, oy, dw, dh);
-    if (!showOverlay || !st.pts) return;
-    var mapPt = function(idx) {
-      var p = st.pts[idx] || { x: 0.5, y: 0.5 };
-      return { x: ox + p.x * dw, y: oy + p.y * dh };
-    };
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
-    ctx.lineWidth = 1.4;
-    var drawLine = function(a, b) {
-      ctx.beginPath();
-      ctx.moveTo(a.x, a.y);
-      ctx.lineTo(b.x, b.y);
-      ctx.stroke();
-    };
-    if (type === 'front') {
-      drawLine(mapPt(10), mapPt(152));
-      drawLine(mapPt(234), mapPt(454));
-      drawLine(mapPt(58), mapPt(152));
-      drawLine(mapPt(288), mapPt(152));
-    } else {
-      drawLine(mapPt(234), mapPt(58));
-      drawLine(mapPt(58), mapPt(152));
-    }
-  }
-
-  function selectOpt(btn, field, score, level) {
-    softScores[field] = score;
-    softLevels[field] = level;
-    playUiSound('switch');
-    btn.parentElement.querySelectorAll('.seg-btn').forEach(function(b) {
-      b.classList.remove('active');
+  function renderTierReferenceTable(activeTierKey, isEn) {
+    var rows = [
+      { key: 'chad', name: 'Chad', score: '8.2 – 10', share: '~1%', desc: isEn ? 'Elite bone harmony' : 'Эталонная гармония' },
+      { key: 'chadlite', name: 'Chadlite', score: '7.2 – 8.1', share: '~6%', desc: isEn ? 'High angularity' : 'Выраженный рельеф' },
+      { key: 'htn', name: 'HTN', score: '6.2 – 7.1', share: '~15%', desc: isEn ? 'Above average' : 'Выше среднего' },
+      { key: 'mtn', name: 'MTN', score: '5.1 – 6.1', share: '~45%', desc: isEn ? 'Balanced average' : 'Честный средний' },
+      { key: 'ltn', name: 'LTN', score: '4.2 – 5.0', share: '~20%', desc: isEn ? 'Below average' : 'Ниже среднего' },
+      { key: 'sub5', name: 'Sub 5', score: '3.2 – 4.1', share: '~10%', desc: isEn ? 'Low harmony' : 'Слабая гармония' },
+      { key: 'sub3', name: 'Sub 3', score: '1.0 – 3.1', share: '~3%', desc: isEn ? 'Severe asymmetry' : 'Базовый уровень' }
+    ];
+    var tbody = document.getElementById('tierTableBody');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+    rows.forEach(function(r) {
+      var tr = document.createElement('tr');
+      if (r.key === activeTierKey) tr.className = 'active-row';
+      tr.innerHTML = '<td>' + r.name + '</td><td>' + r.score + '</td><td>' + r.share + '</td><td>' + r.desc + '</td>';
+      tbody.appendChild(tr);
     });
-    btn.classList.add('active');
-    var badge = document.getElementById(field + 'StateBadge');
-    var svg = document.getElementById(field + 'StateSvg');
-    if (badge) badge.classList.toggle('good', level === 'high');
-    if (svg) svg.innerHTML = UNIFIED_CIRCLE_ICONS[level] || UNIFIED_CIRCLE_ICONS.mid;
+  }
+
+  function renderTelemetry(items) {
+    var container = document.getElementById('metricsContainer');
+    if (!container) return;
+    container.innerHTML = '';
+    items.forEach(function(item) {
+      var row = document.createElement('div');
+      row.className = 'telemetry-row';
+      var wPct = Math.round(item.score * 10);
+      row.innerHTML =
+        '<div class="telemetry-top">' +
+          '<div class="telemetry-name">' +
+            '<svg style="width:14px;height:14px;stroke:var(--text-secondary);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24">' +
+              item.icon +
+            '</svg>' +
+            '<span>' + item.name + '</span>' +
+          '</div>' +
+          '<span class="telemetry-val">' + item.val + '</span>' +
+        '</div>' +
+        '<div class="progress-track">' +
+          '<div class="progress-fill" style="width:' + wPct + '%;"></div>' +
+        '</div>';
+      container.appendChild(row);
+    });
   }
 
   function renderAccordions(containerId, items) {
-    var wrap = document.getElementById(containerId);
-    if (!wrap) return;
-    wrap.innerHTML = '';
-    items.forEach(function(it) {
+    var container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = '';
+    items.forEach(function(data) {
       var card = document.createElement('div');
-      card.className = 'acc-card' + (it.open ? ' open' : '');
-      card.innerHTML = '<button type="button" class="acc-trigger">' +
-        '<span class="acc-left"><span class="acc-symbol"><svg viewBox="0 0 24 24">' +
-        (it.icon || ICONS.eye) + '</svg></span><span class="acc-label">' + it.title + '</span></span>' +
-        '<span class="acc-right"><span class="status-chip ' + (it.chipCls || '') + '">' + it.chip +
-        '</span><svg class="chevron" viewBox="0 0 24 24">' + ICONS.chevron + '</svg></span>' +
-        '</button><div class="acc-body">' + it.text + '</div>';
+      card.className = 'acc-card' + (data.open ? ' open' : '');
+      var bulletsHtml = '';
+      if (data.bullets && data.bullets.length > 0) {
+        bulletsHtml = '<div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">' +
+          data.bullets.map(function(b) {
+            return '<div style="display:flex;align-items:flex-start;gap:6px;font-size:11.5px;color:var(--text);">' +
+              '<span style="opacity:0.5;">—</span><span>' + b + '</span>' +
+            '</div>';
+          }).join('') +
+        '</div>';
+      }
+      card.innerHTML =
+        '<button type="button" class="acc-trigger">' +
+          '<span class="acc-left">' +
+            '<span class="acc-symbol"><svg viewBox="0 0 24 24">' + (data.icon || ICONS_RATING.eye) + '</svg></span>' +
+            '<span class="acc-label">' + data.title + '</span>' +
+          '</span>' +
+          '<span class="acc-right">' +
+            '<span class="status-chip ' + (data.chipCls || '') + '">' + data.chip + '</span>' +
+            '<svg class="chevron" viewBox="0 0 24 24">' + ICONS_RATING.chevron + '</svg>' +
+          '</span>' +
+        '</button>' +
+        '<div class="acc-body">' + data.text + bulletsHtml + '</div>';
       card.querySelector('.acc-trigger').onclick = function() {
         playUiSound('accordion');
+        triggerHaptic('light');
         card.classList.toggle('open');
       };
-      wrap.appendChild(card);
+      container.appendChild(card);
     });
   }
 
-  function runAnalysis(silentRefresh) {
+  function runAnalysis(isLangRefresh) {
     if (!photoState.front.valid || !photoState.side.valid) return;
-    if (!silentRefresh) playUiSound('action');
-    var isEn = lang === 'en';
-    var fPts = photoState.front.pts;
-    var sPts = photoState.side.pts;
-    var dist = function(a, b) { return Math.hypot((a.x - b.x), (a.y - b.y)); };
-    var bizyg = Math.max(0.05, dist(fPts[234], fPts[454]));
-    var midH = Math.max(0.05, dist(fPts[10], fPts[13]) * 0.62);
-    var fwhr = Math.max(1.62, Math.min(2.22, bizyg / midH));
-    var bigon = dist(fPts[58], fPts[288]);
-    var jawRatio = Math.max(0.68, Math.min(0.98, bigon / bizyg));
-    var ctRad = Math.atan2(fPts[133].y - fPts[33].y, Math.abs(fPts[133].x - fPts[33].x));
-    var ctDeg = Math.max(-4.5, Math.min(8.5, Math.round((ctRad * 180 / Math.PI) * 10) / 10));
-    var v1 = { x: sPts[234].x - sPts[58].x, y: sPts[234].y - sPts[58].y };
-    var v2 = { x: sPts[152].x - sPts[58].x, y: sPts[152].y - sPts[58].y };
-    var denom = Math.max(0.0001, Math.hypot(v1.x, v1.y) * Math.hypot(v2.x, v2.y));
-    var cosVal = Math.max(-1, Math.min(1, (v1.x * v2.x + v1.y * v2.y) / denom));
-    var gonialDeg = Math.round(Math.max(108, Math.min(138, Math.acos(cosVal) * 180 / Math.PI)));
-    var midX = (fPts[234].x + fPts[454].x) / 2;
-    var symPct = Math.round(Math.max(84, Math.min(99, 98.5 - Math.abs((fPts[1].x - midX) / bizyg) * 120)));
+    if (!isLangRefresh) {
+      playUiSound('action');
+      triggerHaptic('heavy');
+    }
 
-    var eyeScore = Math.max(3.5, Math.min(9.4, 5.6 + ctDeg * 0.36));
-    var jawScore = Math.max(3.5, Math.min(9.4, 8.8 - Math.abs(gonialDeg - 120) * 0.18 + (jawRatio - 0.80) * 4.5));
-    var midfaceScore = Math.max(3.5, Math.min(9.4, 8.7 - Math.abs(fwhr - 1.95) * 6.5));
-    var symScore = Math.max(3.5, Math.min(9.4, (symPct - 75) * 0.36));
+    var fm = photoState.front.metrics;
+    var sm = photoState.side.metrics;
+
+    var tiltSub = fm.avgDeg >= 1.2
+      ? Math.min(9.5, 6.8 + (fm.avgDeg - 1.2) * 0.95)
+      : Math.max(2.6, 5.0 + fm.avgDeg * 0.95);
+    var compactSub = fm.eyeAspect <= 0.34
+      ? Math.min(9.5, 7.8 + (0.34 - fm.eyeAspect) * 20)
+      : Math.max(2.8, 7.5 - (fm.eyeAspect - 0.34) * 26);
+    var eyeScore = clampScore(tiltSub * 0.65 + compactSub * 0.35);
+
+    var gonialDiff = sm.gonialDeg < 115
+      ? (115 - sm.gonialDeg)
+      : (sm.gonialDeg > 122 ? (sm.gonialDeg - 122) : 0);
+    var gonialSub = gonialDiff <= 3.0
+      ? 9.0 - gonialDiff * 0.30
+      : 8.1 - (gonialDiff - 3.0) * 0.45;
+    var jawWidthSub = fm.jawRatio >= 0.77
+      ? Math.min(9.5, 6.8 + (fm.jawRatio - 0.77) * 20)
+      : Math.max(3.0, 6.8 - (0.77 - fm.jawRatio) * 24);
+    var chinDiff = Math.abs(fm.chinPhiltrumRatio - 2.15);
+    var chinSub = Math.max(3.2, 8.6 - chinDiff * 4.0);
+    var jawScore = clampScore(gonialSub * 0.48 + jawWidthSub * 0.32 + chinSub * 0.20);
+
+    var midfaceScore = 8.5;
+    if (fm.fwhr >= 1.85 && fm.fwhr <= 2.12) {
+      midfaceScore = clampScore(8.6 + (fm.fwhr - 1.85) * 2.2);
+    } else if (fm.fwhr > 2.12) {
+      midfaceScore = clampScore(9.2 - (fm.fwhr - 2.12) * 10.0);
+    } else {
+      midfaceScore = clampScore(8.4 - (1.85 - fm.fwhr) * 17.5);
+    }
+
+    var symScore = fm.symPercent >= 94
+      ? clampScore(7.4 + (fm.symPercent - 94) * 0.5)
+      : (fm.symPercent >= 89
+          ? clampScore(4.8 + (fm.symPercent - 89) * 0.5)
+          : clampScore(2.6 + (fm.symPercent - 81) * 0.27));
+
+    var thirdsScore = clampScore(3.8 + fm.thirdsBalance * 5.2);
+
+    var softLean = softScores.lean === 5.8 ? 5.0 : softScores.lean;
+    var softSkin = softScores.skin === 5.8 ? 5.0 : softScores.skin;
+    var softHair = softScores.hair === 5.8 ? 5.0 : softScores.hair;
+
+    var rawWeighted =
+      eyeScore * 0.29 +
+      jawScore * 0.29 +
+      midfaceScore * 0.18 +
+      symScore * 0.08 +
+      thirdsScore * 0.06 +
+      softLean * 0.04 +
+      softSkin * 0.03 +
+      softHair * 0.03;
+
+    var delta = rawWeighted - 5.25;
+    var stretched = delta >= 0
+      ? 5.25 + Math.pow(delta, 1.15) * 1.32
+      : 5.25 - Math.pow(Math.abs(delta), 1.15) * 1.30;
+
+    var haloBoost = 0;
+    if (eyeScore >= 7.2 && jawScore >= 7.2) haloBoost += 0.35;
+    if (midfaceScore >= 7.2 && symScore >= 7.5) haloBoost += 0.25;
+
+    var failoPenalty = 0;
+    var weakCount = 0;
+    if (eyeScore < 4.4) { failoPenalty += 0.45; weakCount++; }
+    if (jawScore < 4.4) { failoPenalty += 0.45; weakCount++; }
+    if (midfaceScore < 4.4) { failoPenalty += 0.40; weakCount++; }
+    if (symScore < 4.3) { failoPenalty += 0.35; weakCount++; }
+    if (weakCount >= 2) failoPenalty += 0.50;
+
+    var finalScore = clampScore(stretched + haloBoost - failoPenalty);
+
+    var potentialGain =
+      (softLean < 7.5 ? 0.65 : 0.20) +
+      (softSkin < 7.5 ? 0.45 : 0.12) +
+      (softHair < 7.5 ? 0.35 : 0.08) +
+      (jawScore < 6.5 ? 0.25 : 0.05);
+
+    var potentialScore = Math.min(9.4, Number((finalScore + potentialGain).toFixed(1)));
+    var pslNum = Math.round(Math.max(1.0, Math.min(7.8, finalScore * 0.80)) * 10) / 10;
     var softAvg = (softScores.skin + softScores.lean + softScores.hair) / 3;
-    var rawTotal = eyeScore * 0.24 + jawScore * 0.25 + midfaceScore * 0.20 + symScore * 0.13 + softAvg * 0.18;
-    var totalScore = Math.round(Math.max(2.5, Math.min(9.5, rawTotal)) * 10) / 10;
-    var pslNum = Math.round(Math.max(1.0, Math.min(7.8, totalScore * 0.80)) * 10) / 10;
-    var appealNum = Math.round(Math.max(1.5, Math.min(9.7, totalScore * 0.82 + softAvg * 0.18)) * 10) / 10;
+    var appealNum = Math.round(Math.max(1.5, Math.min(9.7, finalScore * 0.82 + softAvg * 0.18)) * 10) / 10;
     var dimorphismPct = Math.round(Math.max(42, Math.min(96, (jawScore * 0.45 + midfaceScore * 0.35 + eyeScore * 0.20) * 10)));
     var angularityPct = Math.round(Math.max(38, Math.min(95, (jawScore * 0.55 + softScores.lean * 0.45) * 10)));
-    var potBonus = ((8.5 - softScores.skin) + (8.5 - softScores.lean) + (8.5 - softScores.hair)) * 0.095;
-    var potentialScore = Math.round(Math.min(9.6, Math.max(totalScore + 0.3, totalScore + potBonus)) * 10) / 10;
 
-    var tierObj = totalScore < 3.5 ? { id: 'sub3', ru: 'SUB 3 • НИЖЕ БАЗЫ', en: 'SUB 3 • BELOW BASE' }
-      : totalScore < 4.5 ? { id: 'sub5', ru: 'SUB 5 • НИЖЕ СРЕДНЕГО', en: 'SUB 5 • BELOW AVERAGE' }
-      : totalScore < 5.3 ? { id: 'ltn', ru: 'LTN • НИЖНЯЯ ГРАНИЦА НОРМЫ', en: 'LTN • LOW TIER NORMIE' }
-      : totalScore < 6.3 ? { id: 'mtn', ru: 'MTN • СРЕДНИЙ УРОВЕНЬ', en: 'MTN • MID TIER NORMIE' }
-      : totalScore < 7.3 ? { id: 'htn', ru: 'HTN • ВЫШЕ СРЕДНЕГО', en: 'HTN • HIGH TIER NORMIE' }
-      : totalScore < 8.3 ? { id: 'chadlite', ru: 'CHADLITE • ВЫСОКАЯ ГАРМОНИЯ', en: 'CHADLITE • HIGH HARMONY' }
-      : { id: 'chad', ru: 'CHAD • ЭТАЛОННАЯ СТРУКТУРА', en: 'CHAD • PEAK STRUCTURE' };
+    var tierKey = 'mtn';
+    var tierEn = 'MTN • AVERAGE TIER';
+    var tierRu = 'MTN • СРЕДНИЙ УРОВЕНЬ';
 
+    if (finalScore >= 8.2) {
+      tierKey = 'chad'; tierEn = 'CHAD • TOP 1%'; tierRu = 'CHAD • ТОП 1%';
+    } else if (finalScore >= 7.2) {
+      tierKey = 'chadlite'; tierEn = 'CHADLITE • TOP 5–8%'; tierRu = 'CHADLITE • ТОП 5–8%';
+    } else if (finalScore >= 6.2) {
+      tierKey = 'htn'; tierEn = 'HTN • ABOVE AVERAGE'; tierRu = 'HTN • ВЫШЕ СРЕДНЕГО';
+    } else if (finalScore >= 5.1) {
+      tierKey = 'mtn'; tierEn = 'MTN • TRUE AVERAGE'; tierRu = 'MTN • ЧЕСТНЫЙ СРЕДНИЙ';
+    } else if (finalScore >= 4.2) {
+      tierKey = 'ltn'; tierEn = 'LTN • BELOW AVERAGE'; tierRu = 'LTN • НИЖЕ СРЕДНЕГО';
+    } else if (finalScore >= 3.2) {
+      tierKey = 'sub5'; tierEn = 'SUB 5 • LOW HARMONY'; tierRu = 'SUB 5 • СЛАБАЯ ГАРМОНИЯ';
+    } else {
+      tierKey = 'sub3'; tierEn = 'SUB 3 • BASELINE'; tierRu = 'SUB 3 • БАЗОВЫЙ УРОВЕНЬ';
+    }
+
+    var isEn = lang === 'en';
+    var tiltStr = (fm.avgDeg >= 0 ? '+' : '') + fm.avgDeg.toFixed(1) + '°';
+    var fwhrStr = fm.fwhr.toFixed(2);
+    var symStr = fm.symPercent + '%';
+    var jawStr = sm.gonialDeg + '°';
+    var jawRatioStr = Math.round(fm.jawRatio * 100) + '%';
+    var thirdsPct = Math.round(fm.thirdsBalance * 100) + '%';
+
+    analysisCompleted = true;
     lastAnalysisData = {
-      score: totalScore,
+      tier: tierKey,
+      score: finalScore,
       potential: potentialScore,
-      tier: tierObj.id,
       pslStr: pslNum.toFixed(1) + ' / 8',
       appealStr: appealNum.toFixed(1) + ' / 10',
       dimorphismStr: dimorphismPct + '%',
       angularityStr: angularityPct + '%',
-      tiltStr: (ctDeg >= 0 ? '+' : '') + ctDeg.toFixed(1) + '°',
-      jawStr: gonialDeg + '°',
-      fwhrStr: fwhr.toFixed(2),
-      symStr: symPct + '%'
+      eyeScore: eyeScore,
+      jawScore: jawScore,
+      midfaceScore: midfaceScore,
+      symScore: symScore,
+      thirdsScore: thirdsScore,
+      fwhr: fm.fwhr,
+      tiltStr: tiltStr,
+      fwhrStr: fwhrStr,
+      symStr: symStr,
+      jawStr: jawStr,
+      jawRatioStr: jawRatioStr,
+      thirdsStr: thirdsPct
     };
-    analysisCompleted = true;
 
-    document.getElementById('resultSection').style.display = 'flex';
-    document.getElementById('tierBadge').textContent = isEn ? tierObj.en : tierObj.ru;
-    document.getElementById('overallScore').innerHTML = totalScore.toFixed(1) + '<span> / 10</span>';
+    document.getElementById('tierBadge').textContent = isEn ? tierEn : tierRu;
+    document.getElementById('overallScore').innerHTML = finalScore.toFixed(1) + '<span> / 10</span>';
+    document.getElementById('pslSubtitle').textContent = isEn
+      ? 'Individual anthropometric & harmony index by charlotteknows'
+      : 'Индивидуальный индекс гармонии и потенциала от charlotteknows';
     document.getElementById('potentialVal').textContent = potentialScore.toFixed(1) + ' / 10';
     document.getElementById('resPslVal').textContent = lastAnalysisData.pslStr;
     document.getElementById('resAppealVal').textContent = lastAnalysisData.appealStr;
     document.getElementById('resDimorphismVal').textContent = lastAnalysisData.dimorphismStr;
     document.getElementById('resAngularityVal').textContent = lastAnalysisData.angularityStr;
-    document.querySelectorAll('#tierScale .tier-cell').forEach(function(c) {
-      c.classList.toggle('current', c.getAttribute('data-tier') === tierObj.id);
+
+    document.querySelectorAll('#tierScale .tier-cell').forEach(function(cell) {
+      cell.classList.toggle('current', cell.getAttribute('data-tier') === tierKey);
     });
 
-    var metricRows = [
-      [isEn ? 'Canthal tilt (CT)' : 'Наклон кантуса (CT)', lastAnalysisData.tiltStr, Math.round(eyeScore * 10)],
-      [isEn ? 'Gonial angle (90°)' : 'Гониальный угол (90°)', lastAnalysisData.jawStr, Math.round(jawScore * 10)],
-      [isEn ? 'Facial width ratio (fWHR)' : 'Индекс ширины лица (fWHR)', lastAnalysisData.fwhrStr, Math.round(midfaceScore * 10)],
-      [isEn ? 'Facial axis symmetry' : 'Симметрия осей лица', lastAnalysisData.symStr, symPct]
-    ];
-    document.getElementById('metricsContainer').innerHTML = metricRows.map(function(r) {
-      var wPct = Math.min(100, Math.max(15, r[2]));
-      return '<div class="telemetry-row"><div class="telemetry-top"><span class="telemetry-name">' +
-        r[0] + '</span><span class="telemetry-val">' + r[1] + '</span></div>' +
-        '<div class="progress-track"><div class="progress-fill" style="width:' + wPct + '%;"></div></div></div>';
-    }).join('');
+    renderTierReferenceTable(tierKey, isEn);
 
-    var tierRows = [
-      ['sub3', 'Sub 3', '< 3.5', '~5%', isEn ? 'Marked disproportion' : 'Выраженная диспропорция'],
-      ['sub5', 'Sub 5', '3.5–4.4', '~15%', isEn ? 'Noticeable weak zones' : 'Заметные слабые зоны'],
-      ['ltn', 'LTN', '4.5–5.2', '~25%', isEn ? 'Below average harmony' : 'Ниже среднего уровня'],
-      ['mtn', 'MTN', '5.3–6.2', '~35%', isEn ? 'Standard harmony' : 'Стандартная гармония'],
-      ['htn', 'HTN', '6.3–7.2', '~14%', isEn ? 'Sharp features & definition' : 'Чёткие черты и рельеф'],
-      ['chadlite', 'Chadlite', '7.3–8.2', '~5%', isEn ? 'Strong bone foundation' : 'Высокая костная база'],
-      ['chad', 'Chad', '8.3+', '~1%', isEn ? 'Reference proportions' : 'Эталонные пропорции']
-    ];
-    document.getElementById('tierTableBody').innerHTML = tierRows.map(function(t) {
-      var rowCls = t[0] === tierObj.id ? ' class="active-row"' : '';
-      return '<tr' + rowCls + '><td>' + t[1] + '</td><td>' + t[2] + '</td><td>' + t[3] + '</td><td>' + t[4] + '</td></tr>';
-    }).join('');
+    renderTelemetry([
+      {
+        icon: ICONS_RATING.eye,
+        name: isEn ? 'Canthal Tilt & Hunter Orbitals' : 'Наклон кантуса и посадка глаз',
+        val: tiltStr + ' • ' + eyeScore.toFixed(1) + '/10',
+        score: eyeScore
+      },
+      {
+        icon: ICONS_RATING.jaw,
+        name: isEn ? 'Gonial Angle & Mandible Width' : 'Гониальный угол и ширина челюсти',
+        val: jawStr + ' (' + jawRatioStr + ') • ' + jawScore.toFixed(1) + '/10',
+        score: jawScore
+      },
+      {
+        icon: ICONS_RATING.midface,
+        name: isEn ? 'Midface Compactness (fWHR)' : 'Компактность средней трети (fWHR)',
+        val: fwhrStr + ' • ' + midfaceScore.toFixed(1) + '/10',
+        score: midfaceScore
+      },
+      {
+        icon: ICONS_RATING.profile,
+        name: isEn ? 'Facial Thirds Balance' : 'Пропорции третей лица',
+        val: thirdsPct + ' • ' + thirdsScore.toFixed(1) + '/10',
+        score: thirdsScore
+      },
+      {
+        icon: ICONS_RATING.sym,
+        name: isEn ? 'Craniofacial Symmetry' : 'Краниофациальная симметрия',
+        val: symStr + ' • ' + symScore.toFixed(1) + '/10',
+        score: symScore
+      },
+      {
+        icon: ICONS_RATING.lean,
+        name: isEn ? 'Soft Tissue & Leanness' : 'Сухость и рельеф тканей',
+        val: softScores.lean.toFixed(1) + '/10',
+        score: softScores.lean
+      }
+    ]);
+
+    var getChipCls = function(s) { return s >= 6.8 ? 'high' : ''; };
+    var getChipTxt = function(s) {
+      if (s >= 6.8) return isEn ? 'Strong' : 'Сильная зона';
+      if (s >= 5.2) return isEn ? 'Balanced' : 'Норма';
+      return isEn ? 'Growth Zone' : 'Точка роста';
+    };
+
+    var isCompactMidface = fm.fwhr >= 1.85;
+    var isGoodTilt = fm.avgDeg >= 1.8;
+    var isSharpJaw = sm.gonialDeg <= 124;
 
     renderAccordions('zonesContainer', [
       {
         open: true,
-        icon: ICONS.eye,
-        title: isEn ? 'Eyes & periorbital zone' : 'Глаза и периорбитальная зона',
-        chip: eyeScore.toFixed(1) + '/10',
-        chipCls: eyeScore >= 6.5 ? 'high' : '',
-        text: (isEn ? 'Canthal tilt ' : 'Наклон кантуса ') + lastAnalysisData.tiltStr + '.'
+        icon: ICONS_RATING.eye,
+        title: isEn ? 'Upper Third & Eye Area' : 'Верхняя треть и зона глаз',
+        chip: getChipTxt(eyeScore),
+        chipCls: getChipCls(eyeScore),
+        text: isEn
+          ? 'Measured canthal tilt is ' + tiltStr + '. ' + (isGoodTilt ? 'Positive lateral tilt creates a sharp, alert eye frame.' : 'Neutral or slightly negative tilt softens upper-third intensity. Focus on brow density and periorbital drainage.')
+          : 'Замеренный наклон кантуса: ' + tiltStr + '. ' + (isGoodTilt ? 'Положительный наклон формирует собранный, выразительный взгляд. Сохраняй густоту и прямую линию бровей.' : 'Нейтральный или отрицательный наклон делает взгляд мягче. Уплотнение бровей и снятие утренних отёков вокруг глаз заметно усилят зону.')
       },
       {
         open: false,
-        icon: ICONS.jaw,
-        title: isEn ? 'Jawline & 90° profile' : 'Нижняя челюсть и профиль 90°',
-        chip: jawScore.toFixed(1) + '/10',
-        chipCls: jawScore >= 6.5 ? 'high' : '',
-        text: (isEn ? 'Gonial angle ' : 'Гониальный угол ') + lastAnalysisData.jawStr + '.'
+        icon: ICONS_RATING.midface,
+        title: isEn ? 'Midface & Zygomatic Width' : 'Средняя треть и скулы',
+        chip: getChipTxt(midfaceScore),
+        chipCls: getChipCls(midfaceScore),
+        text: isEn
+          ? 'Your fWHR index is ' + fwhrStr + ' (benchmark ~1.88–1.95). ' + (isCompactMidface ? 'Strong horizontal cheekbone width gives solid midface balance.' : 'Midface appears slightly elongated. Side volume in your haircut will visually widen the midface.')
+          : 'Индекс ширины к высоте средней трети (fWHR): ' + fwhrStr + ' (эталон ~1.88–1.95). ' + (isCompactMidface ? 'Хорошая ширина скуловой дуги формирует компактный центр лица.' : 'Средняя треть слегка вытянута по вертикали. Объём по бокам в стрижке визуально сбалансируют ширину лица.')
+      },
+      {
+        open: false,
+        icon: ICONS_RATING.jaw,
+        title: isEn ? 'Lower Third & Mandibular Angle' : 'Нижняя треть и угол челюсти',
+        chip: getChipTxt(jawScore),
+        chipCls: getChipCls(jawScore),
+        text: isEn
+          ? 'Estimated gonial angle is ' + jawStr + ' with chin-to-philtrum ratio ' + fm.chinPhiltrumRatio.toFixed(2) + '. ' + (isSharpJaw ? 'Defined mandibular corner anchors the lower third.' : 'Posture alignment, nasal breathing, and low fluid retention sharpen jawline crispness.')
+          : 'Расчётный гониальный угол: ' + jawStr + ', отношение подбородка к фильтруму: ' + fm.chinPhiltrumRatio.toFixed(2) + '. ' + (isSharpJaw ? 'Чёткий угол нижней челюсти и сбалансированный подбородок задают сильный контур.' : 'Работа с осанкой, положением языка и контроль отёков дадут самый заметный контур.')
+      },
+      {
+        open: false,
+        icon: ICONS_RATING.profile,
+        title: isEn ? 'Profile Projection & E-Line' : 'Профиль и выдвижение вперёд',
+        chip: getChipTxt((jawScore + midfaceScore) / 2),
+        chipCls: getChipCls((jawScore + midfaceScore) / 2),
+        text: isEn
+          ? 'Eliminating forward head posture and resting the tongue against the palate immediately improve submental definition.'
+          : 'Выравнивание шеи и устранение выдвижения головы вперёд сразу подтягивают линию под подбородком.'
+      },
+      {
+        open: false,
+        icon: ICONS_RATING.sym,
+        title: isEn ? 'Symmetry & Facial Thirds' : 'Симметрия и баланс третей',
+        chip: getChipTxt(symScore),
+        chipCls: getChipCls(symScore),
+        text: isEn
+          ? 'Bilateral alignment is ' + symStr + ' and vertical thirds balance is ' + thirdsPct + '. Even chewing on both sides preserves balance.'
+          : 'Билатеральная симметрия составляет ' + symStr + ', баланс третей лица — ' + thirdsPct + '. Равномерное жевание на обе стороны и сон на спине сохраняют баланс.'
       }
     ]);
+    var isHighTier = finalScore >= 6.2;
+    var isLowSym = fm.symPercent < 90;
+    var isRecessedOrOpenJaw = sm.gonialDeg > 124;
+    var isWeakEyes = fm.avgDeg < 1.2;
+
+    var adjustBullets = [];
+    if (isHighTier) {
+      adjustBullets.push(isEn
+        ? 'Maintenance mode (' + tierKey.toUpperCase() + '): focus on keeping low water retention and sharp facial contrast.'
+        : 'Режим удержания (' + tierKey.toUpperCase() + '): держи низкую отёчность и чёткий контраст черт.');
+    }
+    adjustBullets.push(isCompactMidface
+      ? (isEn
+          ? 'Haircut: textured crop or clean taper on sides to highlight cheekbone width (fWHR ' + fwhrStr + ').'
+          : 'Стрижка: текстурный верх и аккуратные виски, чтобы подчеркнуть ширину скул (fWHR ' + fwhrStr + ').')
+      : (isEn
+          ? 'Haircut: keep moderate volume on the sides to visually widen your midface (fWHR ' + fwhrStr + ').'
+          : 'Стрижка: оставляй объём по бокам, чтобы визуально сбалансировать вытянутую среднюю треть (fWHR ' + fwhrStr + ').'));
+    if (isWeakEyes) {
+      adjustBullets.push(isEn
+        ? 'Eye framing (CT ' + tiltStr + '): thicken brows with peptides/castor oil and keep a straight brow line.'
+        : 'Обрамление глаз (CT ' + tiltStr + '): уплотняй брови пептидами или касторовым маслом и держи прямую линию без излома.');
+    }
+    if (isRecessedOrOpenJaw) {
+      adjustBullets.push(isEn
+        ? 'Jawline & neck (' + jawStr + '): daily chin tucks and strict tongue-to-palate posture.'
+        : 'Челюсть и шея (' + jawStr + '): ежедневные chin tucks и фиксация языка на нёбе, чтобы подтянуть угол под подбородком.');
+    }
+
+    var buyBullets = [
+      softScores.skin < 5.2
+        ? (isEn
+            ? 'Salicylic Acid 2% (BHA) 3x/week + Azelaic Acid 15% + non-comedogenic ceramide moisturizer.'
+            : 'Салициловая кислота 2% (BHA) 3 раза в неделю + азелаиновая кислота 15% + некомедогенный крем с церамидами.')
+        : (isEn
+            ? 'Niacinamide 5% + gentle low-pH cleanser + daily matte SPF 50.'
+            : 'Ниацинамид 5% + мягкое очищение без сульфатов + ежедневный матирующий SPF 50.'),
+      isEn
+        ? 'Cold-pressed castor oil or peptide brow/lash serum applied nightly.'
+        : 'Касторовое масло холодного отжима или пептидная сыворотка для бровей на ночь.'
+    ];
+
+    var foodBullets = [
+      isEn
+        ? 'Potassium-rich foods (avocado, spinach, bananas) to flush excess sodium water retention.'
+        : 'Калиевые продукты (авокадо, шпинат, бананы) для вывода лишней соли и утренней отёчности.',
+      isEn
+        ? 'Cut high-glycemic sugar and salty snacks 2.5 hours before sleep.'
+        : 'Убери сладкое и солёное за 2.5 часа до сна для чёткого контура лица.'
+    ];
+
+    var suppBullets = [
+      isEn
+        ? 'Vitamin D3 (2000–4000 IU) + K2 (MK-7) for bone & recovery support.'
+        : 'Витамин D3 (2000–4000 МЕ) + K2 (MK-7) для поддержки костной ткани и восстановления.',
+      isEn
+        ? 'Magnesium Glycinate (300–400 mg before bed) to lower evening cortisol.'
+        : 'Магний глицинат (300–400 мг на ночь) для спокойного сна и снижения утренней отёчности.'
+    ];
+
+    var habitBullets = [
+      isEn
+        ? '100% nasal breathing 24/7 with full tongue resting gently against the palate.'
+        : 'Строго носовое дыхание 24/7 с прижатием спинки языка к верхнему нёбу.',
+      isLowSym
+        ? (isEn
+            ? 'Symmetry (' + symStr + '): chew food 50/50 on both sides and sleep on your back.'
+            : 'Коррекция симметрии (' + symStr + '): жуй пищу строго 50/50 на обе стороны и спи на спине.')
+        : (isEn
+            ? 'Preserve symmetry (' + symStr + '): sleep on your back and keep even chewing habits.'
+            : 'Сохранение симметрии (' + symStr + '): спи на спине и поддерживай равномерную нагрузку при жевании.')
+    ];
 
     renderAccordions('actionContainer', [
       {
         open: true,
-        icon: ICONS.food,
-        title: isEn ? '1. Debloating & clean nutrition' : '1. Снятие отёчности и чистый рацион',
-        chip: isEn ? 'Priority' : 'Приоритет',
+        icon: ICONS_RATING.adjust,
+        title: isEn ? 'What to Adjust First' : 'Что изменить в первую очередь',
+        chip: isHighTier ? (isEn ? 'Refine' : 'Шлифовка') : (isEn ? 'Priority' : 'Приоритет'),
         chipCls: 'high',
-        text: isEn
-          ? 'Hit daily protein and water targets without salty foods before bed.'
-          : 'Закрывай дневную норму белка и воды без солёного и сладкого перед сном.'
+        text: isEn ? 'Actions generated from your measurements:' : 'Действия, подобранные строго под твои замеры:',
+        bullets: adjustBullets
       },
       {
         open: false,
-        icon: ICONS.bag,
-        title: isEn ? '2. Skin barrier & daily SPF' : '2. Барьер кожи и ежедневный SPF',
-        chip: '24/7',
+        icon: ICONS_RATING.bag,
+        title: isEn ? 'What to Buy (Skincare & Tools)' : 'Что купить (уход и активы)',
+        chip: isEn ? 'Custom Kit' : 'Подбор',
         chipCls: '',
-        text: isEn
-          ? 'Gentle cleanser, barrier moisturizer and morning SPF 30–50.'
-          : 'Мягкое очищение, увлажнение и утренний SPF.'
+        text: isEn ? 'Targeted skincare matched to your baseline:' : 'Средства под твоё текущее состояние кожи и бровей:',
+        bullets: buyBullets
+      },
+      {
+        open: false,
+        icon: ICONS_RATING.food,
+        title: isEn ? 'What to Eat & Drink' : 'Что начать есть и пить',
+        chip: isEn ? 'Nutrition' : 'Рацион',
+        chipCls: '',
+        text: isEn ? 'Dietary adjustments for fluid balance & clarity:' : 'Коррекция питания и воды под твою отёчность:',
+        bullets: foodBullets
+      },
+      {
+        open: false,
+        icon: ICONS_RATING.pill,
+        title: isEn ? 'Vitamins & Supplements' : 'Витамины и добавки',
+        chip: isEn ? 'Micronutrients' : 'Нутриенты',
+        chipCls: '',
+        text: isEn ? 'Foundational micronutrients:' : 'Базовые нутриенты для восстановления:',
+        bullets: suppBullets
+      },
+      {
+        open: false,
+        icon: ICONS_RATING.habit,
+        title: isEn ? 'Daily Habits & Mechanics' : 'Привычки в жизни',
+        chip: isEn ? 'Routine' : 'Привычки',
+        chipCls: '',
+        text: isEn ? 'Daily posture & breathing habits:' : 'Ежедневные привычки под твою симметрию:',
+        bullets: habitBullets
       }
     ]);
+
+    var resSec = document.getElementById('resultSection');
+    resSec.style.display = 'flex';
+    if (!isLangRefresh) resSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function saveAnalysisToProfileAndCalendar() {
@@ -3790,21 +4513,35 @@
       var cvs = document.getElementById('frontCanvas');
       if (cvs) frontThumb = cvs.toDataURL('image/jpeg', 0.72);
     } catch (e) {}
+
     userProfile.savedScans.push({
       date: stamp,
       score: lastAnalysisData.score,
+      potential: lastAnalysisData.potential,
       tier: lastAnalysisData.tier.toUpperCase(),
       pslStr: lastAnalysisData.pslStr,
-      appealStr: lastAnalysisData.appealStr
+      appealStr: lastAnalysisData.appealStr,
+      dimorphismStr: lastAnalysisData.dimorphismStr,
+      angularityStr: lastAnalysisData.angularityStr,
+      tiltStr: lastAnalysisData.tiltStr,
+      jawStr: lastAnalysisData.jawStr,
+      fwhrStr: lastAnalysisData.fwhrStr,
+      jawRatioStr: lastAnalysisData.jawRatioStr,
+      thirdsStr: lastAnalysisData.thirdsStr,
+      symStr: lastAnalysisData.symStr
     });
     persistUserProfile();
     recordScanToBeforeAfter(frontThumb);
     updateAiAccessState();
+    renderProfileStatsPage();
     playUiSound('action');
-    showGestureToast(lang === 'en' ? 'Saved to Profile & AI ✓' : 'Сохранено в Профиль и ИИ ✓');
+    triggerHaptic('success');
+    showGestureToast(lang === 'en' ? 'All 16 measurements saved to Profile & AI ✓' : 'Все 16 замеров сохранены в Профиль и ИИ ✓');
   }
 
   function resetApp() {
+    playUiSound('undo');
+    triggerHaptic('medium');
     removePhoto(null, 'front');
     removePhoto(null, 'side');
     analysisCompleted = false;
@@ -3834,6 +4571,7 @@
     recalcMacros();
     recalcWaterTarget();
     renderSleepFlowView();
+    updateHomeAlarmWidget();
     renderBeforeAfterCalendar();
     renderBookmarksPage();
     updateAiAccessState();
@@ -3848,6 +4586,7 @@
 
     setInterval(function() {
       if (sleepState.step === 'main') recalcSleepEngine();
+      else updateHomeAlarmWidget();
       checkRealAlarmTick();
     }, 5000);
 
@@ -3855,9 +4594,7 @@
       var splash = document.getElementById('splashScreen');
       if (splash) {
         splash.classList.add('hide');
-        setTimeout(function() {
-          splash.style.display = 'none';
-        }, 550);
+        setTimeout(function() { splash.style.display = 'none'; }, 550);
       }
     }, 900);
   }
